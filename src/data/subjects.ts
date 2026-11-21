@@ -178,9 +178,9 @@ export const subjects: Subject[] = [
     hubNumber: 'Domain Hub #08',
     icon: 'data_object',
     description: 'Static type checking, structural typing, algebraic data types, discriminated union control-flow narrowing, generic inference engines, type erasure, and production-grade React UI contracts.',
-    notesCount: 3,
+    notesCount: 5,
     topicsCount: 5,
-    lastRevision: 'Nov 20, 2026',
+    lastRevision: 'Nov 22, 2026',
     updatedDaysAgo: 0,
     featuredTopics: ['typescript', 'type-system', 'react', 'generics', 'structural-typing'],
     featuredNotes: [
@@ -197,6 +197,16 @@ export const subjects: Subject[] = [
       {
         title: 'Types as Sets of Values: Set Theory & Union Semantics',
         slug: 'types-as-sets-unions-string-or-number',
+        readTime: '16m read',
+      },
+      {
+        title: 'TypeScript in 5 Minutes: Rapid Tour of Inference, Interfaces & Generics',
+        slug: 'typescript-rapid-tour-inference-interfaces-generics',
+        readTime: '16m read',
+      },
+      {
+        title: 'Free Functions and Data: Why Code Does Not Have to Live Inside a Class',
+        slug: 'free-functions-and-data-first-class-functions',
         readTime: '16m read',
       },
     ],

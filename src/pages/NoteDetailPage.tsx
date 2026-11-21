@@ -410,6 +410,37 @@ export const NoteDetailPage: React.FC = () => {
                   </div>
                 )}
 
+                {/* Full Curriculum Card for Linked Paths */}
+                {linkedCurriculum && (
+                  <div className="pt-6 border-t border-[#d9d9d9] dark:border-[#333333]">
+                    <div className="p-5 rounded-[20px] bg-[#f0f0f0] dark:bg-[#1a1a1a] border border-[#d9d9d9] dark:border-[#333333] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-10 h-10 rounded-[12px] bg-white dark:bg-[#262626] border border-[#d9d9d9] dark:border-[#3a3a3a] flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[20px] text-[#161616] dark:text-[#fafafa]">
+                            schema
+                          </span>
+                        </div>
+                        <div>
+                          <div className="font-mono text-[11px] text-[#8f8f8f] uppercase tracking-wider">
+                            Curriculum Track • {linkedCurriculum.path.title}
+                          </div>
+                          <div className="text-[14.5px] font-medium text-[#161616] dark:text-[#fafafa]">
+                            Module {linkedCurriculum.module.number}: {linkedCurriculum.module.title}
+                          </div>
+                        </div>
+                      </div>
+                      <Link
+                        to={`/learning-paths/${linkedCurriculum.path.slug}`}
+                        className="btn-primary text-[13px] py-2.5 px-4 rounded-[12px] flex items-center justify-center gap-2 shrink-0 transition-transform hover:scale-[1.02]"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">menu_book</span>
+                        <span>View Full Curriculum</span>
+                        <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
                 {/* Prev / Next navigation */}
                 <div className="pt-8 border-t border-[#d9d9d9] dark:border-[#333333] grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {prevNote && (

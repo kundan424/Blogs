@@ -61,9 +61,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'TypeScript in 5 Minutes: Rapid Tour of Inference, Interfaces & Generics',
         description:
           'A high-speed walkthrough connecting inference, interfaces, unions, and generics with runnable code snippets.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'typescript-rapid-tour-inference-interfaces-generics',
-        readTime: '08m read',
+        readTime: '16m read',
         topics: ['typescript', 'quickstart', 'syntax', 'generics'],
       },
       {
@@ -72,9 +72,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'Free Functions and Data: Why Code Does Not Have to Live Inside a Class',
         description:
           'Moving away from Java’s "everything must be inside a class" constraint: module-level functions, closures, and plain data structures.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'free-functions-and-data-first-class-functions',
-        readTime: '09m read',
+        readTime: '16m read',
         topics: ['typescript', 'functional-programming', 'modular-design'],
       },
       {

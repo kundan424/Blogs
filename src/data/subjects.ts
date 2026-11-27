@@ -178,9 +178,9 @@ export const subjects: Subject[] = [
     hubNumber: 'Domain Hub #08',
     icon: 'data_object',
     description: 'Static type checking, structural typing, algebraic data types, discriminated union control-flow narrowing, generic inference engines, type erasure, and production-grade React UI contracts.',
-    notesCount: 5,
+    notesCount: 10,
     topicsCount: 5,
-    lastRevision: 'Nov 22, 2026',
+    lastRevision: 'Nov 23, 2026',
     updatedDaysAgo: 0,
     featuredTopics: ['typescript', 'type-system', 'react', 'generics', 'structural-typing'],
     featuredNotes: [
@@ -207,6 +207,31 @@ export const subjects: Subject[] = [
       {
         title: 'Free Functions and Data: Why Code Does Not Have to Live Inside a Class',
         slug: 'free-functions-and-data-first-class-functions',
+        readTime: '16m read',
+      },
+      {
+        title: 'Module 0 Mini-Build: Installing TSC & Observing Type Erasure',
+        slug: 'module-0-mini-build-tsc-type-erasure',
+        readTime: '16m read',
+      },
+      {
+        title: 'The Basics: Static vs Dynamic Typing & Non-Exception Failures',
+        slug: 'typescript-basics-static-vs-dynamic-typing',
+        readTime: '16m read',
+      },
+      {
+        title: 'TypeScript Primitives: string, number, and boolean',
+        slug: 'typescript-primitives-string-number-boolean',
+        readTime: '16m read',
+      },
+      {
+        title: 'Arrays and Fixed Tuples in TypeScript',
+        slug: 'typescript-arrays-and-tuples',
+        readTime: '16m read',
+      },
+      {
+        title: 'Special Types: any vs unknown vs never vs void',
+        slug: 'special-types-any-unknown-never-void',
         readTime: '16m read',
       },
     ],

@@ -819,12 +819,5 @@ You have now broken the class-centric mental lock:
 3. **Bundlers Love Free Functions:** Standalone functions enable granular tree-shaking, keeping production bundles fast and lean.
 4. **React Is Functional:** Modern React components are pure free functions mapping props to JSX, using closures and hooks to handle state.
 
-In the final lesson of Module 0 ([Lesson 0.7: Module 0 Mini-Build: Installing TSC & Observing Type Erasure](/notes/installing-tsc-observing-type-erasure)), we will move from theory to terminal: we will set up a fresh TypeScript development environment, compile code with `tsc`, inspect the emitted JavaScript, and watch your type annotations vanish in real time.
+In the final lesson of Module 0 ([Lesson 0.7: Module 0 Mini-Build: Installing TSC & Observing Type Erasure](/notes/module-0-mini-build-tsc-type-erasure)), we will move from theory to terminal: we will set up a fresh TypeScript development environment, compile code with `tsc`, inspect the emitted JavaScript, and watch your type annotations vanish in real time.
 
----
-
-:::callout{type="info" title="Explore the Complete Curriculum"}
-Ready to view where this lesson fits within the complete architectural roadmap? Browse all 11 modules, learning milestones, and hands-on projects across the full curriculum.
-
-[View Full TypeScript for React Curriculum →](/learning-paths/typescript)
-:::

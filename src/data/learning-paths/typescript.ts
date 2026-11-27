@@ -83,9 +83,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'Module 0 Mini-Build: Installing TSC & Observing Type Erasure',
         description:
           'Set up a TypeScript development sandbox with npm, write a typed greeting script, compile with tsc, and inspect the emitted clean JavaScript.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'module-0-mini-build-tsc-type-erasure',
-        readTime: '15m read',
+        readTime: '16m read',
         topics: ['typescript', 'hands-on', 'tsc', 'build-tools'],
       },
     ],
@@ -107,9 +107,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'The Basics: Static vs Dynamic Typing & Non-Exception Failures',
         description:
           'What the TypeScript compiler catches before runtime, why tsc emits JavaScript even when errors occur, and how to configure strict compilation.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'typescript-basics-static-vs-dynamic-typing',
-        readTime: '10m read',
+        readTime: '16m read',
         topics: ['typescript', 'static-typing', 'compiler-options'],
       },
       {
@@ -118,9 +118,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'TypeScript Primitives: string, number, and boolean',
         description:
           'Working with lowercase primitives versus JavaScript wrapper objects (String, Number, Boolean), and template string literals.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'typescript-primitives-string-number-boolean',
-        readTime: '08m read',
+        readTime: '16m read',
         topics: ['typescript', 'primitives', 'types'],
       },
       {
@@ -129,9 +129,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'Arrays and Fixed Tuples in TypeScript',
         description:
           'Declaring T[] vs Array<T>, readonly arrays, and fixed-length tuples like the pair returned by React useState.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'typescript-arrays-and-tuples',
-        readTime: '09m read',
+        readTime: '16m read',
         topics: ['typescript', 'arrays', 'tuples', 'immutability'],
       },
       {
@@ -140,9 +140,9 @@ export const typescriptModules: LearningModule[] = [
         title: 'Special Types: any vs unknown vs never vs void',
         description:
           'Understanding top types (any, unknown), the bottom type (never), and void return semantics: when to use unknown instead of any.',
-        status: 'upcoming',
+        status: 'published',
         noteSlug: 'special-types-any-unknown-never-void',
-        readTime: '12m read',
+        readTime: '16m read',
         topics: ['typescript', 'any', 'unknown', 'never', 'type-safety'],
       },
       {

@@ -117,7 +117,7 @@ export const reactModules: LearningModule[] = [
         number: '1.7',
         title: 'Using TypeScript — React docs',
         description:
-          'The typing companion for this module: props, children, hooks, and events. Also TypeScript syllabus Module 8 — revisit it here, in React context.',
+          'The typing companion for this module: props, children, hooks, and events. Also TypeScript syllabus Module 9 — revisit it here, in React context.',
         status: 'upcoming',
         noteSlug: 'react-using-typescript-strict-guide',
         readTime: '16m read',

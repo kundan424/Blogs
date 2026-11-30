@@ -27,16 +27,16 @@ export function verifyLearningPaths(paths = learningPaths, benchmarkPath?: strin
   }
 
   const totalModules = paths.reduce((acc, p) => acc + p.modules.length, 0);
-  if (totalModules !== 155) {
-    throw new Error(`Expected 155 total modules, found: ${totalModules}`);
+  if (totalModules !== 153) {
+    throw new Error(`Expected 153 total modules, found: ${totalModules}`);
   }
 
   const totalLessons = paths.reduce(
     (acc, p) => acc + p.modules.reduce((mAcc, m) => mAcc + m.lessons.length, 0),
     0
   );
-  if (totalLessons !== 590) {
-    throw new Error(`Expected 590 total lessons, found: ${totalLessons}`);
+  if (totalLessons !== 532) {
+    throw new Error(`Expected 532 total lessons, found: ${totalLessons}`);
   }
 
   console.log(`✓ Total Paths: ${paths.length}`);

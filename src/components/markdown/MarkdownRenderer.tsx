@@ -648,7 +648,7 @@ const markdownComponents: Components = {
     return (
       <h1
         id={id}
-        className="scroll-mt-24 mt-8 mb-4 text-[22px] sm:text-[26px] font-medium tracking-tight text-navy dark:text-white border-b border-edge pb-2"
+        className="scroll-mt-24 mt-8 mb-4 text-[20px] sm:text-[23px] font-medium tracking-tight text-navy dark:text-white border-b border-edge pb-2"
       >
         {children}
       </h1>
@@ -694,7 +694,7 @@ const markdownComponents: Components = {
     return (
       <h2
         id={id}
-        className="scroll-mt-24 mt-10 mb-3 font-sans text-[22px] sm:text-[26px] text-[#161616] dark:text-[#fafafa] font-medium tracking-tight border-b border-[#e5e5e5] dark:border-[#333333] pb-2 flex items-center justify-between group"
+        className="scroll-mt-24 mt-10 mb-3 font-sans text-[18px] sm:text-[21px] text-[#161616] dark:text-[#fafafa] font-medium tracking-tight border-b border-[#e5e5e5] dark:border-[#333333] pb-2 flex items-center justify-between group"
       >
         <span>{children}</span>
         <a

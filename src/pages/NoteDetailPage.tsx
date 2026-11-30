@@ -374,8 +374,8 @@ export const NoteDetailPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Main Display Headline: Inter 500, tight tracking */}
-                <h1 className="heading-lg text-[#161616] dark:text-[#fafafa] mb-4">
+                {/* Main Display Headline: Inter 500, compact readable scale */}
+                <h1 className="text-[24px] sm:text-[30px] leading-[1.2] tracking-[-0.015em] font-medium text-[#161616] dark:text-[#fafafa] mb-4">
                   {note.title}
                 </h1>
 

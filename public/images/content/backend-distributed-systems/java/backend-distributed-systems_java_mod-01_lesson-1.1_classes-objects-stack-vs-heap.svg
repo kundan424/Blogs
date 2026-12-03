@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-navy: #111a4a;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-navy: #93c5fd;
+      --diag-amber: #fbbf24;
+      --diag-amber-bg: #451a0355;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-navy: #93c5fd;
+        --diag-amber: #fbbf24;
+        --diag-amber-bg: #451a0355;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="640" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">CLASSES, OBJECTS &amp; MEMORY // STACK VS. HEAP</text>
+  <text x="30" y="66" class="subtitle">How reference variables on the Stack point to physical objects created with "new" in the Heap</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Left: Stack Memory -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="106" width="295" height="356" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="48" y="138" class="badge" fill="var(--diag-indigo)">STACK MEMORY (REFERENCES)</text>
+    <text x="48" y="170" class="box-title">Variables in main()</text>
+
+    <rect x="48" y="192" width="259" height="86" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.4" />
+    <text x="64" y="220" class="mono-small" style="font-weight:700;">Student one = new Student();</text>
+    <text x="64" y="246" class="box-sub">Holds memory address of object</text>
+    <text x="64" y="266" class="box-sub">(default is null before "new")</text>
+
+    <rect x="48" y="294" width="259" height="86" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="64" y="322" class="mono-small" style="font-weight:700;">Student two = one;</text>
+    <text x="64" y="348" class="box-sub">Copies the reference ONLY.</text>
+    <text x="64" y="368" class="box-sub">Points to the EXACT same object!</text>
+
+    <text x="48" y="420" class="box-sub">Left side runs at compile time;</text>
+    <text x="48" y="442" class="box-sub">"new" runs at runtime.</text>
+  </g>
+
+  <!-- Right: Heap Memory -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="106" width="465" height="356" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="425" y="138" class="badge" fill="var(--diag-green)">HEAP MEMORY (ACTUAL OBJECT)</text>
+    <text x="425" y="170" class="box-title">new Student() Instance</text>
+    <text x="425" y="196" class="box-sub">Created from the class Student blueprint at runtime.</text>
+
+    <rect x="425" y="216" width="425" height="128" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-green)" stroke-width="1.6" />
+    <text x="444" y="246" class="badge" fill="var(--diag-green)">STATE (INSTANCE FIELDS via ".")</text>
+    <text x="444" y="276" class="mono-small">int rno = 0;         // default: 0</text>
+    <text x="444" y="300" class="mono-small">String name = null;  // default: null</text>
+    <text x="444" y="324" class="mono-small">float marks = 0.0f;  // default: 0.0</text>
+
+    <rect x="425" y="362" width="425" height="80" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="1.4" />
+    <text x="444" y="390" class="mono-small" style="font-weight:700; fill:var(--diag-amber);">Shared Mutation Proof</text>
+    <text x="444" y="418" class="box-sub">two.name = "Aarav";  →  one.name is also "Aarav"!</text>
+  </g>
+
+  <!-- Arrows from Stack refs to same Heap box -->
+  <path d="M 307 235 L 418 260" fill="none" stroke="#3e5199" stroke-width="2.5" marker-end="url(#arrowIndigo)" />
+  <path d="M 307 337 L 418 300" fill="none" stroke="#167e6c" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+  <!-- Bottom Bar: 3 Properties of Every Object -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="486" width="840" height="126" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-navy)" stroke-width="1.8" />
+    <text x="50" y="518" class="badge" fill="var(--diag-navy)">THREE PROPERTIES OF EVERY OBJECT</text>
+    <text x="50" y="550" class="mono-small">1. State (values: rno, name, marks)    2. Identity (unique Heap address)</text>
+    <text x="50" y="582" class="mono-small">3. Behavior (methods inside class)     Static typing: cannot add random fields at runtime!</text>
+  </g>
+</svg>

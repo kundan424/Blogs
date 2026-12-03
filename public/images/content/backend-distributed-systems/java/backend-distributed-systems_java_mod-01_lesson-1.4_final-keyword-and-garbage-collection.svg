@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-green-bg: #ecfdf5;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-green-bg: #064e3b55;
+      --diag-red: #f87171;
+      --diag-red-bg: #450a0a55;
+      --diag-amber: #fbbf24;
+      --diag-amber-bg: #451a0355;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-green-bg: #064e3b55;
+        --diag-red: #f87171;
+        --diag-red-bg: #450a0a55;
+        --diag-amber: #fbbf24;
+        --diag-amber-bg: #451a0355;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="640" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">THE "FINAL" KEYWORD &amp; AUTOMATIC GARBAGE COLLECTION</text>
+  <text x="30" y="66" class="subtitle">Locking references vs. mutating fields, and how Java cleans up unreferenced Heap objects</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Top Left: final on Primitives -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="106" width="375" height="232" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="50" y="138" class="badge" fill="var(--diag-indigo)">1. FINAL ON PRIMITIVES</text>
+    <text x="50" y="170" class="box-title">True Constant Value</text>
+    <text x="50" y="202" class="mono-small">final int INCREASE = 2;</text>
+    <text x="50" y="232" class="box-sub">• Must be initialized when declared.</text>
+    <text x="50" y="258" class="box-sub">• Convention: ALL_CAPS names.</text>
+
+    <rect x="50" y="274" width="335" height="48" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.4" />
+    <text x="64" y="304" class="mono-small" style="font-weight:700; fill:var(--diag-red);">INCREASE = 3;  // Compile Error!</text>
+  </g>
+
+  <!-- Top Right: final on Objects -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="106" width="440" height="232" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-amber)" stroke-width="2" />
+    <text x="450" y="138" class="badge" fill="var(--diag-amber)">2. FINAL ON OBJECT REFERENCES</text>
+    <text x="450" y="170" class="box-title">final A kunal = new A("Kunal");</text>
+
+    <rect x="450" y="192" width="400" height="58" rx="8" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="464" y="216" class="mono-small" style="font-weight:700; fill:var(--diag-green);">kunal.name = "other";  ✓ ALLOWED!</text>
+    <text x="464" y="238" class="box-sub">Fields inside the Heap object CAN still change.</text>
+
+    <rect x="450" y="264" width="400" height="58" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.4" />
+    <text x="464" y="288" class="mono-small" style="font-weight:700; fill:var(--diag-red);">kunal = new A("new");  ✗ ERROR!</text>
+    <text x="464" y="310" class="box-sub">Reference in Stack is locked to original object.</text>
+  </g>
+
+  <!-- Bottom: Garbage Collection -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="362" width="840" height="250" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="50" y="394" class="badge" fill="var(--diag-green)">3. GARBAGE COLLECTION (AUTOMATIC HEAP CLEANUP)</text>
+    <text x="50" y="422" class="box-sub">When no Stack variable points to a Heap object anymore, Java's GC frees it automatically.</text>
+
+    <rect x="50" y="446" width="250" height="144" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+    <text x="66" y="476" class="badge" fill="var(--diag-indigo)">STACK VARIABLE</text>
+    <text x="66" y="512" class="mono-small">A obj = new A("1");</text>
+    <text x="66" y="540" class="mono-small">obj = new A("2");</text>
+    <text x="66" y="572" class="box-sub">Reassigned to Object #2</text>
+
+    <rect x="355" y="446" width="230" height="64" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.4" />
+    <text x="371" y="474" class="mono-small" style="font-weight:700; fill:var(--diag-red);">Object #1 (Orphaned)</text>
+    <text x="371" y="498" class="box-sub">No references → GC target</text>
+
+    <rect x="355" y="526" width="230" height="64" rx="8" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="371" y="554" class="mono-small" style="font-weight:700; fill:var(--diag-green);">Object #2 (Reachable)</text>
+    <text x="371" y="578" class="box-sub">obj points here → Kept alive</text>
+
+    <rect x="615" y="446" width="235" height="144" rx="10" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="1.4" />
+    <text x="631" y="476" class="badge" fill="var(--diag-amber)">GC &amp; finalize()</text>
+    <text x="631" y="508" class="box-sub">• Runs automatically under</text>
+    <text x="631" y="530" class="box-sub">  memory pressure (no C++</text>
+    <text x="631" y="552" class="box-sub">  delete needed).</text>
+    <text x="631" y="576" class="box-sub">• finalize() is deprecated!</text>
+
+    <path d="M 300 546 L 348 558" fill="none" stroke="#167e6c" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  </g>
+</svg>

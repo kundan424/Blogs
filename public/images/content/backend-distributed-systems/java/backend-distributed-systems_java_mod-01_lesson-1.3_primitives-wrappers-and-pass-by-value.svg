@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-red: #f87171;
+      --diag-red-bg: #450a0a55;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-red: #f87171;
+        --diag-red-bg: #450a0a55;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="620" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">PRIMITIVES, WRAPPERS &amp; WHY SWAP(Integer, Integer) FAILS</text>
+  <text x="30" y="66" class="subtitle">Stack primitives vs. immutable Wrapper objects, and how Java passes reference copies by value</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Top Left: Primitive -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="106" width="405" height="202" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="50" y="138" class="badge" fill="var(--diag-green)">1. PRIMITIVE (NO "new" NEEDED)</text>
+    <text x="50" y="170" class="box-title">int a = 10;</text>
+    <text x="50" y="200" class="box-sub">• Value 10 lives directly in Stack memory.</text>
+    <text x="50" y="226" class="box-sub">• Fast &amp; lightweight (4 bytes for int).</text>
+    <text x="50" y="252" class="box-sub">• No methods (cannot call a.toString()).</text>
+    <text x="50" y="284" class="mono-small">Stack slot: [ a = 10 ]</text>
+  </g>
+
+  <!-- Top Right: Wrapper Class -->
+  <g filter="url(#shadow)">
+    <rect x="465" y="106" width="405" height="202" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="485" y="138" class="badge" fill="var(--diag-indigo)">2. WRAPPER CLASS (FULL OBJECT)</text>
+    <text x="485" y="170" class="box-title">Integer num = 45;</text>
+    <text x="485" y="200" class="box-sub">• Stack holds reference → Heap Integer object.</text>
+    <text x="485" y="226" class="box-sub">• Gives helper methods: compareTo, toString.</text>
+    <text x="485" y="252" class="box-sub">• Declared final (immutable value inside).</text>
+    <text x="485" y="284" class="mono-small">Stack [num] ──▶ Heap [ value = 45 ]</text>
+  </g>
+
+  <!-- Bottom: Why swap(Integer a, Integer b) fails -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="332" width="840" height="260" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-red)" stroke-width="2" />
+    <text x="50" y="364" class="badge" fill="var(--diag-red)">3. WHY swap(Integer a, Integer b) DOES NOT SWAP CALLER VARIABLES</text>
+    <text x="50" y="392" class="box-sub">Java passes a COPY of the reference into swap(). Swapping local copies leaves main() untouched!</text>
+
+    <!-- main() frame -->
+    <rect x="50" y="414" width="245" height="154" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+    <text x="66" y="442" class="badge" fill="var(--diag-indigo)">main() STACK FRAME</text>
+    <text x="66" y="478" class="mono-small">a (original) → 10</text>
+    <text x="66" y="510" class="mono-small">b (original) → 20</text>
+    <text x="66" y="548" class="box-sub">Still 10 and 20 after swap!</text>
+
+    <!-- swap() frame -->
+    <rect x="325" y="414" width="265" height="154" rx="10" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.6" />
+    <text x="341" y="442" class="badge" fill="var(--diag-red)">swap() STACK FRAME (COPIES)</text>
+    <text x="341" y="476" class="mono-small">Integer temp = a;</text>
+    <text x="341" y="502" class="mono-small">a = b;   // local copy only!</text>
+    <text x="341" y="528" class="mono-small">b = temp;</text>
+    <text x="341" y="554" class="box-sub">Frame vanishes when swap ends</text>
+
+    <!-- Immutable Heap note -->
+    <rect x="615" y="414" width="235" height="154" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-divider)" stroke-width="1.6" />
+    <text x="631" y="442" class="badge" fill="var(--diag-indigo)">HEAP (FINAL CLASS)</text>
+    <text x="631" y="476" class="mono-small">public final class Integer</text>
+    <text x="631" y="508" class="box-sub">You cannot mutate the</text>
+    <text x="631" y="532" class="box-sub">int inside Integer either—</text>
+    <text x="631" y="554" class="box-sub">it is immutable!</text>
+
+    <path d="M 295 490 L 320 490" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrowRed)" />
+  </g>
+</svg>

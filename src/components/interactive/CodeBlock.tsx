@@ -194,8 +194,8 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         className={cn(
           'p-5 overflow-x-auto text-[#e2e8f0] selection:bg-[#eeeff2] selection:text-[#1a2251]',
           isAsciiDiagram
-            ? 'text-[12.5px] sm:text-[13px] leading-[1.18] tracking-normal'
-            : 'text-[13.5px] font-mono leading-[1.75] tracking-[-0.01em]'
+            ? 'text-[13.5px] sm:text-[14px] leading-[1.18] tracking-normal'
+            : 'text-[14.5px] font-mono leading-[1.75] tracking-[-0.01em]'
         )}
         style={
           isAsciiDiagram

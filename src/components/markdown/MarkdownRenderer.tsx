@@ -792,7 +792,7 @@ const markdownComponents: Components = {
   ),
 
   p: ({ children }) => (
-    <p className="my-4 text-body-ink leading-relaxed text-[15px] sm:text-[15.5px]">
+    <p className="my-4 text-body-ink leading-relaxed text-[16px] sm:text-[16.5px]">
       {children}
     </p>
   ),
@@ -838,7 +838,7 @@ const markdownComponents: Components = {
     if (isInline) {
       return (
         <code
-          className="rounded-[6px] bg-[#f0f2f5] dark:bg-[#212121] border border-[#d9d9d9] dark:border-[#333333] px-1.5 py-0.5 font-mono text-[12.5px] text-[#161616] dark:text-[#fafafa] selection:bg-[#eeeff2] selection:text-[#1a2251]"
+          className="rounded-[6px] bg-[#f0f2f5] dark:bg-[#212121] border border-[#d9d9d9] dark:border-[#333333] px-1.5 py-0.5 font-mono text-[13.5px] text-[#161616] dark:text-[#fafafa] selection:bg-[#eeeff2] selection:text-[#1a2251]"
           {...props}
         >
           {children}
@@ -866,7 +866,7 @@ const markdownComponents: Components = {
   pre: ({ children }) => <>{children}</>,
 
   blockquote: ({ children }) => (
-    <blockquote className="my-6 border-l-3 border-[#161616] dark:border-[#ffffff] pl-4 italic text-[#616161] dark:text-[#a3a3a3] text-[15px]">
+    <blockquote className="my-6 border-l-3 border-[#161616] dark:border-[#ffffff] pl-4 italic text-[#616161] dark:text-[#a3a3a3] text-[16px]">
       {children}
     </blockquote>
   ),
@@ -876,7 +876,7 @@ const markdownComponents: Components = {
     return (
       <ul
         className={cn(
-          'my-4 space-y-2 text-body-ink text-[15px]',
+          'my-4 space-y-2 text-body-ink text-[16px]',
           isTaskList ? 'list-none pl-0' : 'list-disc list-outside pl-5'
         )}
       >
@@ -885,7 +885,7 @@ const markdownComponents: Components = {
     );
   },
   ol: ({ children }) => (
-    <ol className="my-4 space-y-2 list-decimal list-outside pl-5 text-body-ink text-[15px]">
+    <ol className="my-4 space-y-2 list-decimal list-outside pl-5 text-body-ink text-[16px]">
       {children}
     </ol>
   ),
@@ -913,7 +913,7 @@ const markdownComponents: Components = {
 
   table: ({ children }) => (
     <div className="my-8 overflow-x-auto rounded-[14px] border border-[#d9d9d9] dark:border-[#333333] bg-bright-white dark:bg-[#212121] shadow-2xs">
-      <table className="w-full text-left font-mono text-[13px]">
+      <table className="w-full text-left font-mono text-[14px]">
         {children}
       </table>
     </div>
@@ -1004,11 +1004,11 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                 <span className={cn('material-symbols-outlined text-[18px]', badgeColor)}>
                   {iconName}
                 </span>
-                <span className="font-mono text-[11.5px] uppercase font-semibold tracking-wide">
+                <span className="font-mono text-[12.5px] uppercase font-semibold tracking-wide">
                   {block.title || block.calloutType}
                 </span>
               </div>
-              <div className="text-secondary-ink dark:text-ash text-[13.5px] leading-relaxed">
+              <div className="text-secondary-ink dark:text-ash text-[14.5px] leading-relaxed">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={markdownComponents}
@@ -1052,7 +1052,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                   {block.title}
                 </div>
               )}
-              <div className="font-mono text-[13.5px] sm:text-[14px] text-navy dark:text-white py-0.5 tracking-wide [&_p]:my-0 [&_p]:inline [&_p]:leading-normal">
+              <div className="font-mono text-[14.5px] sm:text-[15px] text-navy dark:text-white py-0.5 tracking-wide [&_p]:my-0 [&_p]:inline [&_p]:leading-normal">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={markdownComponents}
@@ -1091,7 +1091,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
               key={idx}
               className="group my-5 rounded-[8px] border border-edge bg-canvas/60 dark:bg-panel/40 overflow-hidden shadow-xs transition-all"
             >
-              <summary className="flex items-center justify-between px-4 py-3 cursor-pointer select-none font-medium text-[14.5px] text-navy dark:text-ice bg-canvas hover:bg-canvas/80 dark:bg-panel/60 transition-colors list-none [&::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-between px-4 py-3 cursor-pointer select-none font-medium text-[15.5px] text-navy dark:text-ice bg-canvas hover:bg-canvas/80 dark:bg-panel/60 transition-colors list-none [&::-webkit-details-marker]:hidden">
                 <div className="flex items-center gap-2.5">
                   <span className="material-symbols-outlined text-[19px] text-[#2F6BFF] group-open:rotate-90 transition-transform duration-200 select-none">
                     chevron_right
@@ -1104,7 +1104,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                   Toggle Answer
                 </span>
               </summary>
-              <div className="px-5 py-4 border-t border-edge text-[14.5px] leading-relaxed bg-bright-white/70 dark:bg-[#0c1017]/70 text-body-ink">
+              <div className="px-5 py-4 border-t border-edge text-[15.5px] leading-relaxed bg-bright-white/70 dark:bg-[#0c1017]/70 text-body-ink">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={markdownComponents}

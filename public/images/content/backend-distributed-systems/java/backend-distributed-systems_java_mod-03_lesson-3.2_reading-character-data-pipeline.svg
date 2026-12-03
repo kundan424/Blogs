@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-navy: #111a4a;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-navy: #93c5fd;
+      --diag-amber: #fbbf24;
+      --diag-amber-bg: #451a0355;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-navy: #93c5fd;
+        --diag-amber: #fbbf24;
+        --diag-amber-bg: #451a0355;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="620" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">READING CHARACTER DATA // BYTE-TO-CHAR BRIDGE &amp; BUFFERING</text>
+  <text x="30" y="66" class="subtitle">From raw bytes (System.in / note.txt) to fast line-by-line reading with BufferedReader</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Step 1: Raw Byte Source -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="116" width="220" height="330" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-navy)" stroke-width="2" />
+    <text x="48" y="148" class="badge" fill="var(--diag-navy)">1. BYTE SOURCE</text>
+    <text x="48" y="180" class="box-title">Raw Bytes</text>
+    <text x="48" y="216" class="mono-small">System.in (keyboard)</text>
+    <text x="48" y="244" class="mono-small">note.txt (file bytes)</text>
+    <text x="48" y="294" class="box-sub">At this stage, Java</text>
+    <text x="48" y="318" class="box-sub">only sees raw 8-bit</text>
+    <text x="48" y="342" class="box-sub">bytes—not letters or</text>
+    <text x="48" y="366" class="box-sub">full text lines.</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 250 280 L 292 280" fill="none" stroke="#3e5199" stroke-width="2.5" marker-end="url(#arrowIndigo)" />
+
+  <!-- Step 2: Bridge (InputStreamReader & FileReader) -->
+  <g filter="url(#shadow)">
+    <rect x="298" y="116" width="275" height="330" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="316" y="148" class="badge" fill="var(--diag-indigo)">2. BYTE → CHAR BRIDGE</text>
+    <text x="316" y="180" class="box-title">InputStreamReader</text>
+    <text x="316" y="206" class="box-sub">&amp; subclass FileReader</text>
+
+    <rect x="316" y="226" width="239" height="96" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.4" />
+    <text x="330" y="254" class="mono-small">int c = isr.read();</text>
+    <text x="330" y="280" class="box-sub">Returns Unicode int code</text>
+    <text x="330" y="304" class="mono-small">(char) c  // cast to display</text>
+
+    <text x="316" y="356" class="box-sub">• Returns -1 at end of file</text>
+    <text x="316" y="382" class="box-sub">• FileReader("note.txt")</text>
+    <text x="316" y="406" class="box-sub">  reads 1 char at a time</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 573 280 L 614 280" fill="none" stroke="#167e6c" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+  <!-- Step 3: BufferedReader -->
+  <g filter="url(#shadow)">
+    <rect x="620" y="116" width="250" height="330" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="638" y="148" class="badge" fill="var(--diag-green)">3. FAST BUFFERED TEXT</text>
+    <text x="638" y="180" class="box-title">BufferedReader</text>
+    <text x="638" y="214" class="box-sub">Caches characters in RAM</text>
+    <text x="638" y="238" class="box-sub">so fewer disk trips happen.</text>
+
+    <rect x="638" y="260" width="214" height="82" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="652" y="290" class="mono-small">br.readLine()</text>
+    <text x="652" y="318" class="box-sub">Reads an entire line</text>
+
+    <text x="638" y="374" class="box-sub">Standard fast I/O pattern</text>
+    <text x="638" y="398" class="box-sub">for both files and</text>
+    <text x="638" y="422" class="box-sub">competitive programming!</text>
+  </g>
+
+  <!-- Bottom Bar: Competitive Programming Fast I/O -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="476" width="840" height="116" rx="12" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="1.8" />
+    <text x="50" y="508" class="badge" fill="var(--diag-amber)">FAST I/O PATTERN // CONSOLE OR FILE</text>
+    <text x="50" y="538" class="mono-small">new BufferedReader(new InputStreamReader(System.in))   // fast keyboard input</text>
+    <text x="50" y="566" class="mono-small">new BufferedReader(new FileReader("note.txt"))         // fast file line input</text>
+  </g>
+</svg>

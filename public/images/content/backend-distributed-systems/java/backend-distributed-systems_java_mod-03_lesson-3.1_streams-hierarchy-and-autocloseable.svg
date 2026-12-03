@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#111a4a" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-navy: #111a4a;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-navy: #93c5fd;
+      --diag-amber: #fbbf24;
+      --diag-amber-bg: #451a0355;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-navy: #93c5fd;
+        --diag-amber: #fbbf24;
+        --diag-amber-bg: #451a0355;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="640" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">JAVA.IO // STREAMS, FOUR BASE CLASSES &amp; AUTOCLOSEABLE</text>
+  <text x="30" y="66" class="subtitle">How Java connects devices to your program using byte streams, character streams, and try-with-resources</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Left: Devices & Standard Streams -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="108" width="250" height="372" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-navy)" stroke-width="2" />
+    <text x="48" y="140" class="badge" fill="var(--diag-navy)">1. PHYSICAL I/O &amp; SYSTEM</text>
+    <text x="48" y="172" class="box-title">Standard Streams</text>
+
+    <rect x="48" y="192" width="214" height="74" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.4" />
+    <text x="62" y="218" class="mono-small" style="font-weight:700;">System.in</text>
+    <text x="62" y="242" class="box-sub">Keyboard (InputStream)</text>
+    <text x="62" y="258" class="box-sub">Or file: input.txt</text>
+
+    <rect x="48" y="280" width="214" height="74" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="62" y="306" class="mono-small" style="font-weight:700;">System.out</text>
+    <text x="62" y="330" class="box-sub">Console (PrintStream)</text>
+    <text x="62" y="346" class="box-sub">Or file: output.txt</text>
+
+    <rect x="48" y="368" width="214" height="74" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-amber)" stroke-width="1.4" />
+    <text x="62" y="394" class="mono-small" style="font-weight:700;">System.err</text>
+    <text x="62" y="418" class="box-sub">Error Log (PrintStream)</text>
+    <text x="62" y="434" class="box-sub">Prints error messages</text>
+  </g>
+
+  <!-- Middle Arrow -->
+  <path d="M 280 294 L 328 294" fill="none" stroke="#3e5199" stroke-width="2.5" marker-end="url(#arrowIndigo)" />
+  <text x="284" y="276" class="badge" fill="var(--diag-indigo)">PIPE</text>
+
+  <!-- Right Top: Byte Streams -->
+  <g filter="url(#shadow)">
+    <rect x="334" y="108" width="536" height="184" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="354" y="138" class="badge" fill="var(--diag-indigo)">2A. BYTE STREAMS (8-BIT RAW BINARY DATA)</text>
+    <text x="354" y="168" class="box-title">InputStream  /  OutputStream</text>
+    <text x="354" y="196" class="box-sub">Use for images, audio, PDFs, or raw bytes. Names end in *Stream.</text>
+    <rect x="354" y="212" width="496" height="62" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="1.4" />
+    <text x="370" y="238" class="mono-small">Scanner sc = new Scanner(System.in);</text>
+    <text x="370" y="262" class="box-sub">Scanner wraps an InputStream and parses tokens using regex.</text>
+  </g>
+
+  <!-- Right Bottom: Character Streams -->
+  <g filter="url(#shadow)">
+    <rect x="334" y="308" width="536" height="172" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="354" y="338" class="badge" fill="var(--diag-green)">2B. CHARACTER STREAMS (16-BIT UNICODE TEXT)</text>
+    <text x="354" y="368" class="box-title">Reader  /  Writer</text>
+    <text x="354" y="396" class="box-sub">Use for text files &amp; Unicode (Hindi, Sanskrit, Chinese, English).</text>
+    <text x="354" y="422" class="box-sub">Names end in *Reader / *Writer. Methods throw checked IOException.</text>
+    <text x="354" y="454" class="mono-small">read()  /  write()  (abstract methods implemented by subclasses)</text>
+  </g>
+
+  <!-- Bottom Bar: AutoCloseable & try-with-resources -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="504" width="840" height="110" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="1.8" />
+    <text x="50" y="534" class="badge" fill="var(--diag-green)">3. RESOURCE MANAGEMENT // AUTOCLOSEABLE + TRY-WITH-RESOURCES</text>
+    <text x="50" y="564" class="mono-small">try (FileReader fr = new FileReader("note.txt")) { ... }</text>
+    <text x="50" y="594" class="box-sub">Streams hold OS handles. Implementing AutoCloseable lets Java call close() automatically!</text>
+  </g>
+</svg>

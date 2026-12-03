@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-green: #167e6c;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-green-bg: #ecfdf5;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-divider: #cbd5e1;
+    }
+
+    html.dark svg, .dark svg {
+      --diag-canvas: #12161e;
+      --diag-header-tag: #93c5fd;
+      --diag-header-sub: #cbd5e1;
+      --diag-text-main: #f8fafc;
+      --diag-text-sub: #e2e8f0;
+      --diag-box-bg: #1a2234;
+      --diag-indigo: #60a5fa;
+      --diag-green: #34d399;
+      --diag-red: #f87171;
+      --diag-red-bg: #450a0a55;
+      --diag-green-bg: #064e3b55;
+      --diag-amber: #fbbf24;
+      --diag-amber-bg: #451a0355;
+      --diag-divider: #334155;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(html) {
+        --diag-canvas: #12161e;
+        --diag-header-tag: #93c5fd;
+        --diag-header-sub: #cbd5e1;
+        --diag-text-main: #f8fafc;
+        --diag-text-sub: #e2e8f0;
+        --diag-box-bg: #1a2234;
+        --diag-indigo: #60a5fa;
+        --diag-green: #34d399;
+        --diag-red: #f87171;
+        --diag-red-bg: #450a0a55;
+        --diag-green-bg: #064e3b55;
+        --diag-amber: #fbbf24;
+        --diag-amber-bg: #451a0355;
+        --diag-divider: #334155;
+      }
+    }
+
+    .title-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; fill: var(--diag-header-sub); }
+    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; fill: var(--diag-text-sub); }
+    .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="900" height="660" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="30" y="38" class="title-tag">WRITING CHARACTER DATA &amp; FILE CLASS LIFECYCLE</text>
+  <text x="30" y="66" class="subtitle">How OutputStreamWriter, FileWriter (overwrite vs. append), BufferedWriter, and File work together</text>
+  <line x1="30" y1="84" x2="870" y2="84" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- Top Left: OutputStreamWriter & BufferedWriter -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="106" width="405" height="248" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="48" y="136" class="badge" fill="var(--diag-indigo)">1. CHAR → BYTE &amp; BUFFERING</text>
+    <text x="48" y="166" class="box-title">OutputStreamWriter &amp; BufferedWriter</text>
+    <text x="48" y="198" class="mono-small">write(int)  /  write(char[])  /  write(String)</text>
+    <text x="48" y="228" class="box-sub">• Converts characters back into bytes for</text>
+    <text x="48" y="250" class="box-sub">  System.out or a file stream.</text>
+    <text x="48" y="280" class="box-sub">• BufferedWriter buffers output in RAM</text>
+    <text x="48" y="302" class="box-sub">  and adds cross-OS bw.newLine().</text>
+    <text x="48" y="334" class="mono-small">flush() / close() pushes bytes out</text>
+  </g>
+
+  <!-- Top Right: FileWriter Overwrite vs Append -->
+  <g filter="url(#shadow)">
+    <rect x="465" y="106" width="405" height="248" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="2" />
+    <text x="483" y="136" class="badge" fill="var(--diag-green)">2. FILEWRITER MODES</text>
+    <text x="483" y="166" class="box-title">Overwrite vs. Append</text>
+
+    <rect x="483" y="184" width="369" height="68" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.4" />
+    <text x="498" y="210" class="mono-small" style="font-weight:700; fill:var(--diag-red);">new FileWriter("note.txt")</text>
+    <text x="498" y="236" class="box-sub">Erases old contents and starts fresh.</text>
+
+    <rect x="483" y="266" width="369" height="68" rx="8" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="1.4" />
+    <text x="498" y="292" class="mono-small" style="font-weight:700; fill:var(--diag-green);">new FileWriter("note.txt", true)</text>
+    <text x="498" y="318" class="box-sub">Keeps old text and adds to the end.</text>
+  </g>
+
+  <!-- Bottom Half: java.io.File Lifecycle -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="382" width="840" height="250" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="2" />
+    <text x="50" y="414" class="badge" fill="var(--diag-indigo)">3. COMPLETE FILE LIFECYCLE WITH JAVA.IO.FILE</text>
+    <text x="50" y="442" class="box-sub">Create a file on disk, write and read Unicode text, then clean up temporary files.</text>
+
+    <!-- Step A: Create -->
+    <rect x="50" y="464" width="240" height="146" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-divider)" stroke-width="1.6" />
+    <text x="66" y="492" class="badge" fill="var(--diag-indigo)">A. CREATE</text>
+    <text x="66" y="524" class="mono-small">File f = new File(</text>
+    <text x="66" y="546" class="mono-small">  "new-file.txt");</text>
+    <text x="66" y="572" class="mono-small">f.createNewFile();</text>
+
+    <!-- Step B: Write & Read Unicode -->
+    <rect x="330" y="464" width="240" height="146" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-divider)" stroke-width="1.6" />
+    <text x="346" y="492" class="badge" fill="var(--diag-green)">B. UNICODE TEXT</text>
+    <text x="346" y="524" class="box-sub">FileWriter writes</text>
+    <text x="346" y="548" class="box-sub">Sanskrit / Hindi text;</text>
+    <text x="346" y="572" class="box-sub">FileReader reads it back.</text>
+
+    <!-- Step C: Delete -->
+    <rect x="610" y="464" width="240" height="146" rx="10" fill="var(--diag-canvas)" stroke="var(--diag-divider)" stroke-width="1.6" />
+    <text x="626" y="492" class="badge" fill="var(--diag-red)">C. DELETE</text>
+    <text x="626" y="524" class="mono-small">File tmp = new File(</text>
+    <text x="626" y="546" class="mono-small">  "random.txt");</text>
+    <text x="626" y="572" class="mono-small">if (tmp.delete())</text>
+    <text x="626" y="594" class="mono-small">  tmp.getName();</text>
+
+    <path d="M 290 537 L 324 537" fill="none" stroke="#167e6c" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+    <path d="M 570 537 L 604 537" fill="none" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#arrowRed)" />
+  </g>
+</svg>

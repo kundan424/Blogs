@@ -598,7 +598,7 @@
             "noteSlug": "spring-bean-definitions-naming-scopes",
             "description": "Core architecture of Bean Definitions, container naming conventions, and scoping mechanics across singleton, prototype, request, and session scopes.",
             "status": "published",
-            "readTime": "22m read",
+            "readTime": "14m read",
             "topics": [
               "spring-core",
               "beans",
@@ -611,9 +611,10 @@
             "id": "sb-4-2",
             "number": "4.2",
             "title": "Bean Lifecycle Callbacks: Initialization, Destruction & Post-Processors",
+            "noteSlug": "spring-bean-lifecycle-callbacks-and-post-processors",
             "description": "Complete lifecycle traversal: @PostConstruct, @PreDestroy, InitializingBean, DisposableBean, and BeanPostProcessor hook mechanics.",
-            "status": "upcoming",
-            "readTime": "12m read",
+            "status": "published",
+            "readTime": "14m read",
             "topics": [
               "spring-core",
               "bean-lifecycle",
@@ -632,9 +633,10 @@
             "id": "sb-5-1",
             "number": "5.1",
             "title": "Annotation-Driven Configuration: @Configuration, @Bean & Component Scanning",
+            "noteSlug": "spring-annotation-configuration-bean-and-component-scanning",
             "description": "@Configuration CGLIB proxy semantics, @Bean factory methods, and stereotype discovery (@Component, @Service, @Repository, @ComponentScan).",
-            "status": "upcoming",
-            "readTime": "09m read",
+            "status": "published",
+            "readTime": "11m read",
             "topics": [
               "spring-core",
               "configuration",
@@ -645,9 +647,10 @@
             "id": "sb-5-2",
             "number": "5.2",
             "title": "Bean Disambiguation: @Autowired, @Qualifier & @Primary Resolution",
+            "noteSlug": "spring-bean-disambiguation-autowired-qualifier-and-primary",
             "description": "Resolving NoUniqueBeanDefinitionException using @Qualifier, setting default fallbacks with @Primary, and collection injection patterns.",
-            "status": "upcoming",
-            "readTime": "08m read",
+            "status": "published",
+            "readTime": "10m read",
             "topics": [
               "spring-core",
               "autowired",
@@ -687,8 +690,9 @@
             "id": "sb-7-1",
             "number": "7.1",
             "title": "AOP Core Primitives: Cross-Cutting Concerns, Pointcuts & JoinPoints",
+            "noteSlug": "spring-aop-core-primitives-pointcuts-joinpoints-and-proxies",
             "description": "Decomposing cross-cutting concerns: Aspects, JoinPoints, Pointcut expression syntax (execution, within, @annotation), and JDK Dynamic Proxy vs CGLIB.",
-            "status": "upcoming",
+            "status": "published",
             "readTime": "11m read",
             "topics": [
               "spring-aop",
@@ -700,8 +704,9 @@
             "id": "sb-7-2",
             "number": "7.2",
             "title": "Practical Advices: Intercepting Logging, Performance Timing & Transactions",
+            "noteSlug": "spring-aop-practical-advices-before-after-around-proceedingjoinpoint",
             "description": "Writing production advices: @Before input validation, @AfterReturning audits, and @Around ProceedingJoinPoint for method execution telemetry.",
-            "status": "upcoming",
+            "status": "published",
             "readTime": "10m read",
             "topics": [
               "spring-aop",
@@ -724,7 +729,7 @@
             "noteSlug": "what-is-spring-boot-opinionated-conventions-initializr-anatomy",
             "description": "The philosophy of opinionated conventions over configuration, starter dependencies, dependency management BOMs, and the anatomy of a generated Spring Initializr project.",
             "status": "published",
-            "readTime": "20m read",
+            "readTime": "11m read",
             "topics": [
               "spring-boot",
               "conventions",
@@ -740,7 +745,7 @@
             "noteSlug": "anatomy-spring-boot-application-configuration-autoconfiguration-componentscan",
             "description": "Deep breakdown of the composite meta-annotation: @SpringBootConfiguration and CGLIB proxyBeanMethods, @EnableAutoConfiguration and Spring Boot 3 AutoConfiguration.imports, and @ComponentScan package scanning invariants.",
             "status": "published",
-            "readTime": "20m read",
+            "readTime": "11m read",
             "topics": [
               "spring-boot",
               "auto-configuration",
@@ -756,7 +761,7 @@
             "noteSlug": "embedded-servlet-containers-tomcat-jetty-undertow-web-vs-app-servers",
             "description": "Architectural paradigms of Web Servers, Servlet Containers, and Application Servers, embedded container mechanics, and thread models across Tomcat, Jetty, and Undertow with Java 21 Virtual Threads.",
             "status": "published",
-            "readTime": "22m read",
+            "readTime": "11m read",
             "topics": [
               "tomcat",
               "jetty",
@@ -773,7 +778,7 @@
             "noteSlug": "spring-boot-external-configuration-yaml-profiles-configurationproperties",
             "description": "Property precedence order, application.properties vs YAML hierarchy, environment profiles, and type-safe @ConfigurationProperties validation using Java 21 records.",
             "status": "published",
-            "readTime": "22m read",
+            "readTime": "11m read",
             "topics": [
               "spring-boot",
               "configuration",
@@ -813,7 +818,7 @@
             "noteSlug": "spring-mvc-architecture-dispatcherservlet-handlermappings-httpmessageconverters",
             "description": "The anatomy of an incoming HTTP request: Front Controller pattern, DispatcherServlet doDispatch loop, HandlerMapping resolution, HandlerAdapter argument binding, and Jackson HttpMessageConverters.",
             "status": "published",
-            "readTime": "24m read",
+            "readTime": "11m read",
             "topics": [
               "spring-mvc",
               "dispatcher-servlet",
@@ -830,7 +835,7 @@
             "noteSlug": "spring-boot-rest-controllers-path-variables-request-bodies-headers",
             "description": "Developing production REST endpoints: @RestController semantics, HTTP verb contracts, @PathVariable, @RequestParam, @RequestBody with Jakarta validation, and @RequestHeader.",
             "status": "published",
-            "readTime": "25m read",
+            "readTime": "11m read",
             "topics": [
               "rest-controllers",
               "spring-mvc",
@@ -847,7 +852,7 @@
             "noteSlug": "spring-boot-response-handling-responseentity-status-codes-custom-envelopes",
             "description": "Crafting consistent API contracts: ResponseEntity<T>, setting Location headers on 201 Created, 204 No Content, and unified enterprise response envelopes.",
             "status": "published",
-            "readTime": "22m read",
+            "readTime": "11m read",
             "topics": [
               "response-entity",
               "http-status-codes",

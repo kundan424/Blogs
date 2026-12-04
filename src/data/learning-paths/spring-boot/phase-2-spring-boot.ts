@@ -19,7 +19,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'The philosophy of opinionated conventions over configuration, starter dependencies, dependency management BOMs, and the anatomy of a generated Spring Initializr project.',
         status: 'published',
-        readTime: '20m read',
+        readTime: '11m read',
         topics: ['spring-boot', 'conventions', 'starters', 'initializr', 'maven'],
       },
       {
@@ -30,7 +30,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'Deep breakdown of the composite meta-annotation: @SpringBootConfiguration and CGLIB proxyBeanMethods, @EnableAutoConfiguration and Spring Boot 3 AutoConfiguration.imports, and @ComponentScan package scanning invariants.',
         status: 'published',
-        readTime: '20m read',
+        readTime: '11m read',
         topics: ['spring-boot', 'auto-configuration', 'component-scan', 'configuration', 'architecture'],
       },
       {
@@ -41,7 +41,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'Architectural paradigms of Web Servers, Servlet Containers, and Application Servers, embedded container mechanics, and thread models across Tomcat, Jetty, and Undertow with Java 21 Virtual Threads.',
         status: 'published',
-        readTime: '22m read',
+        readTime: '11m read',
         topics: ['tomcat', 'jetty', 'undertow', 'servlet-containers', 'architecture', 'virtual-threads'],
       },
       {
@@ -52,7 +52,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'Property precedence order, application.properties vs YAML hierarchy, environment profiles, and type-safe @ConfigurationProperties validation using Java 21 records.',
         status: 'published',
-        readTime: '22m read',
+        readTime: '11m read',
         topics: ['spring-boot', 'configuration', 'yaml', 'profiles', 'configuration-properties', 'architecture'],
       },
       {
@@ -83,7 +83,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'The anatomy of an incoming HTTP request: Front Controller pattern, DispatcherServlet doDispatch loop, HandlerMapping resolution, HandlerAdapter argument binding, and Jackson HttpMessageConverters.',
         status: 'published',
-        readTime: '24m read',
+        readTime: '11m read',
         topics: ['spring-mvc', 'dispatcher-servlet', 'handler-mapping', 'http-message-converters', 'architecture', 'rest-api'],
       },
       {
@@ -94,7 +94,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'Developing production REST endpoints: @RestController semantics, HTTP verb contracts, @PathVariable, @RequestParam, @RequestBody with Jakarta validation, and @RequestHeader.',
         status: 'published',
-        readTime: '25m read',
+        readTime: '11m read',
         topics: ['rest-controllers', 'spring-mvc', 'rest-api', 'spring-boot', 'architecture', 'api-design'],
       },
       {
@@ -105,7 +105,7 @@ export const phase2Modules: LearningModule[] = [
         description:
           'Crafting consistent API contracts: ResponseEntity<T>, setting Location headers on 201 Created, 204 No Content, and unified enterprise response envelopes.',
         status: 'published',
-        readTime: '22m read',
+        readTime: '11m read',
         topics: ['response-entity', 'http-status-codes', 'response-envelope', 'rest-api', 'spring-boot', 'api-design'],
       },
     ],

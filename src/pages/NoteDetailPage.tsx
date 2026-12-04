@@ -31,16 +31,6 @@ export const NoteDetailPage: React.FC = () => {
     return loaded.length > 0 ? loaded : notes;
   }, []);
 
-  const currentIndex = allNotes.findIndex((n) => n.slug === note.slug);
-  const prevNote =
-    currentIndex > 0
-      ? allNotes[currentIndex - 1]
-      : allNotes[allNotes.length - 1];
-  const nextNote =
-    currentIndex >= 0 && currentIndex < allNotes.length - 1
-      ? allNotes[currentIndex + 1]
-      : allNotes[0];
-
   // Check if this note is part of any structured learning path
   const linkedCurriculum = useMemo(() => {
     const paths = getAllLearningPaths();
@@ -58,6 +48,62 @@ export const NoteDetailPage: React.FC = () => {
     }
     return undefined;
   }, [note.slug]);
+
+  const { prevNote, nextNote } = useMemo(() => {
+    const noteBySlug = new Map(allNotes.map((n) => [n.slug, n]));
+
+    if (linkedCurriculum) {
+      const orderedLessons = linkedCurriculum.path.modules.flatMap((m) =>
+        m.lessons
+          .filter((l) => l.status !== 'upcoming' && l.noteSlug && noteBySlug.has(l.noteSlug))
+          .map((l) => ({
+            lesson: l,
+            noteData: noteBySlug.get(l.noteSlug!)!,
+          }))
+      );
+
+      const lessonIdx = orderedLessons.findIndex(
+        (entry) => entry.lesson.noteSlug === note.slug
+      );
+
+      if (lessonIdx !== -1) {
+        const prevEntry = lessonIdx > 0 ? orderedLessons[lessonIdx - 1] : undefined;
+        const nextEntry =
+          lessonIdx < orderedLessons.length - 1 ? orderedLessons[lessonIdx + 1] : undefined;
+
+        return {
+          prevNote: prevEntry
+            ? {
+                slug: prevEntry.noteData.slug,
+                title: `${prevEntry.lesson.number} ${prevEntry.lesson.title}`,
+                subjectName: prevEntry.noteData.subjectName,
+                readTime: prevEntry.lesson.readTime || prevEntry.noteData.readTime,
+              }
+            : undefined,
+          nextNote: nextEntry
+            ? {
+                slug: nextEntry.noteData.slug,
+                title: `${nextEntry.lesson.number} ${nextEntry.lesson.title}`,
+                subjectName: nextEntry.noteData.subjectName,
+                readTime: nextEntry.lesson.readTime || nextEntry.noteData.readTime,
+              }
+            : undefined,
+        };
+      }
+    }
+
+    const sameSubjectNotes = allNotes.filter((n) => n.subjectSlug === note.subjectSlug);
+    const pool = sameSubjectNotes.length > 0 ? sameSubjectNotes : allNotes;
+    const currentIndex = pool.findIndex((n) => n.slug === note.slug);
+
+    return {
+      prevNote: currentIndex > 0 ? pool[currentIndex - 1] : undefined,
+      nextNote:
+        currentIndex >= 0 && currentIndex < pool.length - 1
+          ? pool[currentIndex + 1]
+          : undefined,
+    };
+  }, [allNotes, linkedCurriculum, note.slug, note.subjectSlug]);
 
   const [comments, setComments] = useState<CommentItem[]>(() => {
     try {
@@ -466,7 +512,7 @@ export const NoteDetailPage: React.FC = () => {
                   {nextNote && (
                     <Link
                       to={`/notes/${nextNote.slug}`}
-                      className="group flex flex-col justify-between p-5 rounded-[20px] bg-[#f0f0f0] dark:bg-[#1a1a1a] border border-[#d9d9d9] dark:border-[#333333] hover:border-[#161616] dark:hover:border-[#ffffff] transition-all sm:text-right"
+                      className={`group flex flex-col justify-between p-5 rounded-[20px] bg-[#f0f0f0] dark:bg-[#1a1a1a] border border-[#d9d9d9] dark:border-[#333333] hover:border-[#161616] dark:hover:border-[#ffffff] transition-all sm:text-right ${!prevNote ? 'sm:col-start-2' : ''}`}
                     >
                       <div className="flex items-center sm:justify-end gap-1.5 font-mono text-[11px] text-[#8f8f8f] uppercase tracking-[0.02em] mb-2 group-hover:text-[#161616] dark:group-hover:text-[#ffffff] transition-colors">
                         <span>NEXT NOTE</span>

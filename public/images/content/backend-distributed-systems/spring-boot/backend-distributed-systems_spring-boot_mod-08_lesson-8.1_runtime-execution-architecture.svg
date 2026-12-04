@@ -116,8 +116,10 @@
     .title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; fill: var(--diag-text-title); letter-spacing: 0.5px; }
     .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-text-sub); }
     .header { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); text-transform: uppercase; letter-spacing: 1.5px; }
+    .header-light { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: #ffffff; text-transform: uppercase; letter-spacing: 1.5px; }
     .solid-arrow { stroke: var(--diag-arrow-indigo); stroke-width: 2; fill: none; marker-end: url(#arrow); }
     .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: var(--diag-text-badge); }
+    .badge-light { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; fill: #ffffff; }
   </style>
 
   <!-- Background Canvas -->
@@ -130,8 +132,8 @@
   <!-- Step 01: Client Request Ingress -->
   <g transform="translate(40, 85)" filter="url(#shadow)">
     <rect width="130" height="135" rx="10" fill="var(--diag-box-bg)" stroke="var(--diag-box-border)" stroke-width="1.5" />
-    <circle cx="65" cy="40" r="18" fill="var(--diag-box-inner)" stroke="#111a4a" stroke-width="1.5" />
-    <text x="65" y="45" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#111a4a">HTTP</text>
+    <circle cx="65" cy="40" r="18" fill="var(--diag-box-inner)" stroke="var(--diag-box-border)" stroke-width="1.5" />
+    <text x="65" y="45" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="var(--diag-text-title)">HTTP</text>
     <text x="65" y="80" text-anchor="middle" class="title">Client Request</text>
     <text x="65" y="98" text-anchor="middle" class="subtitle">REST / JSON</text>
     <text x="65" y="116" text-anchor="middle" class="badge">:8080</text>
@@ -144,7 +146,7 @@
   <g transform="translate(210, 78)" filter="url(#shadow)">
     <rect width="170" height="150" rx="10" fill="var(--diag-box-bg)" stroke="var(--diag-box-border)" stroke-width="1.5" />
     <rect x="12" y="12" width="146" height="24" rx="6" fill="#111a4a" />
-    <text x="85" y="28" text-anchor="middle" class="header" fill="#ffffff">01. Web Server</text>
+    <text x="85" y="28" text-anchor="middle" class="header-light">01. Web Server</text>
     <text x="85" y="65" text-anchor="middle" class="title">Embedded Tomcat</text>
     <text x="85" y="85" text-anchor="middle" class="subtitle">Worker Thread Pool</text>
     <rect x="25" y="104" width="120" height="26" rx="6" fill="var(--diag-box-inner)" stroke="var(--diag-box-inner-border)" stroke-width="1" />
@@ -158,7 +160,7 @@
   <g transform="translate(420, 70)" filter="url(#shadow)">
     <rect width="230" height="168" rx="10" fill="var(--diag-front-bg)" stroke="var(--diag-front-border)" stroke-width="1.5" />
     <rect x="12" y="12" width="206" height="24" rx="6" fill="#1b2d70" />
-    <text x="115" y="28" text-anchor="middle" class="header" fill="#ffffff">02. Front Controller</text>
+    <text x="115" y="28" text-anchor="middle" class="header-light">02. Front Controller</text>
     <text x="115" y="63" text-anchor="middle" class="title" font-size="14px">DispatcherServlet</text>
     <text x="115" y="82" text-anchor="middle" class="subtitle">Central Request Orchestration</text>
     
@@ -181,19 +183,19 @@
   <g transform="translate(690, 70)" filter="url(#shadow)">
     <rect width="230" height="168" rx="10" fill="var(--diag-app-bg)" stroke="var(--diag-app-border)" stroke-width="1.5" />
     <rect x="12" y="12" width="206" height="24" rx="6" fill="#167e6c" />
-    <text x="115" y="28" text-anchor="middle" class="header" fill="#ffffff">03. Application Beans</text>
+    <text x="115" y="28" text-anchor="middle" class="header-light">03. Application Beans</text>
     
     <g transform="translate(15, 46)">
       <rect width="200" height="30" rx="6" fill="var(--diag-app-inner)" stroke="var(--diag-app-border)" stroke-width="1" />
-      <text x="100" y="66" text-anchor="middle" class="title" font-size="12px">@RestController</text>
+      <text x="100" y="19" text-anchor="middle" class="title" font-size="12px">@RestController</text>
     </g>
     <g transform="translate(15, 84)">
       <rect width="200" height="30" rx="6" fill="var(--diag-app-inner)" stroke="var(--diag-app-border)" stroke-width="0.8" />
-      <text x="100" y="104" text-anchor="middle" class="title" font-size="12px">@Service (Business Logic)</text>
+      <text x="100" y="19" text-anchor="middle" class="title" font-size="12px">@Service (Business Logic)</text>
     </g>
     <g transform="translate(15, 122)">
       <rect width="200" height="30" rx="6" fill="var(--diag-app-inner)" stroke="var(--diag-app-border)" stroke-width="0.8" />
-      <text x="100" y="142" text-anchor="middle" class="title" font-size="12px">@Repository (Spring Data)</text>
+      <text x="100" y="19" text-anchor="middle" class="title" font-size="12px">@Repository (Spring Data)</text>
     </g>
   </g>
 
@@ -206,7 +208,7 @@
     
     <!-- Context Header -->
     <rect x="16" y="14" width="848" height="26" rx="6" fill="var(--diag-ioc-hdr-bg)" />
-    <text x="440" y="31" text-anchor="middle" class="header" fill="var(--diag-ioc-hdr-text)">
+    <text x="440" y="31" text-anchor="middle" class="header-light">
       SPRING APPLICATIONCONTEXT (IoC &amp; AUTO-CONFIGURATION ENGINE)
     </text>
 
@@ -218,7 +220,7 @@
       <text x="130" y="66" text-anchor="middle" class="subtitle">@ConditionalOnClass</text>
       <text x="130" y="86" text-anchor="middle" class="subtitle">@ConditionalOnMissingBean</text>
       <rect x="50" y="94" width="160" height="14" rx="3" fill="#111a4a" />
-      <text x="130" y="105" text-anchor="middle" class="badge" fill="#ffffff" font-size="9px">ConditionEvaluationReport</text>
+      <text x="130" y="105" text-anchor="middle" class="badge-light">ConditionEvaluationReport</text>
     </g>
 
     <!-- Sub-Box 2: Bean Lifecycle & DI -->

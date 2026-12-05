@@ -450,12 +450,12 @@
   {
     "id": "spring-boot-production-mastery",
     "slug": "spring-boot-production-mastery",
-    "title": "Spring Boot 3 & Microservices Architecture",
-    "description": "A comprehensive, step-by-step staircase roadmap from foundational build tools and networking to Spring Framework core, Spring Boot 3 REST APIs, JPA persistence, cloud-native infrastructure, distributed messaging, and Kubernetes orchestration.",
+    "title": "Spring Boot",
+    "description": "A comprehensive, step-by-step staircase roadmap from foundational build tools and networking to Spring Framework core, Spring Boot 3 REST APIs, JPA persistence, security, testing, observability, and cloud-native deployment.",
     "subjectSlug": "backend-distributed-systems",
     "icon": "developer_mode",
     "level": "Production Scale",
-    "estimatedDuration": "35 Modules • 75 Lessons",
+    "estimatedDuration": "23 Modules • 72 Lessons",
     "modules": [
       {
         "id": "sb-mod-01",
@@ -1439,46 +1439,123 @@
       {
         "id": "sb-mod-18",
         "number": "18",
-        "title": "Spring Security 6 & Modern Stateless Authentication",
-        "description": "Security filter chain lifecycle, lambda DSL configuration, stateless JWT authentication, and method security.",
+        "title": "Spring Security 6",
+        "description": "Step-by-step Spring Security 6 mastery: why a security layer matters, internal mechanics, authentication vs. authorization, RBAC/permissions, CSRF, JWT, OAuth 2, and securing REST APIs.",
         "lessons": [
           {
             "id": "sb-18-1",
             "number": "18.1",
-            "title": "SecurityFilterChain Architecture & Non-Deprecated Lambda DSL Configuration",
-            "description": "Replacing legacy WebSecurityConfigurerAdapter: configuring SecurityFilterChain bean, authorizeHttpRequests lambda DSL, AuthenticationManager, and BCryptPasswordEncoder.",
-            "status": "upcoming",
-            "readTime": "12m read",
+            "title": "Why Spring Security? The Missing Security Layer & Runtime Access Control",
+            "noteSlug": "spring-security-6-introduction-missing-security-layer-runtime-access-control",
+            "description": "Why clean APIs without a security layer leave banking, e-commerce, and fintech apps exposed, what Spring Security handles beyond login/logout, runtime access control across Admin, Privileged, Normal, and Unauthenticated users, and the Spring Security 6 roadmap.",
+            "status": "published",
+            "readTime": "04m read",
             "topics": [
               "spring-security",
+              "spring-security-6",
               "security",
-              "authentication"
+              "authentication",
+              "authorization"
             ]
           },
           {
             "id": "sb-18-2",
             "number": "18.2",
-            "title": "Stateless Authentication with JWT: Issuance, Signature Verification & Claims",
-            "description": "Building a stateless JWT filter: token generation (HMAC/RSA), extracting claims, signature verification, and populating SecurityContextHolder without server sessions.",
-            "status": "upcoming",
-            "readTime": "14m read",
+            "title": "Form & Session Authentication Explained",
+            "noteSlug": "spring-security-6-form-and-session-authentication-explained",
+            "description": "How adding spring-boot-starter-security triggers form login, JSESSIONID cookie mechanics across browsers and /logout, application.properties credentials, and internal execution across SecurityFilterChain, ProviderManager, DaoAuthenticationProvider, and Tomcat HttpSession.",
+            "status": "published",
+            "readTime": "10m read",
             "topics": [
-              "jwt",
-              "stateless-auth",
-              "spring-security"
+              "spring-security",
+              "spring-security-6",
+              "form-authentication",
+              "session-authentication",
+              "jsessionid"
             ]
           },
           {
             "id": "sb-18-3",
             "number": "18.3",
-            "title": "Role-Based Access Control (RBAC) & Method Security with @PreAuthorize",
-            "description": "Enabling method security with @EnableMethodSecurity: hasRole vs hasAuthority, SpEL expressions in @PreAuthorize, and securing service methods.",
-            "status": "upcoming",
+            "title": "Basic Authentication Explained: SecurityConfig, MySQL & BCryptPasswordEncoder",
+            "noteSlug": "spring-security-6-basic-authentication-securityconfig-mysql-bcrypt",
+            "description": "Overriding form login with SecurityConfig (@EnableWebSecurity, SecurityFilterChain), Authorization: Basic Base64 headers in Postman, requestMatchers().permitAll(), migrating credentials to MySQL via UserDetailsService and BCryptPasswordEncoder, and tracing BasicAuthenticationFilter through DaoAuthenticationProvider.",
+            "status": "published",
             "readTime": "09m read",
             "topics": [
-              "rbac",
+              "spring-security",
+              "spring-security-6",
+              "basic-authentication",
+              "userdetailsservice",
+              "bcrypt",
+              "mysql"
+            ]
+          },
+          {
+            "id": "sb-18-4",
+            "number": "18.4",
+            "title": "CSRF Attack & CSRF Token Protection Explained",
+            "noteSlug": "spring-security-6-csrf-attack-and-csrf-token-protection",
+            "description": "How Cross-Site Request Forgery exploits JSESSIONID cookies, replicating GET vs. POST (/bank/debit) attacks locally, exposing CsrfToken via /csrf and X-CSRF-TOKEN in Postman, and hidden _csrf form fields on /logout.",
+            "status": "published",
+            "readTime": "09m read",
+            "topics": [
+              "spring-security",
+              "spring-security-6",
+              "csrf",
+              "csrf-token",
+              "web-security",
+              "jsessionid"
+            ]
+          },
+          {
+            "id": "sb-18-5",
+            "number": "18.5",
+            "title": "JWT (JSON Web Token) Authentication in Spring Security 6",
+            "noteSlug": "spring-security-6-jwt-json-web-token-authentication",
+            "description": "Stateless JWT authentication from first principles: header.payload.signature anatomy (Base64URL vs. secret signing), JwtService with JJWT, /users/authenticate with AuthenticationManager, JwtFilter (OncePerRequestFilter), and deleted-user revocation trade-offs.",
+            "status": "published",
+            "readTime": "19m read",
+            "topics": [
+              "spring-security",
+              "spring-security-6",
+              "jwt",
+              "json-web-token",
+              "stateless-authentication",
+              "onceperrequestfilter"
+            ]
+          },
+          {
+            "id": "sb-18-6",
+            "number": "18.6",
+            "title": "Authorization in Spring Security 6: Roles, Permissions & Method Security",
+            "noteSlug": "spring-security-6-authorization-roles-permissions-method-security",
+            "description": "Implementing RBAC (ROLE_ADMIN, ROLE_STAFF, ROLE_GUEST) across UserEntity, UserService, JwtService, and JwtFilter; hasRole vs. hasAuthority; AuthorizationManager internals; @PreAuthorize / @PostAuthorize; and decoupled Role-to-Permission enums.",
+            "status": "published",
+            "readTime": "14m read",
+            "topics": [
+              "spring-security",
+              "spring-security-6",
               "authorization",
-              "spring-security"
+              "rbac",
+              "method-security",
+              "preauthorize"
+            ]
+          },
+          {
+            "id": "sb-18-7",
+            "number": "18.7",
+            "title": "OAuth 2.0 Explained from Scratch & Google Sign-In in Spring Security 6",
+            "noteSlug": "spring-security-6-oauth2-explained-google-login-spring-boot",
+            "description": "End-to-end OAuth 2.0 Authorization Code flow traced live in DevTools (client_id, redirect_uri, scope, response_type=code, state, S2S token exchange), Google Cloud Console setup, and Spring Boot oauth2-client + @AuthenticationPrincipal OAuth2User.",
+            "status": "published",
+            "readTime": "12m read",
+            "topics": [
+              "spring-security",
+              "spring-security-6",
+              "oauth2",
+              "authorization-code-flow",
+              "google-oauth"
             ]
           }
         ]
@@ -1568,429 +1645,12 @@
       {
         "id": "sb-mod-21",
         "number": "21",
-        "title": "Monolith vs. Microservices Architectural Trade-offs",
-        "description": "Modular monolith design, distributed computing fallacies, organizational coupling, and service extraction criteria.",
-        "lessons": [
-          {
-            "id": "sb-21-1",
-            "number": "21.1",
-            "title": "Modular Monoliths vs Microservices & The Fallacies of Distributed Computing",
-            "description": "When microservices are the wrong choice, modular boundaries with Spring Modulith, and the 8 Fallacies of Distributed Computing (latency is not zero, network is unreliable).",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "architecture",
-              "microservices",
-              "modular-monolith"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-22",
-        "number": "22",
-        "title": "Domain-Driven Design (DDD) Fundamentals",
-        "description": "Strategic domain modeling, ubiquitous language, bounded contexts, and preventing distributed monoliths.",
-        "lessons": [
-          {
-            "id": "sb-22-1",
-            "number": "22.1",
-            "title": "Strategic DDD: Bounded Contexts, Ubiquitous Language & Context Mapping",
-            "description": "Decomposing enterprise domains: identifying core, supporting, and generic subdomains, establishing context boundaries, and defining upstream/downstream context maps.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "ddd",
-              "domain-driven-design",
-              "system-design"
-            ]
-          },
-          {
-            "id": "sb-22-2",
-            "number": "22.2",
-            "title": "Subdomain Classification & Preventing the Distributed Monolith Anti-Pattern",
-            "description": "Identifying anti-patterns: shared domain models, synchronized lockstep deployments, and chatty inter-service synchronous dependency webs.",
-            "status": "upcoming",
-            "readTime": "10m read",
-            "topics": [
-              "anti-patterns",
-              "microservices",
-              "architecture"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-23",
-        "number": "23",
-        "title": "Database per Microservice & Data Boundaries",
-        "description": "Service data isolation, multi-tenancy models, and eventual consistency across distributed boundaries.",
-        "lessons": [
-          {
-            "id": "sb-23-1",
-            "number": "23.1",
-            "title": "Service Autonomy & Multi-Tenant Database Isolation Strategies",
-            "description": "Why microservices must never share a database, comparative analysis of Database-per-tenant, Schema-per-tenant, and Column Discriminator models.",
-            "status": "published",
-            "noteSlug": "designing-multi-tenant-database-isolation-saas",
-            "readTime": "12m read",
-            "topics": [
-              "microservices",
-              "database",
-              "multi-tenancy",
-              "saas"
-            ]
-          },
-          {
-            "id": "sb-23-2",
-            "number": "23.2",
-            "title": "Distributed Data Synchronization & Consistency Challenges",
-            "description": "Embracing eventual consistency: eliminating distributed database foreign keys, asynchronous replication streams, and event-driven data hydration.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "distributed-systems",
-              "eventual-consistency",
-              "database"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-24",
-        "number": "24",
-        "title": "Centralized Configuration (Spring Cloud Config)",
-        "description": "Centralized repository configuration, Git and Vault backends, and dynamic property refresh with Spring Cloud Bus.",
-        "lessons": [
-          {
-            "id": "sb-24-1",
-            "number": "24.1",
-            "title": "Centralized Configuration Server with Git & HashiCorp Vault Backends",
-            "description": "Setting up Spring Cloud Config Server: externalizing application.yml to Git, secret encryption with Vault, and bootstrap configuration injection.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "spring-cloud",
-              "config-server",
-              "devops"
-            ]
-          },
-          {
-            "id": "sb-24-2",
-            "number": "24.2",
-            "title": "Dynamic Runtime Refresh with @RefreshScope & Spring Cloud Bus",
-            "description": "Runtime property reloads without application restarts: @RefreshScope bean re-instantiation, actuator /actuator/refresh, and broadcast webhooks via Kafka/RabbitMQ Bus.",
-            "status": "upcoming",
-            "readTime": "10m read",
-            "topics": [
-              "spring-cloud",
-              "refresh-scope",
-              "dynamic-config"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-25",
-        "number": "25",
-        "title": "Service Registration & Discovery",
-        "description": "Service registry topologies, dynamic ephemeral IP address resolution, and client-side load balancing.",
-        "lessons": [
-          {
-            "id": "sb-25-1",
-            "number": "25.1",
-            "title": "Eureka Server Registry Topology, Heartbeats & Client-Side Load Balancing",
-            "description": "Netflix Eureka server and client integration, heartbeat renewal leases, self-preservation mode, and client-side load balancing with Spring Cloud LoadBalancer.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "eureka",
-              "service-discovery",
-              "load-balancing"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-26",
-        "number": "26",
-        "title": "Inter-Service Synchronous Communication",
-        "description": "Synchronous RPC communication, modern WebClient, Spring 6 HTTP Interfaces, and declarative OpenFeign clients.",
-        "lessons": [
-          {
-            "id": "sb-26-1",
-            "number": "26.1",
-            "title": "RestTemplate vs WebClient vs Spring 6 Declarative HTTP Interfaces",
-            "description": "Deprecating RestTemplate: non-blocking reactive WebClient calls, and Spring 6 @HttpExchange declarative client interfaces with auto-generated proxies.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "webclient",
-              "http-interfaces",
-              "rest-rpc"
-            ]
-          },
-          {
-            "id": "sb-26-2",
-            "number": "26.2",
-            "title": "Declarative Inter-Service RPC with Spring Cloud OpenFeign",
-            "description": "Declaring typed interfaces with @FeignClient, request interceptors for auth headers, custom error decoders, and integrating client-side load balancers.",
-            "status": "upcoming",
-            "readTime": "10m read",
-            "topics": [
-              "feign",
-              "openfeign",
-              "spring-cloud"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-27",
-        "number": "27",
-        "title": "API Gateway (Spring Cloud Gateway)",
-        "description": "Reactive Netty edge proxying, route predicates, filter transformation pipelines, and centralized rate limiting.",
-        "lessons": [
-          {
-            "id": "sb-27-1",
-            "number": "27.1",
-            "title": "Reactive Netty Ingress Architecture: Routes, Predicates & Filter Pipelines",
-            "description": "Spring Cloud Gateway built on Project Reactor & Netty: route mapping, Path/Method/Header predicates, and pre/post GatewayFilter factories.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "api-gateway",
-              "spring-cloud-gateway",
-              "reactive"
-            ]
-          },
-          {
-            "id": "sb-27-2",
-            "number": "27.2",
-            "title": "Edge Concerns: Token Bucket Rate Limiting, CORS & JWT Header Forwarding",
-            "description": "Production edge enforcement: Redis-backed token bucket rate limiting (RequestRateLimiter), cross-origin resource sharing, and token relay to internal microservices.",
-            "status": "upcoming",
-            "readTime": "13m read",
-            "topics": [
-              "rate-limiting",
-              "redis",
-              "api-gateway",
-              "cors"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-28",
-        "number": "28",
-        "title": "Resiliency & Fault Tolerance (Resilience4j)",
-        "description": "Circuit breakers, retry mechanisms with exponential backoff, rate limiters, and thread pool bulkheads.",
-        "lessons": [
-          {
-            "id": "sb-28-1",
-            "number": "28.1",
-            "title": "Circuit Breaker State Machine: Closed, Open, Half-Open & Fallback Recovery",
-            "description": "Resilience4j circuit breaker mechanics: sliding window metrics (count-based vs time-based), failure rate thresholds, state transitions, and graceful degradation via fallbackMethod.",
-            "status": "upcoming",
-            "readTime": "13m read",
-            "topics": [
-              "circuit-breaker",
-              "resilience4j",
-              "fault-tolerance"
-            ]
-          },
-          {
-            "id": "sb-28-2",
-            "number": "28.2",
-            "title": "Retry with Exponential Backoff, Rate Limiter & Thread Pool Bulkheads",
-            "description": "Preventing thundering herds: exponential backoff with randomized jitter, bulkhead thread pool isolation to prevent cascading resource starvation.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "resilience4j",
-              "bulkhead",
-              "rate-limiter"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-29",
-        "number": "29",
-        "title": "Asynchronous Messaging with Apache Kafka & RabbitMQ",
-        "description": "Event-driven communication, message broker topologies, Kafka partition mechanics, and consumer groups.",
-        "lessons": [
-          {
-            "id": "sb-29-1",
-            "number": "29.1",
-            "title": "Message Broker Selection: Apache Kafka vs RabbitMQ Architectural Trade-offs",
-            "description": "AMQP smart broker/dumb consumer model (RabbitMQ) vs distributed append-only commit log (Kafka): throughput, message ordering, and retention semantics.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "kafka",
-              "rabbitmq",
-              "messaging",
-              "event-driven"
-            ]
-          },
-          {
-            "id": "sb-29-2",
-            "number": "29.2",
-            "title": "Kafka Fundamentals: Topics, Partitions, Offsets & Consumer Groups",
-            "description": "Kafka internal layout: log segments, partition rebalances, consumer offset commit strategies (at-most-once, at-least-once, effectively-once), and producer partition keys.",
-            "status": "upcoming",
-            "readTime": "14m read",
-            "topics": [
-              "kafka",
-              "partitions",
-              "distributed-systems"
-            ]
-          },
-          {
-            "id": "sb-29-3",
-            "number": "29.3",
-            "title": "Event-Driven Microservices with Spring for Apache Kafka & Spring Cloud Stream",
-            "description": "Writing resilient Kafka producers with KafkaTemplate, concurrent message listeners with @KafkaListener, error handler Dead Letter Topics (DLT), and Spring Cloud Stream functional binders.",
-            "status": "upcoming",
-            "readTime": "13m read",
-            "topics": [
-              "spring-kafka",
-              "spring-cloud-stream",
-              "dead-letter-queue"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-30",
-        "number": "30",
-        "title": "Distributed Transactions & Data Consistency",
-        "description": "The 2PC dilemma, Saga pattern orchestration vs choreography, Transactional Outbox, and CQRS.",
-        "lessons": [
-          {
-            "id": "sb-30-1",
-            "number": "30.1",
-            "title": "The 2PC Dilemma & Saga Pattern: Orchestration vs Choreography",
-            "description": "Why Two-Phase Commit fails in microservices, implementing Saga transactions via Choreography (event-driven reactions) vs Orchestration (central state coordinator), and compensating actions.",
-            "status": "upcoming",
-            "readTime": "15m read",
-            "topics": [
-              "saga-pattern",
-              "distributed-transactions",
-              "consistency"
-            ]
-          },
-          {
-            "id": "sb-30-2",
-            "number": "30.2",
-            "title": "Transactional Outbox Pattern & CDC Streaming with Debezium",
-            "description": "Eliminating dual-write inconsistencies between RDBMS and Kafka: local outbox table transactions, PostgreSQL WAL tailing with Debezium CDC for guaranteed at-least-once delivery.",
-            "status": "upcoming",
-            "readTime": "14m read",
-            "topics": [
-              "outbox-pattern",
-              "cdc",
-              "debezium",
-              "kafka"
-            ]
-          },
-          {
-            "id": "sb-30-3",
-            "number": "30.3",
-            "title": "Command Query Responsibility Segregation (CQRS) Architecture",
-            "description": "Separating write models (relational transactional stores) from read models (Elasticsearch / Redis query projections) via asynchronous materialized view streams.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "cqrs",
-              "event-sourcing",
-              "architecture"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-31",
-        "number": "31",
-        "title": "Distributed Tracing & Centralized Observability",
-        "description": "Correlation ID propagation, Micrometer Tracing with Zipkin/Tempo, Prometheus metrics, and centralized logs.",
-        "lessons": [
-          {
-            "id": "sb-31-1",
-            "number": "31.1",
-            "title": "Distributed Tracing with Micrometer Tracing & Zipkin / Grafana Tempo",
-            "description": "End-to-end request tracing in Spring Boot 3: replacing Sleuth with Micrometer Tracing, traceId and spanId propagation across HTTP and Kafka headers, and visualizing spans in Zipkin/Tempo.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "tracing",
-              "micrometer",
-              "zipkin",
-              "observability"
-            ]
-          },
-          {
-            "id": "sb-31-2",
-            "number": "31.2",
-            "title": "Prometheus Metrics Scraping & Centralized Logging with Loki / ELK Stack",
-            "description": "Scraping Actuator metrics via Prometheus, building Grafana telemetry dashboards (P99 latency, JVM heap, thread count), and aggregating structured JSON logs via Grafana Loki or ELK.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "prometheus",
-              "grafana",
-              "loki",
-              "elk-stack"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-32",
-        "number": "32",
-        "title": "Distributed Security & OAuth2 Token Relay",
-        "description": "Centralized Identity Providers, Keycloak integration, OAuth2/OIDC PKCE flows, and token relay architectures.",
-        "lessons": [
-          {
-            "id": "sb-32-1",
-            "number": "32.1",
-            "title": "Centralized Identity Provider Integration (Keycloak / Auth0) & OIDC PKCE Flow",
-            "description": "Setting up Keycloak realm clients, authorization code flow with Proof Key for Code Exchange (PKCE), user credential delegation, and SSO token issuance.",
-            "status": "upcoming",
-            "readTime": "13m read",
-            "topics": [
-              "keycloak",
-              "oauth2",
-              "oidc",
-              "security"
-            ]
-          },
-          {
-            "id": "sb-32-2",
-            "number": "32.2",
-            "title": "API Gateway Token Relay & Microservice Downstream JWT Verification",
-            "description": "Securing the perimeter: API Gateway validates incoming bearer tokens, extracts user claims, and relays verified JWT headers down to internal services without internal re-authentication.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "token-relay",
-              "api-gateway",
-              "jwt",
-              "security"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-33",
-        "number": "33",
         "title": "Containerization with Docker & Buildpacks",
         "description": "Multi-stage Docker builds, layered JAR caching, Cloud-Native Buildpacks, and Docker Compose environments.",
         "lessons": [
           {
-            "id": "sb-33-1",
-            "number": "33.1",
+            "id": "sb-21-1",
+            "number": "21.1",
             "title": "Containerizing Spring Boot: Multi-Stage Builds, Layertools & Cloud-Native Buildpacks",
             "description": "Optimizing container images: extracting Spring Boot layertools JAR layers, multi-stage Docker caching, and generating container images without Dockerfiles via Cloud-Native Buildpacks.",
             "status": "published",
@@ -2004,10 +1664,10 @@
             ]
           },
           {
-            "id": "sb-33-2",
-            "number": "33.2",
+            "id": "sb-21-2",
+            "number": "21.2",
             "title": "Local Multi-Service Orchestration with Docker Compose",
-            "description": "Orchestrating microservices locally: defining docker-compose.yml for microservice containers, PostgreSQL, Apache Kafka, Redis, Zipkin, and Keycloak with healthcheck dependencies.",
+            "description": "Orchestrating Spring Boot locally: defining docker-compose.yml for your application container, PostgreSQL, and Redis with healthcheck dependencies.",
             "status": "upcoming",
             "readTime": "12m read",
             "topics": [
@@ -2019,14 +1679,14 @@
         ]
       },
       {
-        "id": "sb-mod-34",
-        "number": "34",
+        "id": "sb-mod-22",
+        "number": "22",
         "title": "Kubernetes (K8s) Fundamentals for Spring Boot",
-        "description": "Kubernetes primitives, Actuator health probes, ConfigMaps, Secrets, Ingress, and cloud-native service discovery.",
+        "description": "Kubernetes primitives, Actuator health probes, ConfigMaps, Secrets, and Ingress routing.",
         "lessons": [
           {
-            "id": "sb-34-1",
-            "number": "34.1",
+            "id": "sb-22-1",
+            "number": "22.1",
             "title": "K8s Architecture: Pods, Deployments, ReplicaSets & Cluster Services",
             "description": "Container orchestration primitives: Pod lifecycles, Deployments with rolling updates, ReplicaSets, and ClusterIP / NodePort / LoadBalancer service topologies.",
             "status": "upcoming",
@@ -2039,8 +1699,8 @@
             ]
           },
           {
-            "id": "sb-34-2",
-            "number": "34.2",
+            "id": "sb-22-2",
+            "number": "22.2",
             "title": "ConfigMaps, Secrets, Ingress Routing & Actuator Liveness/Readiness Probes",
             "description": "Production K8s configurations: injecting ConfigMaps & Secrets, configuring Ingress controllers, and binding Spring Boot Actuator probes to K8s livenessProbe and readinessProbe.",
             "status": "upcoming",
@@ -2051,31 +1711,18 @@
               "probes",
               "ingress"
             ]
-          },
-          {
-            "id": "sb-34-3",
-            "number": "34.3",
-            "title": "Kubernetes Native Service Discovery vs Eureka Replacement",
-            "description": "Why cloud-native deployments discard Eureka: leveraging Kubernetes CoreDNS and native K8s Service abstractions for transparent internal service discovery and load balancing.",
-            "status": "upcoming",
-            "readTime": "11m read",
-            "topics": [
-              "kubernetes",
-              "service-discovery",
-              "eureka-vs-k8s"
-            ]
           }
         ]
       },
       {
-        "id": "sb-mod-35",
-        "number": "35",
+        "id": "sb-mod-23",
+        "number": "23",
         "title": "CI/CD Automation Pipelines",
         "description": "Automated verification pipelines, linting, Testcontainers integration testing, and production registry publishing.",
         "lessons": [
           {
-            "id": "sb-35-1",
-            "number": "35.1",
+            "id": "sb-23-1",
+            "number": "23.1",
             "title": "Automated Delivery Pipelines: GitHub Actions, Testcontainers & Registry Publishing",
             "description": "Building enterprise CI/CD pipelines with GitHub Actions: automated linting, unit tests, Docker-in-Docker Testcontainers execution, image building, vulnerability scanning, and container registry publishing.",
             "status": "upcoming",
@@ -8852,7 +8499,7 @@
     "subjectSlug": "devops-cloud-infrastructure",
     "icon": "cloud_sync",
     "level": "Intermediate",
-    "estimatedDuration": "1 Module • 3 Lessons",
+    "estimatedDuration": "2 Modules • 4 Lessons",
     "modules": [
       {
         "id": "docker-mod-01",
@@ -8900,6 +8547,30 @@
               "docker",
               "performance",
               "security"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "docker-mod-02",
+        "number": "02",
+        "title": "Practical Docker, Spring Boot & Docker Compose",
+        "description": "End-to-end hands-on progression: why Docker solves environment drift, virtualization vs. containers, CLI lifecycle, OpenJDK/JShell, manual & Dockerfile Spring Boot builds, and multi-container Spring Boot + PostgreSQL with Docker Compose networks and volumes.",
+        "lessons": [
+          {
+            "id": "docker-2-1",
+            "number": "2.1",
+            "title": "Complete Docker & Multi-Container Docker Compose Guide: From Zero to Spring Boot + PostgreSQL",
+            "description": "Zero-skips practical walkthrough from virtualization vs. containerization and core Docker CLI commands to manual/Dockerfile Spring Boot builds, docker-compose.yml orchestration, custom bridge networks, and persistent PostgreSQL volumes.",
+            "status": "published",
+            "noteSlug": "docker-complete-guide-containers-spring-boot-docker-compose",
+            "readTime": "32m read",
+            "topics": [
+              "docker",
+              "docker-compose",
+              "spring-boot",
+              "postgresql",
+              "devops"
             ]
           }
         ]

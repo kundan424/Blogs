@@ -15,7 +15,7 @@ export const springBootPath: LearningPath = {
   subjectSlug: 'backend-distributed-systems',
   icon: 'developer_mode',
   level: 'Production Scale',
-  estimatedDuration: '23 Modules • 72 Lessons',
+  estimatedDuration: '23 Modules • 71 Lessons',
   modules: [
     ...phase0Modules,
     ...phase1Modules,

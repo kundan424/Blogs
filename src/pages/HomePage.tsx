@@ -132,8 +132,8 @@ export const HomePage: React.FC = () => {
       id: 0,
       title: 'Spring Boot',
       category: 'ENTERPRISE JAVA & RUNTIME',
-      badge: '23 MODULES • 72 LESSONS',
-      metric: '50 Published Notes Available',
+      badge: '23 MODULES • 71 LESSONS',
+      metric: '49 Published Notes Available',
       lead: 'A comprehensive staircase syllabus from build tools and Java 21 core to auto-configuration, JPA persistence, embedded Tomcat with Virtual Threads, security, and cloud-native deployment.',
       inputs: ['Maven Lifecycle', '@SpringBootApplication', 'DispatcherServlet', 'Hibernate Persistence', 'Virtual Threads'],
       status: 'Spring Boot 3.3.0 initialized. Embedded Tomcat listening on :8080 (Virtual Threads enabled)',
@@ -189,7 +189,7 @@ export const HomePage: React.FC = () => {
         moduleTitle: 'Spring Boot 3 Core, Auto-Configuration & Web Runtimes',
         category: 'FRAMEWORK INTERNALS',
         totalModules: '23 Modules',
-        totalArticles: '50 Notes Available',
+        totalArticles: '49 Notes Available',
         badge: 'SYLLABUS SPEC // 20M READ',
         chapters: [
           {
@@ -405,7 +405,7 @@ export const HomePage: React.FC = () => {
         moduleTitle: 'ORM Fundamentals & Hibernate Entity Mapping',
         category: 'DATABASE PERSISTENCE',
         totalModules: '23 Modules',
-        totalArticles: '50 Notes Available',
+        totalArticles: '49 Notes Available',
         badge: 'JPA SPEC // 22M READ',
         chapters: [
           {

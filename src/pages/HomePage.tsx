@@ -130,11 +130,11 @@ export const HomePage: React.FC = () => {
   const scenarios = [
     {
       id: 0,
-      title: 'Spring Boot 3 & Microservices Architecture',
+      title: 'Spring Boot',
       category: 'ENTERPRISE JAVA & RUNTIME',
-      badge: '35 MODULES • 75 LESSONS',
-      metric: '43 Published Notes Available',
-      lead: 'A comprehensive staircase syllabus from build tools and Java 21 core to auto-configuration, JPA persistence, embedded Tomcat with Virtual Threads, and distributed microservices.',
+      badge: '23 MODULES • 72 LESSONS',
+      metric: '50 Published Notes Available',
+      lead: 'A comprehensive staircase syllabus from build tools and Java 21 core to auto-configuration, JPA persistence, embedded Tomcat with Virtual Threads, security, and cloud-native deployment.',
       inputs: ['Maven Lifecycle', '@SpringBootApplication', 'DispatcherServlet', 'Hibernate Persistence', 'Virtual Threads'],
       status: 'Spring Boot 3.3.0 initialized. Embedded Tomcat listening on :8080 (Virtual Threads enabled)',
       link: '/learning-paths/spring-boot-production-mastery',
@@ -188,8 +188,8 @@ export const HomePage: React.FC = () => {
         moduleNumber: 'PHASE 02 // MODULE 08',
         moduleTitle: 'Spring Boot 3 Core, Auto-Configuration & Web Runtimes',
         category: 'FRAMEWORK INTERNALS',
-        totalModules: '35 Modules',
-        totalArticles: '43 Notes Available',
+        totalModules: '23 Modules',
+        totalArticles: '50 Notes Available',
         badge: 'SYLLABUS SPEC // 20M READ',
         chapters: [
           {
@@ -404,8 +404,8 @@ export const HomePage: React.FC = () => {
         moduleNumber: 'PHASE 03 // MODULE 13',
         moduleTitle: 'ORM Fundamentals & Hibernate Entity Mapping',
         category: 'DATABASE PERSISTENCE',
-        totalModules: '35 Modules',
-        totalArticles: '43 Notes Available',
+        totalModules: '23 Modules',
+        totalArticles: '50 Notes Available',
         badge: 'JPA SPEC // 22M READ',
         chapters: [
           {
@@ -780,7 +780,7 @@ export const HomePage: React.FC = () => {
 
       {/* =========================================================================
           SECTION 2: ENGINEERING DOMAINS & CURATED TOPICS STRIP
-          Interactive browse switch between 8 Domain Hubs and Top Architectural Topics
+          Interactive browse switch between 7 Domain Hubs and Top Architectural Topics
           ========================================================================= */}
       <section className="w-full py-10 sm:py-12 px-6 border-b border-[#d9d9d9] dark:border-[#333333] bg-bright-white dark:bg-[#161616]">
         <div className="max-w-[1190px] mx-auto text-center">
@@ -867,7 +867,7 @@ export const HomePage: React.FC = () => {
             >
               <span>
                 {browseView === 'domains'
-                  ? 'View All 8 Domain Hubs & Learning Paths'
+                  ? 'View All 7 Domain Hubs & Learning Paths'
                   : 'Explore All 190+ Technical Topic Tags'}
               </span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>

@@ -9,7 +9,7 @@ export const dockerPath: LearningPath = {
   subjectSlug: 'devops-cloud-infrastructure',
   icon: 'cloud_sync',
   level: 'Intermediate',
-  estimatedDuration: '1 Module • 3 Lessons',
+  estimatedDuration: '2 Modules • 4 Lessons',
   modules: [
     {
       id: 'docker-mod-01',
@@ -50,6 +50,26 @@ export const dockerPath: LearningPath = {
           noteSlug: 'dockerfile-deep-dive-from-naive-to-production',
           readTime: '09m read',
           topics: ['docker', 'performance', 'security'],
+        },
+      ],
+    },
+    {
+      id: 'docker-mod-02',
+      number: '02',
+      title: 'Practical Docker, Spring Boot & Docker Compose',
+      description:
+        'End-to-end hands-on progression: why Docker solves environment drift, virtualization vs. containers, CLI lifecycle, OpenJDK/JShell, manual & Dockerfile Spring Boot builds, and multi-container Spring Boot + PostgreSQL with Docker Compose networks and volumes.',
+      lessons: [
+        {
+          id: 'docker-2-1',
+          number: '2.1',
+          title: 'Complete Docker & Multi-Container Docker Compose Guide: From Zero to Spring Boot + PostgreSQL',
+          description:
+            'Zero-skips practical walkthrough from virtualization vs. containerization and core Docker CLI commands to manual/Dockerfile Spring Boot builds, docker-compose.yml orchestration, custom bridge networks, and persistent PostgreSQL volumes.',
+          status: 'published',
+          noteSlug: 'docker-complete-guide-containers-spring-boot-docker-compose',
+          readTime: '32m read',
+          topics: ['docker', 'docker-compose', 'spring-boot', 'postgresql', 'devops'],
         },
       ],
     },

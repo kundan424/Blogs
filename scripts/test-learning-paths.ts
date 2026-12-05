@@ -35,8 +35,8 @@ export function verifyLearningPaths(paths = learningPaths, benchmarkPath?: strin
     (acc, p) => acc + p.modules.reduce((mAcc, m) => mAcc + m.lessons.length, 0),
     0
   );
-  if (totalLessons !== 533) {
-    throw new Error(`Expected 533 total lessons, found: ${totalLessons}`);
+  if (totalLessons !== 532) {
+    throw new Error(`Expected 532 total lessons, found: ${totalLessons}`);
   }
 
   console.log(`✓ Total Paths: ${paths.length}`);

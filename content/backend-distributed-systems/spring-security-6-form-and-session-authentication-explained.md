@@ -1,0 +1,330 @@
+---
+title: "Form & Session Authentication Explained"
+slug: spring-security-6-form-and-session-authentication-explained
+subject: backend-distributed-systems
+abstract: "See exactly what happens the moment you add spring-boot-starter-security: default form-based login, auto-generated vs. application.properties credentials, JSESSIONID cookie mechanics across browsers and /logout, and the complete internal architecture across SecurityFilterChain, UsernamePasswordAuthenticationFilter, ProviderManager, DaoAuthenticationProvider, and Tomcat HttpSession."
+tags:
+  - spring-security
+  - spring-security-6
+  - form-authentication
+  - session-authentication
+  - jsessionid
+  - security-filter-chain
+  - spring-boot
+  - spring-boot-3
+published: true
+publishDate: Dec 06, 2026
+updatedDate: Dec 06, 2026
+readTime: 10m read
+author:
+  name: Kundan
+  role: Software Engineer
+  handle: '@kundan'
+blueprint: deep-dive
+learningPath:
+  slug: spring-boot-production-mastery
+  name: "Spring Boot"
+  module: "sb-mod-18"
+  moduleName: "Spring Security 6"
+  lesson: "18.2"
+---
+
+# Form & Session Authentication Explained
+
+In [Lesson 18.1](/notes/spring-security-6-introduction-missing-security-layer-runtime-access-control), we saw why a Spring Boot application with clean APIs still needs a dedicated security layer. Now we begin building a hands-on Spring Security 6 project from scratch—starting with **two foundational mechanisms** you get automatically:
+
+1. **Form-Based Authentication:** Why adding a single Spring Security dependency instantly places a login form in front of every endpoint.
+2. **Session-Based Authentication:** How a `JSESSIONID` is created, stored in browser cookies, and sent on subsequent API calls—plus the **complete internal architecture** (every filter, interface, class, and method call from `UsernamePasswordAuthenticationFilter` down to `DaoAuthenticationProvider` and Tomcat's `HttpSession`).
+
+---
+
+## 01. Project Setup: Three Open APIs Before Adding Security
+
+Start with a simple Spring Boot web application containing a controller with three GET endpoints—`/hello`, `/hey`, and `/hi`—each returning a plain string:
+
+```java title="DemoController.java"
+package com.example.securitydemo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class DemoController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello World";
+    }
+
+    @GetMapping("/hey")
+    public String hey() {
+        return "Hey World";
+    }
+
+    @GetMapping("/hi")
+    public String hi() {
+        return "Hi World";
+    }
+}
+```
+
+In `pom.xml`, we start with two dependencies:
+1. **`spring-boot-starter-web`** — Required by any web application; provides embedded Tomcat, Spring MVC, and startup web classes.
+2. **`spring-boot-starter-security`** — The Spring Security starter dependency.
+
+```xml title="pom.xml"
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Temporarily commented out to verify baseline behavior -->
+    <!--
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    -->
+</dependencies>
+```
+
+Comment out `spring-boot-starter-security`, reload Maven, and run the application on port `8080`. Open your browser and hit all three URLs:
+- `http://localhost:8080/hello` → **`Hello World`**
+- `http://localhost:8080/hey` → **`Hey World`**
+- `http://localhost:8080/hi` → **`Hi World`**
+
+Right now, there is zero security—anyone who knows these URLs can hit them directly from any browser.
+
+---
+
+## 02. Adding `spring-boot-starter-security`: Automatic Form-Based Authentication
+
+Now uncomment `spring-boot-starter-security` in `pom.xml`, reload Maven, and rerun the application on port `8080`—**without changing a single line of Java code**.
+
+Open `http://localhost:8080/hello` in your browser. Instead of `"Hello World"`, Spring Security intercepts the request and redirects you to a **default login page** (`/login`) asking for a **Username** and **Password**.
+
+This is why it is called **Form-Based Authentication**: simply adding the Spring Security dependency automatically generates a login form and locks down all endpoints until valid credentials are provided.
+
+### Where Do the Default Username and Password Come From?
+
+- **Default Username:** `user`
+- **Default Password:** Look at your IntelliJ startup console logs—Spring Security prints an auto-generated password during application startup:
+
+```text
+Using generated security password: 3b8c9f1a-4d2e-4f7a-9c8b-123456789abc
+```
+
+:::callout{type="warning" title="Why the Default Password Is Only for Getting Started"}
+This out-of-the-box layer is **not** strong production security: the password is printed directly in plain-text startup logs and auto-generated by Spring rather than managed by you. Moreover, **every time you restart your application, Spring generates a brand-new password** (though while the server remains running, that same password works across multiple logins and browsers).
+:::
+
+Copy that password from the logs, enter **`user`** + the password, and click **Sign in**:
+- `http://localhost:8080/hello` now prints **`Hello World`**.
+- Navigate to `http://localhost:8080/hey` → **`Hey World`** (no login prompt!).
+- Navigate to `http://localhost:8080/hi` and reload → **`Hi World`** (still no login prompt!).
+
+Once you log in once, you can access **any** of your APIs repeatedly without logging in again.
+
+### Changing Browsers (Incognito Mode) Forces a New Login
+
+Now open an **Incognito window** in Chrome and visit `http://localhost:8080/hi`. Even though you are already logged in inside your normal browser window, **Incognito asks you to sign in again**!
+
+Enter **`user`** and the **exact same password** from your running IntelliJ logs:
+- Sign in succeeds → `/hi`, `/hey`, and `/hello` are all accessible inside Incognito as well.
+
+Why did you only log in once inside your normal browser, yet have to log in again when switching to Incognito—and why are both sessions running at the same time? The answer is **Session-Based Authentication** powered by **`JSESSIONID`**.
+
+---
+
+## 03. Inspecting Session-Based Authentication (`JSESSIONID` & Browser Cookies)
+
+Restart your Spring Boot app (notice a new generated password appears in logs), open Chrome **DevTools → Network** tab, and trace what happens byte by byte.
+
+### Step 1: What Happens on `/login` (`Set-Cookie: JSESSIONID`)
+
+Hit `http://localhost:8080/hi` → redirected to `/login`. Enter `user` and the new startup password and click **Sign in**.
+
+*(Practical note: Sometimes opening DevTools directly while inspecting `/login` triggers a minor browser form/DevTools quirk or console warning; regardless, your authentication succeeds.)*
+
+Look at the **`POST /login`** entry in the Network tab under **Response Headers**:
+
+```http
+Set-Cookie: JSESSIONID=9132...5C7; Path=/; HttpOnly
+```
+
+1. When you submit the login form, the backend verifies your username and password against stored credentials.
+2. Once they match, the server creates a **Session** and generates a unique identifier for it: **`JSESSIONID`** (for example, `9132...5C7`).
+3. The login response returns that `JSESSIONID` inside a **`Set-Cookie`** response header, and the browser saves it into **that browser's cookie jar**.
+
+### Step 2: What Happens on Every Subsequent API Call (`Cookie: JSESSIONID`)
+
+Now visit `/hi`, `/hello`, and `/hey` while watching **Request Headers** in DevTools:
+
+```http
+GET /hello HTTP/1.1
+Cookie: JSESSIONID=9132...5C7
+```
+
+- On **every** subsequent API call (`/hi`, `/hello`, `/hey`), **the browser automatically attaches the exact same `JSESSIONID` inside the `Cookie` request header**.
+- The backend reads that `JSESSIONID`, confirms the session is already authenticated, and immediately invokes your controller—without asking you to log in again.
+
+### Step 3: Why Incognito Gets Its Own Separate `JSESSIONID`
+
+Cookies belong strictly to each browser profile! Your Incognito window has its **own isolated cookie storage** and knows nothing about `9132...5C7` stored in your main Chrome window.
+
+When you log in inside Incognito (using the exact same `user` + startup password):
+- Its `POST /login` response returns a **completely different `JSESSIONID`** (for example, `10460...`).
+- Every API call from Incognito sends `Cookie: JSESSIONID=10460...`, while your normal Chrome window continues sending `Cookie: JSESSIONID=9132...5C7`.
+- **Multiple concurrent sessions for the same user** run independently without interfering with each other!
+
+```text
+  MAIN CHROME WINDOW                                  INCOGNITO WINDOW
+  (Cookie: JSESSIONID=9132...5C7)                     (Cookie: JSESSIONID=10460...)
+         │                                                   │
+         ▼                                                   ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│ Tomcat Servlet Container (Single App, Same User Credentials)               │
+│  • Session 9132...5C7  ──▶ Authenticated (`user`)                          │
+│  • Session 10460...    ──▶ Authenticated (`user`)                          │
+│  (Logging out in Chrome invalidates 9132...5C7 ONLY; Incognito stays up!)  │
+└────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Step 4: How a Session Ends (Expiry Timeout & `/logout`)
+
+A `JSESSIONID` does not live forever. Sessions end in two ways:
+1. **Inactivity Expiry Timeout:** If you remain inactive for the session timeout window (typically **30 minutes** by default in Tomcat, though configurable), the `JSESSIONID` expires and your next request forces a fresh login.
+2. **Explicit Logout (`/logout`):** Visit `http://localhost:8080/logout`. Spring Security asks: *"Are you sure you want to log out?"* Click **Log Out**:
+   - That browser's session is invalidated immediately.
+   - Hitting `/hello` in that browser prompts for login again, and signing back in issues a **brand-new `JSESSIONID`** (for example, `B7E65...`).
+   - Meanwhile, refreshing `/hi` in the **Incognito window still succeeds**, because you only logged out of the main browser's session!
+
+---
+
+## 04. Configuring Custom Username & Password in `application.properties`
+
+Having Spring auto-generate a random password on every restart is inconvenient. You can define your own username and password in `src/main/resources/application.properties`:
+
+```properties title="src/main/resources/application.properties"
+spring.security.user.name=thecuriouscoder
+spring.security.user.password=12345
+```
+
+Rerun the application:
+- Notice **no auto-generated security password** is printed in the console logs anymore!
+- Open `http://localhost:8080/hello`, sign in with **`thecuriouscoder`** and **`12345`**, and your APIs work immediately.
+
+---
+
+## 05. Internal Architecture: SecurityFilterChain, Providers & Source Code Trace
+
+Up to this point, we have done almost no manual coding—we only added `spring-boot-starter-security` and two lines in `application.properties`, yet we automatically got form-based login, credential verification, session creation, and cookie validation.
+
+Now let's open the hood and see **every filter, interface, and class** that Spring Security executes behind the scenes—**who calls whom, and why**.
+
+### Filters vs. Interceptors & `SecurityFilterChain`
+
+When you add `spring-boot-starter-security`, Spring automatically configures a **`SecurityFilterChain`**—a chain of **Servlet Filters**.
+
+- **What is a Filter?** A filter is part of the **Servlet API** (not Spring MVC). It intercepts every incoming HTTP request **even before the request reaches `DispatcherServlet`**, executes logic before your controller runs, and can also inspect/modify responses afterward.
+- **How does a Filter differ from an Interceptor?** A Spring MVC **Interceptor** runs *after* `DispatcherServlet` receives the request, whereas a **Filter** sits *in front of* `DispatcherServlet`.
+
+In Spring Security, **authentication, authorization, session handling, and exception handling** are all implemented using **filters**—so unauthenticated requests never reach your controller methods at all.
+
+### Complete Request Flow: From `/login` to Authenticated `JSESSIONID`
+
+```text
+  HTTP POST /login (username + password)
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 1. UsernamePasswordAuthenticationFilter                                 │
+│    • attemptAuthentication(): wraps credentials into                    │
+│      new UsernamePasswordAuthenticationToken(username, password)        │
+│    • Passes token to AuthenticationManager.authenticate(token)          │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 2. AuthenticationManager (Interface) ──▶ ProviderManager (Impl)         │
+│    • Loops over List<AuthenticationProvider>                            │
+│    • Calls provider.supports(...) to pick matching provider             │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 3. AbstractUserDetailsAuthenticationProvider.authenticate(...)          │
+│    │                                                                    │
+│    ├──▶ retrieveUser() [in DaoAuthenticationProvider]                   │
+│    │      Calls UserDetailsService (InMemoryUserDetailsManager)         │
+│    │      Loads stored UserDetails for username                         │
+│    │      (Not found ──▶ throws error / BadCredentialsException)        │
+│    │                                                                    │
+│    └──▶ additionalAuthenticationChecks() [in DaoAuthenticationProvider] │
+│           Compares presentedPassword vs userDetails.getPassword()       │
+│           (Mismatch ──▶ throws BadCredentialsException)                 │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │ Authentication Succeeds!
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 4. SecurityContext + Tomcat HttpSession                                 │
+│    • Authenticated Authentication stored inside SecurityContext         │
+│    • Spring Security calls request.getSession() ──▶ Tomcat creates      │
+│      HttpSession and generates JSESSIONID                               │
+│    • Response returns `Set-Cookie: JSESSIONID=...`                      │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Step-by-Step Class & Method Breakdown
+
+*(You do not need to memorize Spring Security's internal source line by line—focus on the mental picture of who delegates to whom.)*
+
+#### 1. `UsernamePasswordAuthenticationFilter`
+For form-based login, the specific filter triggered on login submission is **`UsernamePasswordAuthenticationFilter`**:
+- Its **`attemptAuthentication(...)`** method extracts the `username` and `password` from the HTTP request.
+- It wraps them inside a **`UsernamePasswordAuthenticationToken`** (an implementation of the `Authentication` interface).
+- It passes that token to **`AuthenticationManager.authenticate(...)`**.
+
+#### 2. Why Filters Delegate to `AuthenticationManager` → `ProviderManager`
+Why doesn't the filter verify the password directly? Because credentials can come from many sources—**in-memory storage** (like Spring's generated user or `application.properties`), an **external database**, **OAuth 2**, or **JWT**. Each mechanism requires completely different verification logic.
+
+Keeping authentication logic *out* of filters keeps filters lightweight and modular:
+- **`AuthenticationManager`** is the intermediate interface between filters and providers.
+- Its main implementation is **`ProviderManager`**, which holds a **`List<AuthenticationProvider>`**.
+- Inside `ProviderManager.authenticate(...)`, it loops through the registered providers, calls **`supports(Class<?>)`** on each provider to check which one handles `UsernamePasswordAuthenticationToken`, and calls `authenticate(...)` on the matching provider.
+
+#### 3. `AbstractUserDetailsAuthenticationProvider` & `DaoAuthenticationProvider`
+For standard username/password login, the chosen provider is **`DaoAuthenticationProvider`**.
+
+Look closely at the inheritance hierarchy when stepping into `authenticate(...)`:
+- **`DaoAuthenticationProvider`** extends **`AbstractUserDetailsAuthenticationProvider`**, where `authenticate(...)` actually lives!
+- Inside `AbstractUserDetailsAuthenticationProvider.authenticate(...)`, two key steps run:
+  1. **`retrieveUser(username, authentication)`** (implemented inside **`DaoAuthenticationProvider`**): Calls **`UserDetailsService.loadUserByUsername(username)`** (backed by `InMemoryUserDetailsManager` in our demo) to fetch the stored `UserDetails`. If the username does not exist, authentication fails (`BadCredentialsException`).
+  2. **`additionalAuthenticationChecks(userDetails, authentication)`** (inside **`DaoAuthenticationProvider`**): Compares the `presentedPassword` entered by the user against `userDetails.getPassword()`. If they do not match, it throws **`BadCredentialsException`**.
+
+#### 4. `SecurityContext` & Tomcat `HttpSession` (`request.getSession()`)
+Once `DaoAuthenticationProvider` succeeds:
+1. Spring Security creates a **`SecurityContext`** and stores the authenticated user details inside it.
+2. To preserve that `SecurityContext` across future API calls, **session-based authentication** takes over:
+   - **Important:** Spring Security does **not** create sessions by itself—the **Servlet Container (Tomcat)** creates the session when Spring Security calls **`request.getSession()`**.
+   - Tomcat assigns a unique **`JSESSIONID`**, which travels back to the browser in the `Set-Cookie` response header.
+3. On every subsequent request (`/hello`, `/hey`, `/hi`), the browser sends `Cookie: JSESSIONID=...` in the request header. Spring Security uses that ID to retrieve the stored `SecurityContext` from the session—if an authenticated context exists, no login prompt is shown; if not (first visit, expired session, or after `/logout`), the user must authenticate again.
+
+---
+
+## 06. Quick Check & Key Takeaways
+
+1. **Form-Based Authentication:** Adding `spring-boot-starter-security` enables a `SecurityFilterChain` with `UsernamePasswordAuthenticationFilter`, redirecting unauthenticated browser requests to `/login`.
+2. **Default vs. Configured Credentials:** Default username is `user` with a newly generated startup log password on each restart; configuring `spring.security.user.name` and `spring.security.user.password` in `application.properties` overrides it.
+3. **Session-Based Authentication (`JSESSIONID`):** Tomcat creates the `HttpSession` via `request.getSession()`. Cookies are per-browser/incognito profile, expire after inactivity, and are cleared for that browser on `/logout`.
+4. **Core Delegation Chain:** `UsernamePasswordAuthenticationFilter` → `UsernamePasswordAuthenticationToken` → `AuthenticationManager` (`ProviderManager`) → `AbstractUserDetailsAuthenticationProvider` / `DaoAuthenticationProvider` (`UserDetailsService` + password check) → `SecurityContext` + `HttpSession`.
+
+---
+
+## 07. Authoritative References & Further Reading
+
+- [Spring Security Reference — Servlet Architecture (`SecurityFilterChain`)](https://docs.spring.io/spring-security/reference/servlet/architecture.html)
+- [Spring Security Reference — Form Login (`UsernamePasswordAuthenticationFilter`)](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html)
+- [Spring Security Reference — `AuthenticationManager`, `ProviderManager` & `DaoAuthenticationProvider`](https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html)
+- [Spring Security Reference — Session Management & `HttpSessionSecurityContextRepository`](https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html)

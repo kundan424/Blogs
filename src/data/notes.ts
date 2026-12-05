@@ -68,18 +68,6 @@ export const notes: Note[] = [
     author: kundanAuthor,
   },
   {
-    id: 'note-3',
-    slug: 'designing-multi-tenant-database-isolation-saas',
-    title: 'Designing Multi-Tenant Database Isolation in SaaS Applications',
-    abstract: 'Comparing Schema-per-tenant, Row-Level Security (RLS), and DB-per-tenant architectures. Operational overhead, cross-tenant migrations, and connection multiplexing.',
-    subjectName: 'Backend & Distributed Systems',
-    subjectSlug: 'backend-distributed-systems',
-    publishDate: 'Apr 29, 2025',
-    readTime: '12 min read',
-    tags: ['system-design', 'postgresql', 'saas', 'architecture'],
-    author: kundanAuthor,
-  },
-  {
     id: 'note-4',
     slug: 'zero-copy-serialization-flatbuffers-protobuf',
     title: 'Zero-Copy Serialization with FlatBuffers and Protobuf in High-Throughput Pipelines',

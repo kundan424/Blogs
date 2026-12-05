@@ -22,7 +22,7 @@ author:
 blueprint: deep-dive
 ---
 
-In [Lesson 3.2](/notes/dependency-injection-constructor-setter-field), we saw how cleanly Spring injects `OrderRepository` into `OrderService`'s constructor. Now stop and ask a few practical questions that every backend developer eventually hits:
+In [Lesson 3.1](/notes/spring-boot-ioc-applicationcontext-componentscan-and-all-dependency-injection-types), we saw how Spring manages beans inside `ApplicationContext` and injects dependencies like `Dog` into `Car`. Now stop and ask a few practical questions that every backend developer eventually hits:
 
 - When Spring starts up and scans `@Service` on `OrderService`, does it just run `new OrderService(...)` right on the spot?
 - What **name** does Spring give that bean inside the container—and what breaks if two classes in different packages share the same name?

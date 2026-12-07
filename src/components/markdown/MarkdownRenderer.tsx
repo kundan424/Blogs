@@ -434,7 +434,12 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
 
   return (
     <>
-      <figure className="my-8 rounded-[8px] overflow-hidden border border-[#232730]/30 dark:border-[#232730] bg-bright-white dark:bg-[#12161e] shadow-catalog-edge group">
+      <figure
+        className={cn(
+          'my-8 rounded-[8px] overflow-hidden border border-[#232730]/30 dark:border-[#232730] bg-bright-white dark:bg-[#12161e] shadow-catalog-edge group',
+          !isSvg && 'max-w-[640px] mx-auto'
+        )}
+      >
         <div className="w-full flex justify-center bg-bright-white dark:bg-[#12161e] p-0 overflow-hidden">
           {isSvg && svgContent ? (
             <div

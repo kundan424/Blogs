@@ -7100,7 +7100,7 @@
     "subjectSlug": "backend-distributed-systems",
     "icon": "terminal",
     "level": "Intermediate",
-    "estimatedDuration": "3 Modules • 29 Lessons",
+    "estimatedDuration": "4 Modules • 33 Lessons",
     "modules": [
       {
         "id": "java-mod-01",
@@ -7577,6 +7577,78 @@
               "java-io",
               "filewriter",
               "unicode"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "java-mod-04",
+        "number": "04",
+        "title": "Java 8",
+        "description": "Essential Java 8 language & interview deep dives: default and static methods in interfaces, backward compatibility, Diamond Problem resolution, class precedence, method hiding, and Object method restrictions.",
+        "lessons": [
+          {
+            "id": "java-4-1",
+            "number": "4.1",
+            "title": "Default Methods in Interfaces",
+            "description": "Concrete interface implementations using the default keyword, backward compatibility via Payment refund & java.util.List, overriding defaults, resolving Diamond Problem conflicts with Interface.super, class-vs-interface precedence, and Object.equals() rules.",
+            "status": "published",
+            "noteSlug": "java-8-default-methods-in-interfaces",
+            "readTime": "08m read",
+            "topics": [
+              "java",
+              "java-8",
+              "java-core",
+              "interfaces",
+              "default-methods"
+            ]
+          },
+          {
+            "id": "java-4-2",
+            "number": "4.2",
+            "title": "Static Methods in Interfaces",
+            "description": "Interface-owned helper and validation methods using static (Payment.isValidAmount & logTime), why child classes cannot inherit or override them (method hiding), static-to-static vs. default call rules, mandatory bodies, and InterfaceName.method() invocation.",
+            "status": "published",
+            "noteSlug": "java-8-static-methods-in-interfaces",
+            "readTime": "07m read",
+            "topics": [
+              "java",
+              "java-8",
+              "java-core",
+              "interfaces",
+              "static-methods"
+            ]
+          },
+          {
+            "id": "java-4-3",
+            "number": "4.3",
+            "title": "Functional Interfaces & Lambdas",
+            "description": "Single abstract method contracts with @FunctionalInterface, shrinking Vehicle child classes and anonymous inner classes into lambda expressions, and direct lambda syntax rules across Greeting, Task, Square, and Calculator.",
+            "status": "published",
+            "noteSlug": "java-8-functional-interfaces-and-lambda-expressions",
+            "readTime": "08m read",
+            "topics": [
+              "java",
+              "java-8",
+              "java-core",
+              "functional-interfaces",
+              "lambdas"
+            ]
+          },
+          {
+            "id": "java-4-4",
+            "number": "4.4",
+            "title": "Predicate, Function, Consumer & Supplier",
+            "description": "Deep dive into java.util.function predefined interfaces—Predicate (test), Function (apply), Consumer (accept), and Supplier (get)—with step-by-step lambda simplifications and Streams API mapping.",
+            "status": "published",
+            "noteSlug": "java-8-predicate-function-consumer-supplier",
+            "readTime": "06m read",
+            "topics": [
+              "java",
+              "java-8",
+              "java-core",
+              "functional-interfaces",
+              "lambdas"
             ]
           }
         ]

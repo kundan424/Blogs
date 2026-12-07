@@ -451,62 +451,101 @@
     "id": "spring-boot-production-mastery",
     "slug": "spring-boot-production-mastery",
     "title": "Spring Boot",
-    "description": "A comprehensive, step-by-step staircase roadmap from foundational build tools and networking to Spring Framework core, Spring Boot 3 REST APIs, JPA persistence, security, testing, observability, and cloud-native deployment.",
+    "description": "A focused two-module Spring Boot curriculum covering Core Spring Boot fundamentals and interview-ready Spring Boot Questions across IoC, Beans, Dependency Injection, Stereotypes, MVC controllers, and Spring Security 6.",
     "subjectSlug": "backend-distributed-systems",
     "icon": "developer_mode",
     "level": "Production Scale",
-    "estimatedDuration": "23 Modules • 71 Lessons",
+    "estimatedDuration": "2 Modules • 21 Lessons",
     "modules": [
       {
         "id": "sb-mod-01",
         "number": "01",
-        "title": "Build Tools & Version Control (Maven & Git)",
-        "description": "Build lifecycle management, POM coordinates, dependency resolution graphs, plugins, and production Git version control workflows from first principles.",
+        "title": "Core Spring Boot",
+        "description": "Foundational Spring Boot architecture, auto-configuration, web runtimes, data persistence, and production essentials.",
         "lessons": [
           {
             "id": "sb-1-1",
             "number": "1.1",
-            "title": "Maven Architecture & Build Lifecycle (POM, Plugins, Lifecycle Phases)",
-            "noteSlug": "maven-architecture-build-lifecycle-pom-plugins-phases",
-            "description": "Coordinates (groupId, artifactId, version), dependency tree scopes, plugin execution goals, and standard lifecycle phases (compile, test, package, install).",
+            "title": "Introduction to Spring Framework",
+            "noteSlug": "spring-framework-introduction-client-server-http-servlets-spring-boot-ecosystem",
+            "description": "First-principles guide to why Spring Framework exists: Client–Server architecture, HTTP/HTTPS request–response anatomy, Core Java ServerSocket limits, Servlets & Tomcat, Spring Core vs. feature modules, Spring Boot, and JPA–Hibernate–JDBC.",
             "status": "published",
-            "readTime": "20m read",
+            "readTime": "17m read",
             "topics": [
-              "maven",
-              "build-tools",
-              "devops"
+              "spring-boot",
+              "spring-framework",
+              "java",
+              "servlets",
+              "http",
+              "hibernate"
             ]
           },
           {
             "id": "sb-1-2",
             "number": "1.2",
-            "title": "Git Architecture & Production Workflows: Under the Hood, DAG & Branching",
-            "noteSlug": "git-architecture-advanced-workflows-branching-merging-rebase",
-            "description": "Understand Git from first principles: object store internals (Blobs, Trees, Commits), DAG graphs, branch pointers, fast-forward vs 3-way merges, rebasing, and emergency recovery with reflog.",
+            "title": "Your First Spring Boot App",
+            "noteSlug": "first-spring-boot-app-spring-initializr-hello-world",
+            "description": "Hands-on walkthrough building a Spring Boot Hello World app with start.spring.io—covering DNS, IP, ports (80/443/8080), reverse proxies, localhost (127.0.0.1), Spring Initializr options, embedded Tomcat, @RestController, @GetMapping, and server.port=9090.",
             "status": "published",
-            "readTime": "24m read",
+            "readTime": "12m read",
             "topics": [
-              "git",
-              "version-control",
-              "devops",
-              "backend"
+              "spring-boot",
+              "spring-framework",
+              "java",
+              "spring-initializr",
+              "rest-api",
+              "tomcat"
             ]
           },
           {
             "id": "sb-1-3",
             "number": "1.3",
-            "title": "Spring Boot CLI & Command-Line Operations: Maven Wrapper, Launch Arguments & Layertools",
-            "noteSlug": "spring-boot-cli-command-line-operations-maven-wrapper-launch-arguments-layertools",
-            "description": "Terminal-first project bootstrapping via cURL, running with profiles and JVM flags via ./mvnw spring-boot:run, OCI container building with Buildpacks, and Layertools multi-stage Docker optimization.",
+            "title": "Maven & pom.xml",
+            "noteSlug": "maven-architecture-jar-dependencies-pom-xml-spring-boot",
+            "description": "Deep dive into Apache Maven and Spring Boot project structure—covering JARs, Library vs. Application JARs, Classpath, folder layout, target/ bytecode, pom.xml (GAV, properties, dependencies, scope), transitive dependencies, and Super POM inheritance.",
             "status": "published",
-            "readTime": "22m read",
+            "readTime": "12m read",
             "topics": [
               "spring-boot",
-              "cli",
-              "maven-wrapper",
-              "layertools",
-              "devops",
-              "terminal"
+              "java",
+              "maven",
+              "dependency-management",
+              "pom-xml",
+              "jar"
+            ]
+          },
+          {
+            "id": "sb-1-4",
+            "number": "1.4",
+            "title": "Dependency Injection & IoC",
+            "noteSlug": "dependency-injection-and-inversion-of-control-core-java",
+            "description": "Core Java deep dive into Tight Coupling vs. Loose Coupling (OrderService & NotificationService), SOLID (SRP & OCP), Constructor/Setter DI, unit testing with FakeEmailService, Control Inversion, and Spring IoC Container Beans.",
+            "status": "published",
+            "readTime": "12m read",
+            "topics": [
+              "spring-boot",
+              "spring-core",
+              "java",
+              "dependency-injection",
+              "ioc",
+              "solid-principles"
+            ]
+          },
+          {
+            "id": "sb-1-5",
+            "number": "1.5",
+            "title": "Spring Core, ApplicationContext & Beans",
+            "noteSlug": "spring-core-applicationcontext-beandefinition-autowired-primary-qualifier",
+            "description": "Real Spring Core walkthrough using spring-context—covering Reflection Class<T>, AnnotationConfigApplicationContext, @Configuration, @ComponentScan, @Component, @Autowired (Constructor/Setter/Field), the 7 BeanDefinition & startup steps, @Primary vs. @Qualifier, and @Component boundaries.",
+            "status": "published",
+            "readTime": "14m read",
+            "topics": [
+              "spring-boot",
+              "spring-core",
+              "java",
+              "ioc",
+              "beans",
+              "application-context"
             ]
           }
         ]
@@ -514,50 +553,12 @@
       {
         "id": "sb-mod-02",
         "number": "02",
-        "title": "Basic Networking & Relational Databases",
-        "description": "HTTP wire protocol, status code semantics, header negotiation, SQL query mechanics, and ACID guarantees.",
+        "title": "Spring Boot Questions",
+        "description": "Targeted Spring Boot and Spring Security 6 tutorials & interview deep dives: IoC, Beans, Autowiring, Dependency Injection variants, @Component vs. @Service vs. @Repository vs. @RestController, @RestController vs. @Controller, Form/Session/Basic Auth, CSRF, JWT, RBAC Authorization, and OAuth 2.0.",
         "lessons": [
           {
             "id": "sb-2-1",
             "number": "2.1",
-            "title": "HTTP Protocol Internals: Methods, Status Codes, Headers & Cookies",
-            "noteSlug": "http-protocol-methods-status-codes-headers-cookies",
-            "description": "HTTP request/response framing, idempotency across GET/PUT/DELETE/PATCH, cache headers, cookies, and 2xx/3xx/4xx/5xx status code taxonomy.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "http",
-              "networking",
-              "rest-api",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-2-2",
-            "number": "2.2",
-            "title": "Relational Database Fundamentals: SQL Joins, Indexes, ACID & Normalization",
-            "noteSlug": "relational-database-fundamentals-sql-joins-indexes-acid-normalization",
-            "description": "Relational modeling, inner/outer joins, B-Tree index scan vs sequential scan, normalization forms, and ACID transaction guarantees under load.",
-            "status": "published",
-            "readTime": "24m read",
-            "topics": [
-              "sql",
-              "database",
-              "rdbms",
-              "acid"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-03",
-        "number": "03",
-        "title": "Inversion of Control (IoC) & Dependency Injection (DI)",
-        "description": "Decoupling component lifecycles, inversion of control architecture, and comparing injection strategies.",
-        "lessons": [
-          {
-            "id": "sb-3-1",
-            "number": "3.1",
             "title": "IoC Container, ApplicationContext, @SpringBootApplication & All Dependency Injection Types",
             "noteSlug": "spring-boot-ioc-applicationcontext-componentscan-and-all-dependency-injection-types",
             "description": "Hands-on walkthrough of IoC Container vs. ApplicationContext, @Component & Beans, @SpringBootApplication internals, base-package scanning failures (Car & Dog), NullPointerException vs. singleton reuse, and all 4 Dependency Injection types.",
@@ -570,869 +571,61 @@
               "dependency-injection",
               "application-context"
             ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-04",
-        "number": "04",
-        "title": "Spring ApplicationContext & Bean Lifecycle",
-        "description": "Container instantiation, bean definition registries, scoping semantics, and lifecycle callback execution.",
-        "lessons": [
-          {
-            "id": "sb-4-1",
-            "number": "4.1",
-            "title": "Spring Bean Definitions, Naming & Scopes",
-            "noteSlug": "spring-bean-definitions-naming-scopes",
-            "description": "Core architecture of Bean Definitions, container naming conventions, and scoping mechanics across singleton, prototype, request, and session scopes.",
-            "status": "published",
-            "readTime": "14m read",
-            "topics": [
-              "spring-core",
-              "beans",
-              "bean-scopes",
-              "architecture",
-              "concurrency"
-            ]
           },
           {
-            "id": "sb-4-2",
-            "number": "4.2",
-            "title": "Bean Lifecycle Callbacks: Initialization, Destruction & Post-Processors",
-            "noteSlug": "spring-bean-lifecycle-callbacks-and-post-processors",
-            "description": "Complete lifecycle traversal: @PostConstruct, @PreDestroy, InitializingBean, DisposableBean, and BeanPostProcessor hook mechanics.",
+            "id": "sb-2-2",
+            "number": "2.2",
+            "title": "Inversion of Control (IoC), Spring Beans & @Autowired Proven with hashCode()",
+            "noteSlug": "spring-boot-ioc-container-beans-autowiring-hashcode-proof",
+            "description": "Hands-on proof of Spring Boot IoC, Bean registration (@RestController, @Component, @Service), and @Autowired injection using StudentController, StudentService, Student, and Object.hashCode() verification in Postman.",
             "status": "published",
-            "readTime": "14m read",
-            "topics": [
-              "spring-core",
-              "bean-lifecycle",
-              "post-processors"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-05",
-        "number": "05",
-        "title": "Spring Configuration Approaches",
-        "description": "Stereotype annotations, Java-based configuration, component scanning, and dependency resolution disambiguation.",
-        "lessons": [
-          {
-            "id": "sb-5-1",
-            "number": "5.1",
-            "title": "Annotation-Driven Configuration: @Configuration, @Bean & Component Scanning",
-            "noteSlug": "spring-annotation-configuration-bean-and-component-scanning",
-            "description": "@Configuration CGLIB proxy semantics, @Bean factory methods, and stereotype discovery (@Component, @Service, @Repository, @ComponentScan).",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "spring-core",
-              "configuration",
-              "annotations"
-            ]
-          },
-          {
-            "id": "sb-5-2",
-            "number": "5.2",
-            "title": "Bean Disambiguation: @Autowired, @Qualifier & @Primary Resolution",
-            "noteSlug": "spring-bean-disambiguation-autowired-qualifier-and-primary",
-            "description": "Resolving NoUniqueBeanDefinitionException using @Qualifier, setting default fallbacks with @Primary, and collection injection patterns.",
-            "status": "published",
-            "readTime": "10m read",
-            "topics": [
-              "spring-core",
-              "autowired",
-              "qualifier"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-06",
-        "number": "06",
-        "title": "Spring Expression Language (SpEL) & Environment",
-        "description": "Runtime expression parsing, dynamic property evaluation, and external configuration loading.",
-        "lessons": [
-          {
-            "id": "sb-6-1",
-            "number": "6.1",
-            "title": "Reading Properties with @Value, Profiles & SpEL Evaluation",
-            "description": "Injecting properties with @Value, SpEL syntax (#{...}), Environment property sources, and dynamic @Profile activation.",
-            "status": "upcoming",
             "readTime": "08m read",
             "topics": [
+              "spring-boot",
               "spring-core",
-              "spel",
-              "configuration"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-07",
-        "number": "07",
-        "title": "Aspect-Oriented Programming (Spring AOP)",
-        "description": "Decoupling cross-cutting concerns, pointcut expression languages, and runtime proxy interception.",
-        "lessons": [
-          {
-            "id": "sb-7-1",
-            "number": "7.1",
-            "title": "AOP Core Primitives: Cross-Cutting Concerns, Pointcuts & JoinPoints",
-            "noteSlug": "spring-aop-core-primitives-pointcuts-joinpoints-and-proxies",
-            "description": "Decomposing cross-cutting concerns: Aspects, JoinPoints, Pointcut expression syntax (execution, within, @annotation), and JDK Dynamic Proxy vs CGLIB.",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "spring-aop",
-              "pointcuts",
-              "proxies"
+              "ioc",
+              "beans",
+              "autowired",
+              "dependency-injection"
             ]
           },
           {
-            "id": "sb-7-2",
-            "number": "7.2",
-            "title": "Practical Advices: Intercepting Logging, Performance Timing & Transactions",
-            "noteSlug": "spring-aop-practical-advices-before-after-around-proceedingjoinpoint",
-            "description": "Writing production advices: @Before input validation, @AfterReturning audits, and @Around ProceedingJoinPoint for method execution telemetry.",
+            "id": "sb-2-3",
+            "number": "2.3",
+            "title": "@RestController vs. @Service vs. @Component vs. @Repository in Spring Boot",
+            "noteSlug": "spring-boot-restcontroller-service-component-repository-comparison",
+            "description": "How all four stereotypes alias @Component to create Beans, why @RestController fails with 404 when swapped for @Component, why @Service and @Component are interchangeable, and how @Repository translates persistence exceptions into DataAccessException.",
             "status": "published",
-            "readTime": "10m read",
-            "topics": [
-              "spring-aop",
-              "telemetry",
-              "observability"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-08",
-        "number": "08",
-        "title": "Spring Boot 3 Fundamentals",
-        "description": "Conventions over configuration, bootstrap sequences, auto-configuration conditions, and container runtimes.",
-        "lessons": [
-          {
-            "id": "sb-8-1",
-            "number": "8.1",
-            "title": "What is Spring Boot? Opinionated Conventions & Initializr Anatomy",
-            "noteSlug": "what-is-spring-boot-opinionated-conventions-initializr-anatomy",
-            "description": "The philosophy of opinionated conventions over configuration, starter dependencies, dependency management BOMs, and the anatomy of a generated Spring Initializr project.",
-            "status": "published",
-            "readTime": "11m read",
+            "readTime": "07m read",
             "topics": [
               "spring-boot",
-              "conventions",
-              "starters",
-              "initializr",
-              "maven"
+              "spring-core",
+              "annotations",
+              "component",
+              "rest-controllers",
+              "interview-guide"
             ]
           },
           {
-            "id": "sb-8-2",
-            "number": "8.2",
-            "title": "Anatomy of @SpringBootApplication: Configuration, Auto-Configuration & Component Scanning",
-            "noteSlug": "anatomy-spring-boot-application-configuration-autoconfiguration-componentscan",
-            "description": "Deep breakdown of the composite meta-annotation: @SpringBootConfiguration and CGLIB proxyBeanMethods, @EnableAutoConfiguration and Spring Boot 3 AutoConfiguration.imports, and @ComponentScan package scanning invariants.",
+            "id": "sb-2-4",
+            "number": "2.4",
+            "title": "Difference Between @RestController and @Controller in Spring Boot",
+            "noteSlug": "spring-boot-restcontroller-vs-controller-explained",
+            "description": "Debunking the JSON vs. HTML misconception, ViewResolver resolution with Thymeleaf (rahul.html), returning JSON from @Controller via MappingJackson2JsonView and ModelAndView, and how @RestController combines @Controller + @ResponseBody.",
             "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "spring-boot",
-              "auto-configuration",
-              "component-scan",
-              "configuration",
-              "architecture"
-            ]
-          },
-          {
-            "id": "sb-8-3",
-            "number": "8.3",
-            "title": "Embedded Servlet Containers: Tomcat, Jetty & Undertow (Web vs App Servers)",
-            "noteSlug": "embedded-servlet-containers-tomcat-jetty-undertow-web-vs-app-servers",
-            "description": "Architectural paradigms of Web Servers, Servlet Containers, and Application Servers, embedded container mechanics, and thread models across Tomcat, Jetty, and Undertow with Java 21 Virtual Threads.",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "tomcat",
-              "jetty",
-              "undertow",
-              "servlet-containers",
-              "architecture",
-              "virtual-threads"
-            ]
-          },
-          {
-            "id": "sb-8-4",
-            "number": "8.4",
-            "title": "External Configuration: YAML Hierarchy, Profiles & @ConfigurationProperties",
-            "noteSlug": "spring-boot-external-configuration-yaml-profiles-configurationproperties",
-            "description": "Property precedence order, application.properties vs YAML hierarchy, environment profiles, and type-safe @ConfigurationProperties validation using Java 21 records.",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "spring-boot",
-              "configuration",
-              "yaml",
-              "profiles",
-              "configuration-properties",
-              "architecture"
-            ]
-          },
-          {
-            "id": "sb-8-5",
-            "number": "8.5",
-            "title": "Executable Packaging & CDS Optimization",
-            "description": "Fat JAR layout, BOOT-INF classes, layered container builds, and Class Data Sharing (CDS) to cut startup latency.",
-            "status": "published",
-            "noteSlug": "spring-boot-architecture-build-packaging-deployment-interview-guide",
-            "readTime": "10m read",
-            "topics": [
-              "spring-boot",
-              "packaging",
-              "docker",
-              "devops"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-09",
-        "number": "09",
-        "title": "Building RESTful APIs with Spring MVC",
-        "description": "DispatcherServlet pipeline, request mapping mechanics, parameter binding, and response envelope structuring.",
-        "lessons": [
-          {
-            "id": "sb-9-1",
-            "number": "9.1",
-            "title": "Spring MVC Architecture: DispatcherServlet, HandlerMappings & HttpMessageConverters",
-            "noteSlug": "spring-mvc-architecture-dispatcherservlet-handlermappings-httpmessageconverters",
-            "description": "The anatomy of an incoming HTTP request: Front Controller pattern, DispatcherServlet doDispatch loop, HandlerMapping resolution, HandlerAdapter argument binding, and Jackson HttpMessageConverters.",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "spring-mvc",
-              "dispatcher-servlet",
-              "handler-mapping",
-              "http-message-converters",
-              "architecture",
-              "rest-api"
-            ]
-          },
-          {
-            "id": "sb-9-2",
-            "number": "9.2",
-            "title": "REST Controllers: @RestController, Path Variables, Request Bodies & Headers",
-            "noteSlug": "spring-boot-rest-controllers-path-variables-request-bodies-headers",
-            "description": "Developing production REST endpoints: @RestController semantics, HTTP verb contracts, @PathVariable, @RequestParam, @RequestBody with Jakarta validation, and @RequestHeader.",
-            "status": "published",
-            "readTime": "11m read",
+            "readTime": "07m read",
             "topics": [
               "rest-controllers",
               "spring-mvc",
               "rest-api",
               "spring-boot",
-              "architecture",
-              "api-design"
-            ]
-          },
-          {
-            "id": "sb-9-3",
-            "number": "9.3",
-            "title": "Response Handling: ResponseEntity, Status Codes & Custom Response Envelopes",
-            "noteSlug": "spring-boot-response-handling-responseentity-status-codes-custom-envelopes",
-            "description": "Crafting consistent API contracts: ResponseEntity<T>, setting Location headers on 201 Created, 204 No Content, and unified enterprise response envelopes.",
-            "status": "published",
-            "readTime": "11m read",
-            "topics": [
-              "response-entity",
-              "http-status-codes",
-              "response-envelope",
-              "rest-api",
-              "spring-boot",
-              "api-design"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-10",
-        "number": "10",
-        "title": "Input Validation (Jakarta Validation)",
-        "description": "Declarative request validation, constraint enforcement, and custom validator implementation.",
-        "lessons": [
-          {
-            "id": "sb-10-1",
-            "number": "10.1",
-            "title": "Declarative Request Validation: Constraints, @Valid & @Validated",
-            "description": "Applying standard constraints: @NotNull, @NotBlank, @Size, @Min, @Max, @Email, @Pattern, and distinguishing method-level @Validated from parameter @Valid.",
-            "status": "upcoming",
-            "readTime": "09m read",
-            "topics": [
-              "validation",
-              "jakarta",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-10-2",
-            "number": "10.2",
-            "title": "Custom Constraint Annotations & Custom Validator Implementation",
-            "description": "Authoring custom validation logic: creating ConstraintValidator<A, T> implementations, composing constraints, and dynamic error payload messages.",
-            "status": "upcoming",
-            "readTime": "10m read",
-            "topics": [
-              "validation",
-              "custom-validators",
-              "clean-code"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-11",
-        "number": "11",
-        "title": "Global Exception Handling & Error Observability",
-        "description": "JVM exception mechanics, stack trace diagnosis, centralized controller advisories, and RFC 7807 ProblemDetail standards.",
-        "lessons": [
-          {
-            "id": "sb-11-1",
-            "number": "11.1",
-            "title": "Java & Spring Exception Foundations: JVM Stack Frames, Checked Exception Traps & Domain Hierarchy",
-            "noteSlug": "spring-boot-java-spring-exception-foundations-jvm-hierarchy-domain-architecture",
-            "description": "The first principles of JVM exceptions: stack frame unwinding, the cost of fillInStackTrace, the Throwable hierarchy, why modern frameworks abandon checked exceptions, and architecting domain exception hierarchies.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "java-exceptions",
-              "jvm-internals",
-              "domain-exceptions",
-              "spring-boot",
+              "interview-guide",
               "architecture"
             ]
           },
           {
-            "id": "sb-11-2",
-            "number": "11.2",
-            "title": "Diagnosing & Tracing Spring Boot Errors: Stack Trace Anatomy, \"Caused By\" Chains & MDC Distributed Tracing",
-            "noteSlug": "spring-boot-diagnosing-tracing-errors-stack-trace-anatomy-caused-by-mdc",
-            "description": "How to dissect complex Spring Boot stack traces, isolate root causes from framework proxy noise, and trace errors across distributed systems using SLF4J MDC and traceId correlation.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "stack-traces",
-              "debugging",
-              "distributed-tracing",
-              "observability",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-11-3",
-            "number": "11.3",
-            "title": "Centralized Exception Handling: @RestControllerAdvice, @ExceptionHandler & ResponseEntityExceptionHandler",
-            "noteSlug": "spring-boot-centralized-exception-handling-restcontrolleradvice-exceptionhandler-responseentityexceptionhandler",
-            "description": "The Spring MVC exception resolution pipeline, HandlerExceptionResolver mechanics, building centralized controller advisories, and extending ResponseEntityExceptionHandler for standard framework failures.",
-            "status": "published",
-            "readTime": "24m read",
-            "topics": [
-              "rest-controller-advice",
-              "exception-handler",
-              "response-entity-exception-handler",
-              "spring-mvc",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-11-4",
-            "number": "11.4",
-            "title": "Modern RFC 7807 Standard, ProblemDetail API & Production Security Hardening",
-            "noteSlug": "spring-boot-rfc-7807-problemdetail-api-filter-chain-error-security",
-            "description": "Standardizing API error schemas with RFC 7807/RFC 9457 ProblemDetail, resolving filter-chain security exceptions, and preventing CWE-209 stack trace leakage in production.",
-            "status": "published",
-            "readTime": "24m read",
-            "topics": [
-              "problem-detail",
-              "rfc-7807",
-              "rfc-9457",
-              "api-security",
-              "spring-boot-3"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-12",
-        "number": "12",
-        "title": "Layered Architecture & DTO Mapping",
-        "description": "Controller-Service-Repository boundaries, entity encapsulation, and compile-time DTO transformation.",
-        "lessons": [
-          {
-            "id": "sb-12-1",
-            "number": "12.1",
-            "title": "Strict Layered Architecture: Controller, Service & Repository Isolation",
-            "noteSlug": "spring-boot-strict-layered-architecture-controller-service-repository-isolation",
-            "description": "Separation of concerns across Web, Service, and Persistence tiers, directional dependency invariants, why controllers must never call repositories, and decoupling circular bean dependencies.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "layered-architecture",
-              "spring-boot",
-              "clean-architecture",
-              "dependency-inversion",
-              "software-design"
-            ]
-          },
-          {
-            "id": "sb-12-2",
-            "number": "12.2",
-            "title": "The Entity Leak Anti-Pattern: Encapsulation, Mass Assignment & DTO Design",
-            "noteSlug": "spring-boot-entity-leak-anti-pattern-mass-assignment-dto-java-records",
-            "description": "Why JPA entities must never escape the service layer: preventing the GitHub 2012 mass assignment vulnerability, resolving Jackson infinite recursion, and modeling DTOs with Java 21 Records.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "dto-pattern",
-              "java-records",
-              "entity-encapsulation",
-              "spring-boot",
-              "api-security"
-            ]
-          },
-          {
-            "id": "sb-12-3",
-            "number": "12.3",
-            "title": "Object Mapping Strategies: Manual Mapping, Reflection Pitfalls & MapStruct Foundations",
-            "noteSlug": "spring-boot-object-mapping-manual-reflection-mapstruct-foundations",
-            "description": "Comparing manual mapping with runtime reflection mappers (ModelMapper/Dozer), why reflection fails in production, and how MapStruct achieves zero-overhead compile-time code generation.",
-            "status": "published",
-            "readTime": "24m read",
-            "topics": [
-              "mapstruct",
-              "object-mapping",
-              "compile-time",
-              "performance",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-12-4",
-            "number": "12.4",
-            "title": "Advanced MapStruct in Spring Boot: Nested Mappings, Partial Updates & Lifecycle Hooks",
-            "description": "Spring dependency injection, complex and nested object mapping, PATCH partial updates with @MappingTarget, and custom @AfterMapping lifecycle hooks.",
-            "status": "upcoming",
-            "readTime": "22m read",
-            "topics": [
-              "mapstruct",
-              "patch-mapping",
-              "nested-objects",
-              "spring-boot-3",
-              "clean-code"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-13",
-        "number": "13",
-        "title": "ORM Fundamentals & Hibernate Entity Mapping",
-        "description": "Object-relational impedance mismatch, JDBC vs JPA vs Hibernate architecture, entity lifecycle, primary keys, schema constraints, and value types.",
-        "lessons": [
-          {
-            "id": "sb-13-1",
-            "number": "13.1",
-            "title": "The Object-Relational Impedance Mismatch",
-            "noteSlug": "spring-boot-object-relational-impedance-mismatch-raw-jdbc-orm-foundations",
-            "description": "First principles of why Java objects and relational database tables clash (granularity, inheritance, identity vs. equality, associations, and data navigation), why raw JDBC becomes boilerplate-heavy at scale, and what problem an ORM actually solves.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "impedance-mismatch",
-              "orm",
-              "jdbc",
-              "jpa",
-              "database-design"
-            ]
-          },
-          {
-            "id": "sb-13-2",
-            "number": "13.2",
-            "title": "JDBC vs. JPA vs. Hibernate: How the Stack Fits Together",
-            "noteSlug": "spring-boot-jdbc-jpa-hibernate-spring-data-persistence-stack-architecture",
-            "description": "Clarifying the exact architectural boundary between the JDBC API (driver layer), Jakarta Persistence / JPA (specification), Hibernate (implementation provider), and Spring Data JPA (repository abstraction layer).",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "jdbc",
-              "jpa",
-              "hibernate",
-              "spring-data-jpa",
-              "architecture"
-            ]
-          },
-          {
-            "id": "sb-13-3",
-            "number": "13.3",
-            "title": "Anatomy of a JPA Entity & Lifecycle Rules",
-            "noteSlug": "spring-boot-anatomy-jpa-entity-lifecycle-rules-equals-hashcode",
-            "description": "Writing a clean @Entity and @Table class from scratch: the mandatory no-arg constructor (protected vs. public), why entities must not be final, and safely implementing equals() and hashCode() without breaking Hibernate proxies or Set collections.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "jpa",
-              "hibernate",
-              "entity-lifecycle",
-              "equals-hashcode",
-              "clean-code"
-            ]
-          },
-          {
-            "id": "sb-13-4",
-            "number": "13.4",
-            "title": "Primary Key Strategies & ID Generation in Production",
-            "noteSlug": "spring-boot-primary-key-strategies-id-generation-sequence-identity-uuidv7",
-            "description": "@Id and @GeneratedValue mechanics: deep dive into production strategies: SEQUENCE (Hibernate pooled optimizer for PostgreSQL/Oracle), IDENTITY (MySQL mechanics and why it disables JDBC batch inserts), and UUID (UUIDv4 vs time-ordered UUIDv7 for B-Tree index performance).",
-            "status": "published",
-            "readTime": "24m read",
-            "topics": [
-              "primary-keys",
-              "sequence-generator",
-              "uuidv7",
-              "hibernate-performance",
-              "postgresql"
-            ]
-          },
-          {
-            "id": "sb-13-5",
-            "number": "13.5",
-            "title": "Column Mapping, Nullability & Schema Constraints",
-            "noteSlug": "spring-boot-column-mapping-nullability-schema-constraints-transient",
-            "description": "Mapping Java fields to database columns with @Column (nullable, unique, length, precision, scale, columnDefinition), the critical difference between Java-side validation (@NotNull) and database-level DDL constraints (nullable = false), and @Transient non-persisted fields.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "column-mapping",
-              "schema-constraints",
-              "validation",
-              "ddl",
-              "jpa"
-            ]
-          },
-          {
-            "id": "sb-13-6",
-            "number": "13.6",
-            "title": "Enums, Dates & Auditing Timestamps",
-            "noteSlug": "spring-boot-enums-dates-auditing-timestamps-hibernate-mapping",
-            "description": "Mapping non-primitive standard types safely: why @Enumerated(EnumType.STRING) is mandatory over ORDINAL, mapping java.time (Instant, LocalDate, OffsetDateTime) without timezone bugs, and automating createdAt / updatedAt with @CreationTimestamp and @UpdateTimestamp.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "enums",
-              "java-time",
-              "auditing",
-              "timestamps",
-              "hibernate"
-            ]
-          },
-          {
-            "id": "sb-13-7",
-            "number": "13.7",
-            "title": "Value Objects, Embeddables & JSON Columns",
-            "description": "Modeling rich domain concepts without extra tables: @Embeddable and @Embedded value objects (Address, Money), @AttributeOverrides for multiple embeddables in one entity, and Hibernate 6 native @JdbcTypeCode(SqlTypes.JSON) for flexible JSONB payloads.",
-            "status": "upcoming",
-            "readTime": "18m read",
-            "topics": [
-              "embeddables",
-              "value-objects",
-              "jsonb",
-              "postgresql",
-              "hibernate-6"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-14",
-        "number": "14",
-        "title": "Entity Relationships & Performance Tuning",
-        "description": "Associations, owning sides, cascading, solving N+1 query storms, disabling OSIV, and high-performance DTO projections.",
-        "lessons": [
-          {
-            "id": "sb-14-1",
-            "number": "14.1",
-            "title": "@ManyToOne & @OneToMany: Owning Sides and Bidirectional Sync",
-            "noteSlug": "spring-boot-many-to-one-one-to-many-owning-side-bidirectional-sync",
-            "description": "Foreign key ownership in relational schemas, why FetchType.LAZY is mandatory on all associations, and implementing synchronized addChild() / removeChild() helper methods.",
-            "status": "published",
-            "readTime": "22m read",
-            "topics": [
-              "many-to-one",
-              "one-to-many",
-              "jpa-relationships",
-              "lazy-loading",
-              "hibernate"
-            ]
-          },
-          {
-            "id": "sb-14-2",
-            "number": "14.2",
-            "title": "@OneToOne with @MapsId & Join Entities vs. @ManyToMany",
-            "noteSlug": "spring-boot-one-to-one-maps-id-join-entities-vs-many-to-many",
-            "description": "Shared primary key @OneToOne with @MapsId to eliminate eager proxy traps and extra indexes, and replacing naive @ManyToMany with an explicit Join Entity for real-world domain models.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "one-to-one",
-              "maps-id",
-              "join-entity",
-              "many-to-many",
-              "database-design"
-            ]
-          },
-          {
-            "id": "sb-14-3",
-            "number": "14.3",
-            "title": "Cascade Types, orphanRemoval & Reference Proxies",
-            "noteSlug": "spring-boot-cascade-types-orphan-removal-reference-proxies",
-            "description": "CascadeType.PERSIST and MERGE semantics, why CascadeType.REMOVE on child sides is dangerous, orphanRemoval = true for aggregate roots, and getReferenceById() to avoid redundant SELECTs.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "cascade-types",
-              "orphan-removal",
-              "entity-proxies",
-              "get-reference-by-id",
-              "clean-code"
-            ]
-          },
-          {
-            "id": "sb-14-4",
-            "number": "14.4",
-            "title": "Persistence Context, Dirty Checking & Disabling OSIV",
-            "description": "Entity state transitions in the persistence context, why calling save() inside @Transactional is redundant, and disabling Spring Boot Open Session in View (OSIV) to prevent connection leaks.",
-            "status": "upcoming",
-            "readTime": "20m read",
-            "topics": [
-              "persistence-context",
-              "dirty-checking",
-              "osiv",
-              "open-session-in-view",
-              "connection-management"
-            ]
-          },
-          {
-            "id": "sb-14-5",
-            "number": "14.5",
-            "title": "Solving the N+1 Problem: JOIN FETCH, @EntityGraph & Batch Fetching",
-            "description": "Diagnosing SQL query storms in logs, resolving single-collection N+1s with JPQL JOIN FETCH and @EntityGraph, and using default_batch_fetch_size for safe multi-collection fetching.",
-            "status": "upcoming",
-            "readTime": "22m read",
-            "topics": [
-              "n-plus-one",
-              "join-fetch",
-              "entity-graph",
-              "batch-fetching",
-              "performance-tuning"
-            ]
-          },
-          {
-            "id": "sb-14-6",
-            "number": "14.6",
-            "title": "Pagination Pitfalls & DTO Projections (Records & Interfaces)",
-            "description": "Why combining JOIN FETCH with Pageable triggers fatal in-memory pagination warnings (HHH90003004), and how Spring Data JPA Record and Interface DTO Projections eliminate entity overhead.",
-            "status": "upcoming",
-            "readTime": "20m read",
-            "topics": [
-              "pagination",
-              "dto-projections",
-              "java-records",
-              "query-optimization",
-              "spring-data-jpa"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-15",
-        "number": "15",
-        "title": "Spring Data JPA Repositories",
-        "description": "Repository abstraction layers, derived queries, JPQL vs native SQL, and server-side pagination.",
-        "lessons": [
-          {
-            "id": "sb-15-1",
-            "number": "15.1",
-            "title": "Repository Hierarchy: CrudRepository to JpaRepository Abstractions",
-            "noteSlug": "spring-boot-repository-hierarchy-crud-repository-jpa-repository",
-            "description": "Repository → CrudRepository → PagingAndSortingRepository → JpaRepository contract hierarchy and query method proxy generation.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "spring-data-jpa",
-              "repositories"
-            ]
-          },
-          {
-            "id": "sb-15-2",
-            "number": "15.2",
-            "title": "Derived Queries & Custom JPQL / Native Queries with @Query",
-            "noteSlug": "spring-boot-derived-queries-custom-jpql-native-sql-modifying",
-            "description": "Method name query derivation heuristics (findByEmailAndStatus), type-safe JPQL vs database-specific Native SQL, and bulk updates with @Modifying.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "spring-data-jpa",
-              "jpql",
-              "native-sql",
-              "derived-queries",
-              "query-optimization"
-            ]
-          },
-          {
-            "id": "sb-15-3",
-            "number": "15.3",
-            "title": "Pagination, Sorting & Slice Query Execution",
-            "noteSlug": "spring-boot-pagination-sorting-slice-query-execution",
-            "description": "High-volume query pagination: Pageable, Sort orders, comparing Page<T> (executes count(*) query) vs Slice<T> (infinite scrolling with zero count overhead).",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "pagination",
-              "sorting",
-              "slice",
-              "keyset-pagination",
-              "performance-tuning",
-              "spring-data-jpa"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-16",
-        "number": "16",
-        "title": "Transaction Management with @Transactional",
-        "description": "ACID transactional boundaries, AOP proxies, propagation levels, isolation mechanics, locking strategies, and programmatic synchronization.",
-        "lessons": [
-          {
-            "id": "sb-16-1",
-            "number": "16.1",
-            "title": "ACID Fundamentals & The Spring PlatformTransactionManager Abstraction",
-            "noteSlug": "spring-boot-acid-fundamentals-platform-transaction-manager",
-            "description": "First principles of transactions, why raw JDBC transaction management fails at scale, and how Spring abstracts persistence engines via PlatformTransactionManager.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "transactions",
-              "acid",
-              "jdbc",
-              "platform-transaction-manager",
-              "spring-boot"
-            ]
-          },
-          {
-            "id": "sb-16-2",
-            "number": "16.2",
-            "title": "How @Transactional Works: AOP Proxies, ThreadLocal & The Self-Invocation Trap",
-            "noteSlug": "spring-boot-how-transactional-works-aop-proxies-self-invocation-trap",
-            "description": "Deconstructing Spring AOP transaction interception, ThreadLocal connection binding, why private methods fail silently, and solving the self-invocation proxy bypass trap.",
-            "status": "published",
-            "readTime": "20m read",
-            "topics": [
-              "transactional",
-              "aop-proxies",
-              "self-invocation",
-              "thread-local",
-              "clean-code"
-            ]
-          },
-          {
-            "id": "sb-16-3",
-            "number": "16.3",
-            "title": "Transaction Propagation: REQUIRED, REQUIRES_NEW & Connection Pool Deadlocks",
-            "description": "Deep dive into all 7 propagation behaviors, transaction suspension, and avoiding the catastrophic HikariCP connection pool starvation deadlock with REQUIRES_NEW.",
-            "status": "upcoming",
-            "readTime": "20m read",
-            "topics": [
-              "propagation",
-              "requires-new",
-              "hikaricp",
-              "connection-pool",
-              "deadlock-prevention"
-            ]
-          },
-          {
-            "id": "sb-16-4",
-            "number": "16.4",
-            "title": "Isolation Levels, Concurrency Anomalies & Locking Strategies",
-            "description": "Dirty reads, non-repeatable reads, phantom reads, comparing READ_COMMITTED vs REPEATABLE_READ, and choosing between @Version optimistic locking and PESSIMISTIC_WRITE.",
-            "status": "upcoming",
-            "readTime": "22m read",
-            "topics": [
-              "isolation-levels",
-              "optimistic-locking",
-              "pessimistic-locking",
-              "concurrency",
-              "acid"
-            ]
-          },
-          {
-            "id": "sb-16-5",
-            "number": "16.5",
-            "title": "Rollback Mechanics, Checked Exceptions & The readOnly = true Optimization",
-            "description": "Why checked exceptions do not trigger rollbacks by default, configuring rollbackFor, how readOnly = true bypasses Hibernate dirty-checking, and routing to read replicas.",
-            "status": "upcoming",
-            "readTime": "18m read",
-            "topics": [
-              "rollback-rules",
-              "checked-exceptions",
-              "readonly-transactions",
-              "performance-tuning",
-              "hibernate"
-            ]
-          },
-          {
-            "id": "sb-16-6",
-            "number": "16.6",
-            "title": "Programmatic Transactions with TransactionTemplate & After-Commit Events",
-            "description": "Why long-running @Transactional methods wrapping HTTP calls are an anti-pattern, using TransactionTemplate for micro-transactions, and @TransactionalEventListener for outbox patterns.",
-            "status": "upcoming",
-            "readTime": "20m read",
-            "topics": [
-              "transaction-template",
-              "transactional-event-listener",
-              "transactional-outbox",
-              "microservices",
-              "clean-architecture"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-17",
-        "number": "17",
-        "title": "Database Migrations with Flyway & Liquibase",
-        "description": "Deterministic database versioning, zero-downtime schema evolution, and production migration best practices.",
-        "lessons": [
-          {
-            "id": "sb-17-1",
-            "number": "17.1",
-            "title": "Automated Schema Evolution: Versioned Migrations with Flyway in Production",
-            "description": "Why ddl-auto: update destroys production data, SQL migration naming conventions (V1__init.sql, R__views.sql), schema baseline tables, and backward-compatible schema changes.",
-            "status": "upcoming",
-            "readTime": "10m read",
-            "topics": [
-              "flyway",
-              "database-migrations",
-              "devops"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-18",
-        "number": "18",
-        "title": "Spring Security 6",
-        "description": "Step-by-step Spring Security 6 mastery: why a security layer matters, internal mechanics, authentication vs. authorization, RBAC/permissions, CSRF, JWT, OAuth 2, and securing REST APIs.",
-        "lessons": [
-          {
-            "id": "sb-18-1",
-            "number": "18.1",
+            "id": "sb-2-5",
+            "number": "2.5",
             "title": "Why Spring Security? The Missing Security Layer & Runtime Access Control",
             "noteSlug": "spring-security-6-introduction-missing-security-layer-runtime-access-control",
             "description": "Why clean APIs without a security layer leave banking, e-commerce, and fintech apps exposed, what Spring Security handles beyond login/logout, runtime access control across Admin, Privileged, Normal, and Unauthenticated users, and the Spring Security 6 roadmap.",
@@ -1447,8 +640,8 @@
             ]
           },
           {
-            "id": "sb-18-2",
-            "number": "18.2",
+            "id": "sb-2-6",
+            "number": "2.6",
             "title": "Form & Session Authentication Explained",
             "noteSlug": "spring-security-6-form-and-session-authentication-explained",
             "description": "How adding spring-boot-starter-security triggers form login, JSESSIONID cookie mechanics across browsers and /logout, application.properties credentials, and internal execution across SecurityFilterChain, ProviderManager, DaoAuthenticationProvider, and Tomcat HttpSession.",
@@ -1463,8 +656,8 @@
             ]
           },
           {
-            "id": "sb-18-3",
-            "number": "18.3",
+            "id": "sb-2-7",
+            "number": "2.7",
             "title": "Basic Authentication Explained: SecurityConfig, MySQL & BCryptPasswordEncoder",
             "noteSlug": "spring-security-6-basic-authentication-securityconfig-mysql-bcrypt",
             "description": "Overriding form login with SecurityConfig (@EnableWebSecurity, SecurityFilterChain), Authorization: Basic Base64 headers in Postman, requestMatchers().permitAll(), migrating credentials to MySQL via UserDetailsService and BCryptPasswordEncoder, and tracing BasicAuthenticationFilter through DaoAuthenticationProvider.",
@@ -1480,8 +673,8 @@
             ]
           },
           {
-            "id": "sb-18-4",
-            "number": "18.4",
+            "id": "sb-2-8",
+            "number": "2.8",
             "title": "CSRF Attack & CSRF Token Protection Explained",
             "noteSlug": "spring-security-6-csrf-attack-and-csrf-token-protection",
             "description": "How Cross-Site Request Forgery exploits JSESSIONID cookies, replicating GET vs. POST (/bank/debit) attacks locally, exposing CsrfToken via /csrf and X-CSRF-TOKEN in Postman, and hidden _csrf form fields on /logout.",
@@ -1497,8 +690,8 @@
             ]
           },
           {
-            "id": "sb-18-5",
-            "number": "18.5",
+            "id": "sb-2-9",
+            "number": "2.9",
             "title": "JWT (JSON Web Token) Authentication in Spring Security 6",
             "noteSlug": "spring-security-6-jwt-json-web-token-authentication",
             "description": "Stateless JWT authentication from first principles: header.payload.signature anatomy (Base64URL vs. secret signing), JwtService with JJWT, /users/authenticate with AuthenticationManager, JwtFilter (OncePerRequestFilter), and deleted-user revocation trade-offs.",
@@ -1514,8 +707,8 @@
             ]
           },
           {
-            "id": "sb-18-6",
-            "number": "18.6",
+            "id": "sb-2-10",
+            "number": "2.10",
             "title": "Authorization in Spring Security 6: Roles, Permissions & Method Security",
             "noteSlug": "spring-security-6-authorization-roles-permissions-method-security",
             "description": "Implementing RBAC (ROLE_ADMIN, ROLE_STAFF, ROLE_GUEST) across UserEntity, UserService, JwtService, and JwtFilter; hasRole vs. hasAuthority; AuthorizationManager internals; @PreAuthorize / @PostAuthorize; and decoupled Role-to-Permission enums.",
@@ -1531,8 +724,8 @@
             ]
           },
           {
-            "id": "sb-18-7",
-            "number": "18.7",
+            "id": "sb-2-11",
+            "number": "2.11",
             "title": "OAuth 2.0 Explained from Scratch & Google Sign-In in Spring Security 6",
             "noteSlug": "spring-security-6-oauth2-explained-google-login-spring-boot",
             "description": "End-to-end OAuth 2.0 Authorization Code flow traced live in DevTools (client_id, redirect_uri, scope, response_type=code, state, S2S token exchange), Google Cloud Console setup, and Spring Boot oauth2-client + @AuthenticationPrincipal OAuth2User.",
@@ -1545,181 +738,92 @@
               "authorization-code-flow",
               "google-oauth"
             ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-19",
-        "number": "19",
-        "title": "Testing Spring Boot Applications",
-        "description": "Testing pyramid, unit tests with Mockito, web and JPA slice tests, and containerized integration tests.",
-        "lessons": [
+          },
           {
-            "id": "sb-19-1",
-            "number": "19.1",
-            "title": "Unit Testing with JUnit 5 & Mockito: Strict Isolation & Stubs",
-            "description": "Fast isolated unit tests: JUnit 5 lifecycle (@Test, @ParameterizedTest), Mockito annotations (@Mock, @InjectMocks), stubbing with when(), and asserting invocations with verify().",
-            "status": "upcoming",
-            "readTime": "10m read",
+            "id": "sb-2-12",
+            "number": "2.12",
+            "title": "Understanding Spring Boot and its Starters",
+            "noteSlug": "spring-boot-understanding-spring-boot-and-starters",
+            "description": "How Spring Boot starter dependencies simplify pom.xml with compatible library clusters (starter-web, starter-test, starter-data-jpa), inspecting mvn dependency:tree, and dissecting spring-boot-starter-web (SpringApplication, ObjectMapper, Tomcat, @RestController, DispatcherServlet).",
+            "status": "published",
+            "readTime": "05m read",
             "topics": [
-              "junit5",
-              "mockito",
-              "unit-testing"
+              "spring-boot",
+              "spring-boot-3",
+              "starters",
+              "maven",
+              "dependency-management",
+              "interview-guide"
             ]
           },
           {
-            "id": "sb-19-2",
-            "number": "19.2",
-            "title": "Slice Testing: Web Layer (@WebMvcTest) & Persistence Layer (@DataJpaTest)",
-            "description": "Targeted slice testing: MockMvc controller assertions with @WebMvcTest, in-memory repository tests with @DataJpaTest, and TestEntityManager.",
-            "status": "upcoming",
-            "readTime": "11m read",
+            "id": "sb-2-13",
+            "number": "2.13",
+            "title": "Differences Between Spring and Spring Boot",
+            "noteSlug": "spring-boot-differences-between-spring-and-spring-boot",
+            "description": "Interview breakdown of Spring vs. Spring Boot: Auto-Configuration internals (JpaRepositoriesAutoConfiguration, DataSourceAutoConfiguration, DispatcherServletAutoConfiguration, Tomcat), embedded Tomcat standalone execution, H2 in-memory DB + /h2-console, and dependency version management.",
+            "status": "published",
+            "readTime": "08m read",
             "topics": [
-              "slice-testing",
-              "spring-test",
-              "mockmvc"
+              "spring-boot",
+              "spring-boot-3",
+              "spring-core",
+              "auto-configuration",
+              "tomcat",
+              "interview-guide"
             ]
           },
           {
-            "id": "sb-19-3",
-            "number": "19.3",
-            "title": "Integration Testing with Testcontainers: Real PostgreSQL & MySQL Containers",
-            "description": "Eliminating H2 in-memory divergence: running disposable Docker database containers during maven test via Testcontainers and @DynamicPropertySource.",
-            "status": "upcoming",
-            "readTime": "13m read",
+            "id": "sb-2-14",
+            "number": "2.14",
+            "title": "Understanding @SpringBootApplication: @SpringBootConfiguration, @ComponentScan & @EnableAutoConfiguration",
+            "noteSlug": "spring-boot-annotation-springbootapplication-deep-dive",
+            "description": "Splitting @SpringBootApplication into its 3 explicit annotations and proving each with live examples: @Bean declarations in main vs. EmployeeConfig, basePackages restriction vs. primary source @Bean loading, and excluding DispatcherServletAutoConfiguration.",
+            "status": "published",
+            "readTime": "08m read",
             "topics": [
-              "testcontainers",
-              "docker",
-              "integration-testing"
+              "spring-boot",
+              "spring-boot-3",
+              "spring-core",
+              "annotations",
+              "component-scan",
+              "auto-configuration",
+              "interview-guide"
             ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-20",
-        "number": "20",
-        "title": "Observability, Actuator & Health Checks",
-        "description": "Production metrics telemetry, custom health indicators, structured logging, and OpenAPI documentation.",
-        "lessons": [
+          },
           {
-            "id": "sb-20-1",
-            "number": "20.1",
-            "title": "Spring Boot Actuator Production Endpoints, Metrics & Custom HealthIndicators",
-            "description": "Exposing /actuator/health, /actuator/metrics, /actuator/info, securing actuator management ports, and authoring custom HealthIndicator classes for downstream probes.",
-            "status": "upcoming",
-            "readTime": "10m read",
+            "id": "sb-2-15",
+            "number": "2.15",
+            "title": "Spring Boot Actuator Explained: Monitoring, Health Checks, Metrics & Beans",
+            "noteSlug": "spring-boot-actuator-monitoring-health-metrics-beans",
+            "description": "Monitoring Spring Boot apps with spring-boot-starter-actuator: /actuator/health (show-details=always, /health/db, MySQL downtime simulation), exposing all 14 endpoints, /actuator/metrics/disk.free, and /actuator/beans.",
+            "status": "published",
+            "readTime": "06m read",
             "topics": [
+              "spring-boot",
+              "spring-boot-3",
               "actuator",
               "observability",
-              "monitoring"
+              "monitoring",
+              "health-checks",
+              "interview-guide"
             ]
           },
           {
-            "id": "sb-20-2",
-            "number": "20.2",
-            "title": "Structured Logging with SLF4J/Logback & OpenAPI Spec Generation with Springdoc",
-            "description": "JSON-formatted logstash encoders for log aggregators, MDC correlation IDs, and automated Swagger UI generation via springdoc-openapi-starter-webmvc-ui.",
-            "status": "upcoming",
-            "readTime": "09m read",
-            "topics": [
-              "logging",
-              "swagger",
-              "openapi",
-              "springdoc"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-21",
-        "number": "21",
-        "title": "Containerization with Docker & Buildpacks",
-        "description": "Multi-stage Docker builds, layered JAR caching, Cloud-Native Buildpacks, and Docker Compose environments.",
-        "lessons": [
-          {
-            "id": "sb-21-1",
-            "number": "21.1",
-            "title": "Containerizing Spring Boot: Multi-Stage Builds, Layertools & Cloud-Native Buildpacks",
-            "description": "Optimizing container images: extracting Spring Boot layertools JAR layers, multi-stage Docker caching, and generating container images without Dockerfiles via Cloud-Native Buildpacks.",
+            "id": "sb-2-16",
+            "number": "2.16",
+            "title": "Global Exception Handling in Spring Boot (@RestControllerAdvice & @ExceptionHandler)",
+            "noteSlug": "spring-boot-global-exception-handling-restcontrolleradvice-exceptionhandler",
+            "description": "From opaque 500 Internal Server Errors and duplicated try-catch blocks across ArithmeticException, NullPointerException, and custom checked TestException to centralized @RestControllerAdvice + @ExceptionHandler responses.",
             "status": "published",
-            "noteSlug": "spring-boot-architecture-build-packaging-deployment-interview-guide",
-            "readTime": "10m read",
+            "readTime": "08m read",
             "topics": [
-              "docker",
-              "buildpacks",
-              "containers",
-              "devops"
-            ]
-          },
-          {
-            "id": "sb-21-2",
-            "number": "21.2",
-            "title": "Local Multi-Service Orchestration with Docker Compose",
-            "description": "Orchestrating Spring Boot locally: defining docker-compose.yml for your application container, PostgreSQL, and Redis with healthcheck dependencies.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "docker-compose",
-              "orchestration",
-              "devops"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-22",
-        "number": "22",
-        "title": "Kubernetes (K8s) Fundamentals for Spring Boot",
-        "description": "Kubernetes primitives, Actuator health probes, ConfigMaps, Secrets, and Ingress routing.",
-        "lessons": [
-          {
-            "id": "sb-22-1",
-            "number": "22.1",
-            "title": "K8s Architecture: Pods, Deployments, ReplicaSets & Cluster Services",
-            "description": "Container orchestration primitives: Pod lifecycles, Deployments with rolling updates, ReplicaSets, and ClusterIP / NodePort / LoadBalancer service topologies.",
-            "status": "upcoming",
-            "readTime": "14m read",
-            "topics": [
-              "kubernetes",
-              "k8s",
-              "containers",
-              "devops"
-            ]
-          },
-          {
-            "id": "sb-22-2",
-            "number": "22.2",
-            "title": "ConfigMaps, Secrets, Ingress Routing & Actuator Liveness/Readiness Probes",
-            "description": "Production K8s configurations: injecting ConfigMaps & Secrets, configuring Ingress controllers, and binding Spring Boot Actuator probes to K8s livenessProbe and readinessProbe.",
-            "status": "upcoming",
-            "readTime": "13m read",
-            "topics": [
-              "kubernetes",
-              "configmap",
-              "probes",
-              "ingress"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sb-mod-23",
-        "number": "23",
-        "title": "CI/CD Automation Pipelines",
-        "description": "Automated verification pipelines, linting, Testcontainers integration testing, and production registry publishing.",
-        "lessons": [
-          {
-            "id": "sb-23-1",
-            "number": "23.1",
-            "title": "Automated Delivery Pipelines: GitHub Actions, Testcontainers & Registry Publishing",
-            "description": "Building enterprise CI/CD pipelines with GitHub Actions: automated linting, unit tests, Docker-in-Docker Testcontainers execution, image building, vulnerability scanning, and container registry publishing.",
-            "status": "upcoming",
-            "readTime": "12m read",
-            "topics": [
-              "ci-cd",
-              "github-actions",
-              "devops",
-              "automation"
+              "spring-boot",
+              "spring-boot-3",
+              "exception-handling",
+              "rest-controller-advice",
+              "exception-handler",
+              "interview-guide"
             ]
           }
         ]

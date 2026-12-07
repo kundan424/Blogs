@@ -10,7 +10,7 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-body-ink antialiased">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#161616] text-[#161616] dark:text-[#e5e5e5] antialiased transition-colors">
       <ReadingProgressBar />
       <Navbar />
       <main className="flex-1 w-full">

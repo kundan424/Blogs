@@ -95,11 +95,11 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
       <div className="p-3 border-b border-[#d9d9d9] dark:border-[#333333] shrink-0">
         <div className="flex items-center justify-between gap-1.5">
           <div className="flex items-center gap-2 truncate">
-            <span className="font-mono text-[10.5px] font-medium tracking-[0.02em] uppercase text-[#8f8f8f] truncate">
+            <span className="font-mono text-[12px] font-medium tracking-[0.02em] uppercase text-[#8f8f8f] truncate">
               {subjectTitle}
             </span>
             {readTime && (
-              <span className="font-mono text-[10px] text-[#8f8f8f] shrink-0">
+              <span className="font-mono text-[11.5px] text-[#8f8f8f] shrink-0">
                 • {readTime}
               </span>
             )}
@@ -122,7 +122,7 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
 
         {/* Search Input Bar */}
         <div className="relative mt-2">
-          <span className="material-symbols-outlined text-[14px] absolute left-2.5 top-2 text-[#8f8f8f]">
+          <span className="material-symbols-outlined text-[16px] absolute left-2.5 top-2.5 text-[#8f8f8f]">
             search
           </span>
           <input
@@ -130,15 +130,15 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search ${sections.length} topics...`}
-            className="w-full pl-8 pr-6 py-1.5 rounded-full bg-[#f0f0f0] dark:bg-[#161616] border border-[#d9d9d9] dark:border-[#333333] text-[11.5px] text-[#161616] dark:text-[#fafafa] placeholder:text-[#8f8f8f] focus:outline-none focus:border-[#161616] dark:focus:border-[#ffffff] transition-colors font-mono"
+            className="w-full pl-8 pr-7 py-1.5 rounded-full bg-[#f0f0f0] dark:bg-[#161616] border border-[#d9d9d9] dark:border-[#333333] text-[14px] text-[#161616] dark:text-[#fafafa] placeholder:text-[#8f8f8f] focus:outline-none focus:border-[#161616] dark:focus:border-[#ffffff] transition-colors font-mono"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-2 text-[#8f8f8f] hover:text-[#161616] dark:hover:text-[#fafafa] cursor-pointer"
+              className="absolute right-2.5 top-2.5 text-[#8f8f8f] hover:text-[#161616] dark:hover:text-[#fafafa] cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[13px]">close</span>
+              <span className="material-symbols-outlined text-[15px]">close</span>
             </button>
           )}
         </div>
@@ -170,7 +170,7 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
               >
                 {/* 2-Digit Section Number Badge */}
                 <span
-                  className={`font-mono text-[10px] w-5 shrink-0 transition-colors ${
+                  className={`font-mono text-[13px] w-6 shrink-0 transition-colors ${
                     isCurrentSection
                       ? 'text-[#fafafa] dark:text-[#161616] font-medium'
                       : 'text-[#8f8f8f] group-hover:text-[#161616] dark:group-hover:text-[#fafafa]'
@@ -181,7 +181,7 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
 
                 {/* Section Title */}
                 <span
-                  className={`text-[11.5px] leading-snug flex-1 line-clamp-1 transition-colors ${
+                  className={`text-[15px] leading-snug flex-1 line-clamp-1 transition-colors ${
                     isCurrentSection
                       ? 'font-medium'
                       : 'font-normal text-[#616161] dark:text-[#a3a3a3] group-hover:text-[#161616] dark:group-hover:text-[#fafafa]'
@@ -193,7 +193,7 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
                 {/* Active Indicator or Chevron */}
                 {section.subsections && section.subsections.length > 0 && (
                   <span
-                    className={`material-symbols-outlined text-[13px] shrink-0 ml-1 transition-transform duration-200 ${
+                    className={`material-symbols-outlined text-[16px] shrink-0 ml-1 transition-transform duration-200 ${
                       isCurrentSection
                         ? 'text-[#fafafa] dark:text-[#161616] rotate-180'
                         : 'text-[#8f8f8f] group-hover:text-[#161616] dark:group-hover:text-[#fafafa]'
@@ -212,13 +212,13 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
                     type="button"
                     data-active-exact={isDirectActive ? 'true' : undefined}
                     onClick={() => onSelect(section.id)}
-                    className={`flex items-center gap-1.5 w-full text-left px-2 py-0.5 rounded-full text-[10.5px] transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1.5 w-full text-left px-2.5 py-1 rounded-full text-[15px] leading-snug transition-colors cursor-pointer ${
                       isDirectActive
                         ? 'bg-[#f0f0f0] dark:bg-[#303030] text-[#161616] dark:text-[#fafafa] font-medium'
                         : 'text-[#616161] hover:text-[#161616] dark:text-[#a3a3a3] dark:hover:text-[#fafafa]'
                     }`}
                   >
-                    <span className={`w-1 h-1 rounded-full ${isDirectActive ? 'bg-[#161616] dark:bg-[#fafafa]' : 'bg-[#161616]/40 dark:bg-[#fafafa]/40'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isDirectActive ? 'bg-[#161616] dark:bg-[#fafafa]' : 'bg-[#161616]/40 dark:bg-[#fafafa]/40'}`} />
                     <span>Topic Overview</span>
                   </button>
 
@@ -232,14 +232,14 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
                           type="button"
                           data-active-exact={isSubCurrent ? 'true' : undefined}
                           onClick={() => onSelect(sub.id)}
-                          className={`group flex items-start gap-1.5 w-full text-left px-2 py-1 rounded-full text-[11px] leading-snug transition-colors cursor-pointer ${
+                          className={`group flex items-start gap-2 w-full text-left px-2.5 py-1 rounded-full text-[15px] leading-snug transition-colors cursor-pointer ${
                             isSubCurrent
                               ? 'bg-[#f0f0f0] dark:bg-[#303030] text-[#161616] dark:text-[#fafafa] font-medium'
                               : 'text-[#616161] hover:text-[#161616] dark:text-[#a3a3a3] dark:hover:text-[#fafafa]'
                           }`}
                         >
                           <span
-                            className={`material-symbols-outlined text-[12px] shrink-0 mt-0.5 ${
+                            className={`material-symbols-outlined text-[15px] shrink-0 mt-0.5 ${
                               isSubCurrent
                                 ? 'text-[#161616] dark:text-[#fafafa]'
                                 : 'text-[#8f8f8f] group-hover:text-[#161616] dark:group-hover:text-[#fafafa]'
@@ -260,7 +260,7 @@ export const EmbeddedArticleSidebar: React.FC<EmbeddedArticleSidebarProps> = ({
         })}
 
         {filteredSections.length === 0 && (
-          <div className="py-6 text-center text-[#8f8f8f] text-[11px] font-mono">
+          <div className="py-6 text-center text-[#8f8f8f] text-[14px] font-mono">
             No sections match &quot;{searchQuery}&quot;
           </div>
         )}

@@ -44,74 +44,14 @@
       --diag-match-sub: #475569;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #788cd4;
-      --diag-header-sub: #94a3b8;
-
-      --diag-node-bg: #171d2b;
-      --diag-node-border: #243049;
-      --diag-node-title: #f8fafc;
-      --diag-node-sub: #94a3b8;
-      --diag-lifeline: #243049;
-
-      --diag-step1-main: #788cd4;
-      --diag-step2-main: #2dd4bf;
-      --diag-step3-main: #93a5e8;
-      --diag-step3-sub: #cbd5e1;
-      --diag-step4-main: #2dd4bf;
-      --diag-step4-sub: #5eead4;
-
-      --diag-pill-bg: #131b2a;
-      --diag-pill-border: #24344d;
-      --diag-pill-text: #cbd5e1;
-
-      --diag-match-bg: #0d2822;
-      --diag-match-border: #167e6c;
-      --diag-match-text: #2dd4bf;
-      --diag-match-sub: #94a3b8;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #788cd4;
-        --diag-header-sub: #94a3b8;
-
-        --diag-node-bg: #171d2b;
-        --diag-node-border: #243049;
-        --diag-node-title: #f8fafc;
-        --diag-node-sub: #94a3b8;
-        --diag-lifeline: #243049;
-
-        --diag-step1-main: #788cd4;
-        --diag-step2-main: #2dd4bf;
-        --diag-step3-main: #93a5e8;
-        --diag-step3-sub: #cbd5e1;
-        --diag-step4-main: #2dd4bf;
-        --diag-step4-sub: #5eead4;
-
-        --diag-pill-bg: #131b2a;
-        --diag-pill-border: #24344d;
-        --diag-pill-text: #cbd5e1;
-
-        --diag-match-bg: #0d2822;
-        --diag-match-border: #167e6c;
-        --diag-match-text: #2dd4bf;
-        --diag-match-sub: #94a3b8;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .node-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 700; fill: var(--diag-node-title); text-anchor: middle; }
-    .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: var(--diag-node-sub); text-anchor: middle; }
-    .step-main { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
-    .step-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .node-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 700; fill: var(--diag-node-title); text-anchor: middle; }
+    .node-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-node-sub); text-anchor: middle; }
+    .step-main { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
+    .step-sub { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; }
     .lifeline { stroke: var(--diag-lifeline); stroke-width: 1.5; stroke-dasharray: 6 5; }
-    .pill-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-pill-text); }
+    .pill-note { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-pill-text); }
   </style>
 
   <!-- Background Base Canvas -->
@@ -168,8 +108,8 @@
   <!-- Server Comparison Annotation -->
   <g transform="translate(735, 305)">
     <rect x="0" y="0" width="110" height="36" rx="4" fill="var(--diag-match-bg)" stroke="var(--diag-match-border)" stroke-width="1" />
-    <text x="55" y="15" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diag-match-text)">HASH MATCHES</text>
-    <text x="55" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--diag-match-sub)">Resource Unchanged</text>
+    <text x="55" y="15" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="var(--diag-match-text)">HASH MATCHES</text>
+    <text x="55" y="28" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="var(--diag-match-sub)">Resource Unchanged</text>
   </g>
 
   <!-- STEP 4: 304 NOT MODIFIED RESPONSE -->

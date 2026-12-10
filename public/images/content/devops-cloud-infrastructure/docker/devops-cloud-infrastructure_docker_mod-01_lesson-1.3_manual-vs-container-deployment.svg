@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
   <defs>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08" />
@@ -35,52 +35,7 @@
       --diag-text-dim: #64748b;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-title: #788cd4;
-      --diag-divider: #243049;
-
-      --diag-card-bg: #171d2b;
-      --diag-card-inner: #131b2a;
-      --diag-card-border: #243049;
-
-      --diag-top-border: #3e5199;
-      --diag-top-header: #111a4a;
-      --diag-top-accent: #cbd5e1;
-
-      --diag-bot-border: #167e6c;
-      --diag-bot-header: #167e6c;
-      --diag-bot-accent: #2dd4bf;
-
-      --diag-text-main: #f8fafc;
-      --diag-text-dim: #94a3b8;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-title: #788cd4;
-        --diag-divider: #243049;
-
-        --diag-card-bg: #171d2b;
-        --diag-card-inner: #131b2a;
-        --diag-card-border: #243049;
-
-        --diag-top-border: #3e5199;
-        --diag-top-header: #111a4a;
-        --diag-top-accent: #cbd5e1;
-
-        --diag-bot-border: #167e6c;
-        --diag-bot-header: #167e6c;
-        --diag-bot-accent: #2dd4bf;
-
-        --diag-text-main: #f8fafc;
-        --diag-text-dim: #94a3b8;
-      }
-    }
-  </style>
+    </style>
 
   <!-- Main Canvas -->
   <rect width="960" height="440" rx="12" fill="var(--diag-canvas)" />
@@ -106,30 +61,30 @@
     <!-- Node 1: Dev Workstation -->
     <rect x="20" y="50" width="190" height="92" rx="8" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" stroke-width="1.2" />
     <text x="115" y="72" text-anchor="middle" fill="var(--diag-text-main)" font-size="12.5" font-weight="700">1. Local Workstation</text>
-    <text x="115" y="92" text-anchor="middle" fill="#3e5199" font-family="monospace" font-size="11">Java 21.0.2 (Windows)</text>
+    <text x="115" y="92" text-anchor="middle" fill="#3e5199" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Java 21.0.2 (Windows)</text>
     <rect x="40" y="103" width="150" height="24" rx="4" fill="var(--diag-card-bg)" stroke="var(--diag-card-border)" />
-    <text x="115" y="119" text-anchor="middle" fill="var(--diag-text-main)" font-family="monospace" font-size="10.5">mvn package -&gt; app.jar</text>
+    <text x="115" y="119" text-anchor="middle" fill="var(--diag-text-main)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">mvn package -&gt; app.jar</text>
 
     <!-- Arrow 1 -->
     <line x1="215" y1="96" x2="295" y2="96" stroke="#1b2d70" stroke-width="2" marker-end="url(#arrowNavy)" />
-    <text x="255" y="86" text-anchor="middle" fill="#1b2d70" font-family="monospace" font-size="10">scp app.jar</text>
+    <text x="255" y="86" text-anchor="middle" fill="#1b2d70" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">scp app.jar</text>
     <text x="255" y="114" text-anchor="middle" fill="var(--diag-text-dim)" font-size="9.5">Manual SSH</text>
 
     <!-- Node 2: Production Linux VM -->
     <rect x="305" y="50" width="275" height="92" rx="8" fill="var(--diag-card-inner)" stroke="#1b2d70" stroke-width="1.2" />
     <text x="442" y="72" text-anchor="middle" fill="var(--diag-text-main)" font-size="12.5" font-weight="700">2. Production Host VM (Ubuntu)</text>
-    <text x="442" y="92" text-anchor="middle" fill="#1b2d70" font-family="monospace" font-size="10.5">Host OS has OpenJDK 17 installed!</text>
-    <text x="442" y="110" text-anchor="middle" fill="var(--diag-text-dim)" font-family="monospace" font-size="10">Manual apt install + systemd scripts</text>
+    <text x="442" y="92" text-anchor="middle" fill="#1b2d70" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Host OS has OpenJDK 17 installed!</text>
+    <text x="442" y="110" text-anchor="middle" fill="var(--diag-text-dim)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Manual apt install + systemd scripts</text>
     <text x="442" y="128" text-anchor="middle" fill="var(--diag-text-dim)" font-size="10">Shared OS libs collide across apps</text>
 
     <!-- Arrow 2 -->
     <line x1="585" y1="96" x2="655" y2="96" stroke="#1b2d70" stroke-width="2" marker-end="url(#arrowNavy)" />
-    <text x="620" y="86" text-anchor="middle" fill="#1b2d70" font-family="monospace" font-size="10">java -jar</text>
+    <text x="620" y="86" text-anchor="middle" fill="#1b2d70" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">java -jar</text>
 
     <!-- Node 3: Failure Outcome -->
     <rect x="665" y="50" width="218" height="92" rx="8" fill="var(--diag-card-inner)" stroke="#111a4a" stroke-width="1.5" />
     <text x="774" y="74" text-anchor="middle" fill="#111a4a" font-size="12.5" font-weight="700">3. Runtime Failure</text>
-    <text x="774" y="95" text-anchor="middle" fill="#111a4a" font-family="monospace" font-size="10">UnsupportedClassVersionError</text>
+    <text x="774" y="95" text-anchor="middle" fill="#111a4a" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">UnsupportedClassVersionError</text>
     <text x="774" y="114" text-anchor="middle" fill="var(--diag-text-dim)" font-size="10.5">"Works on my machine"</text>
     <text x="774" y="130" text-anchor="middle" fill="#111a4a" font-size="10" font-weight="600">Painful manual rollback</text>
   </g>
@@ -149,32 +104,32 @@
     <!-- Node 1: Git Repo + Dockerfile -->
     <rect x="20" y="50" width="190" height="92" rx="8" fill="var(--diag-card-inner)" stroke="#3e5199" stroke-width="1.2" />
     <text x="115" y="72" text-anchor="middle" fill="var(--diag-text-main)" font-size="12.5" font-weight="700">1. Code + Dockerfile</text>
-    <text x="115" y="92" text-anchor="middle" fill="#3e5199" font-family="monospace" font-size="10.5">FROM temurin:21-jre</text>
-    <text x="115" y="109" text-anchor="middle" fill="#3e5199" font-family="monospace" font-size="10.5">COPY app.jar /app/</text>
+    <text x="115" y="92" text-anchor="middle" fill="#3e5199" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">FROM temurin:21-jre</text>
+    <text x="115" y="109" text-anchor="middle" fill="#3e5199" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">COPY app.jar /app/</text>
     <text x="115" y="128" text-anchor="middle" fill="var(--diag-text-dim)" font-size="10">Versioned in Git repo</text>
 
     <!-- Arrow 1 -->
     <line x1="215" y1="96" x2="295" y2="96" stroke="#167e6c" stroke-width="2" marker-end="url(#arrowTeal)" />
-    <text x="255" y="86" text-anchor="middle" fill="#167e6c" font-family="monospace" font-size="10">docker build</text>
+    <text x="255" y="86" text-anchor="middle" fill="#167e6c" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">docker build</text>
     <text x="255" y="114" text-anchor="middle" fill="var(--diag-text-dim)" font-size="9.5">Layered Snapshot</text>
 
     <!-- Node 2: Immutable Docker Image -->
     <rect x="305" y="50" width="275" height="92" rx="8" fill="var(--diag-card-inner)" stroke="var(--diag-bot-border)" stroke-width="1.2" />
     <text x="442" y="72" text-anchor="middle" fill="#167e6c" font-size="12.5" font-weight="700">2. Immutable Docker Image</text>
     <rect x="325" y="82" width="235" height="22" rx="4" fill="var(--diag-card-bg)" stroke="#167e6c" stroke-width="0.8" />
-    <text x="442" y="97" text-anchor="middle" fill="#167e6c" font-family="monospace" font-size="10.5">App.jar + JRE 21 + Alpine</text>
+    <text x="442" y="97" text-anchor="middle" fill="#167e6c" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">App.jar + JRE 21 + Alpine</text>
     <text x="442" y="122" text-anchor="middle" fill="var(--diag-text-main)" font-size="10.5">Self-contained &amp; SHA-256 verified</text>
     <text x="442" y="136" text-anchor="middle" fill="var(--diag-text-dim)" font-size="9.5">Zero dependency on Host Java version</text>
 
     <!-- Arrow 2 -->
     <line x1="585" y1="96" x2="655" y2="96" stroke="#167e6c" stroke-width="2" marker-end="url(#arrowTeal)" />
-    <text x="620" y="86" text-anchor="middle" fill="#167e6c" font-family="monospace" font-size="10">docker run</text>
+    <text x="620" y="86" text-anchor="middle" fill="#167e6c" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">docker run</text>
     <text x="620" y="114" text-anchor="middle" fill="var(--diag-text-dim)" font-size="9.5">Any Host OS</text>
 
     <!-- Node 3: Identical Execution -->
     <rect x="665" y="50" width="218" height="92" rx="8" fill="var(--diag-card-inner)" stroke="#167e6c" stroke-width="1.5" />
     <text x="774" y="74" text-anchor="middle" fill="#167e6c" font-size="12.5" font-weight="700">3. Isolated Container</text>
-    <text x="774" y="95" text-anchor="middle" fill="#167e6c" font-family="monospace" font-size="10.5">Status: 200 OK (Healthy)</text>
+    <text x="774" y="95" text-anchor="middle" fill="#167e6c" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Status: 200 OK (Healthy)</text>
     <text x="774" y="114" text-anchor="middle" fill="var(--diag-text-main)" font-size="10.5">Identical on Dev, CI &amp; Prod</text>
     <text x="774" y="130" text-anchor="middle" fill="#167e6c" font-size="10" font-weight="600">Boots in milliseconds</text>
   </g>

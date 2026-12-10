@@ -38,79 +38,13 @@
       --diag-full-badge-text: #ffffff;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-card-bg: #111a4a15;
-      --diag-card-border: #3e5199;
-      --diag-table-hdr-bg: #0c1017;
-      --diag-table-hdr-text: #5568ad;
-      --diag-row-text: #cbd5e1;
-      --diag-row-highlight: #3e5199;
-      --diag-row-null: #5568ad;
-      --diag-status-matched: #167e6c;
-      --diag-meta-sub: #cbd5e1;
-
-      --diag-inner-card-border: #111a4a;
-      --diag-inner-badge-bg: #111a4a;
-      --diag-inner-badge-text: #ffffff;
-
-      --diag-left-card-border: #167e6c;
-      --diag-left-badge-bg: #167e6c;
-      --diag-left-badge-text: #ffffff;
-
-      --diag-right-card-border: #3e5199;
-      --diag-right-badge-bg: #3e5199;
-      --diag-right-badge-text: #ffffff;
-
-      --diag-full-card-border: #1b2d70;
-      --diag-full-badge-bg: #1b2d70;
-      --diag-full-badge-text: #ffffff;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-card-bg: #111a4a15;
-        --diag-card-border: #3e5199;
-        --diag-table-hdr-bg: #0c1017;
-        --diag-table-hdr-text: #5568ad;
-        --diag-row-text: #cbd5e1;
-        --diag-row-highlight: #3e5199;
-        --diag-row-null: #5568ad;
-        --diag-status-matched: #167e6c;
-        --diag-meta-sub: #cbd5e1;
-
-        --diag-inner-card-border: #111a4a;
-        --diag-inner-badge-bg: #111a4a;
-        --diag-inner-badge-text: #ffffff;
-
-        --diag-left-card-border: #167e6c;
-        --diag-left-badge-bg: #167e6c;
-        --diag-left-badge-text: #ffffff;
-
-        --diag-right-card-border: #3e5199;
-        --diag-right-badge-bg: #3e5199;
-        --diag-right-badge-text: #ffffff;
-
-        --diag-full-card-border: #1b2d70;
-        --diag-full-badge-bg: #1b2d70;
-        --diag-full-badge-text: #ffffff;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .card-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-row-text); }
-    .table-head { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-table-hdr-text); }
-    .row-data { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-row-text); }
-    .row-null { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-row-null); }
-    .meta-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: var(--diag-meta-sub); }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .card-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-row-text); }
+    .table-head { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-table-hdr-text); }
+    .row-data { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-row-text); }
+    .row-null { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-row-null); }
+    .meta-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-meta-sub); }
   </style>
 
   <!-- Background Base Canvas -->
@@ -128,7 +62,7 @@
     
     <!-- Title Bar -->
     <rect x="15" y="14" width="115" height="22" rx="4" fill="var(--diag-inner-badge-bg)" stroke="var(--diag-inner-card-border)" stroke-width="1" />
-    <text x="72" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diag-inner-badge-text)">INNER JOIN</text>
+    <text x="72" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="var(--diag-inner-badge-text)">INNER JOIN</text>
     <text x="140" y="29" class="card-title">Intersection Only</text>
 
     <!-- Mini Venn diagram -->
@@ -180,7 +114,7 @@
 
     <!-- Title Bar -->
     <rect x="15" y="14" width="115" height="22" rx="4" fill="var(--diag-left-badge-bg)" stroke="var(--diag-left-card-border)" stroke-width="1" />
-    <text x="72" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diag-left-badge-text)">LEFT JOIN</text>
+    <text x="72" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="var(--diag-left-badge-text)">LEFT JOIN</text>
     <text x="140" y="29" class="card-title">All Left + Matched Right</text>
 
     <!-- Mini Venn diagram -->
@@ -231,7 +165,7 @@
 
     <!-- Title Bar -->
     <rect x="15" y="14" width="115" height="22" rx="4" fill="var(--diag-right-badge-bg)" stroke="var(--diag-right-card-border)" stroke-width="1" />
-    <text x="72" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diag-right-badge-text)">RIGHT JOIN</text>
+    <text x="72" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="var(--diag-right-badge-text)">RIGHT JOIN</text>
     <text x="140" y="29" class="card-title">All Right + Matched Left</text>
 
     <!-- Mini Venn diagram -->
@@ -282,7 +216,7 @@
 
     <!-- Title Bar -->
     <rect x="15" y="14" width="115" height="22" rx="4" fill="var(--diag-full-badge-bg)" stroke="var(--diag-full-card-border)" stroke-width="1" />
-    <text x="72" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diag-full-badge-text)">FULL JOIN</text>
+    <text x="72" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="var(--diag-full-badge-text)">FULL JOIN</text>
     <text x="140" y="29" class="card-title">Union of All Rows</text>
 
     <!-- Mini Venn diagram -->

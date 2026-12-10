@@ -50,72 +50,8 @@
       --diag-bottom-border: #cbd5e1;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-title: #788cd4;
-      --diag-header-sub: #94a3b8;
-      --diag-card-bg: #171d2b;
-      --diag-card-inner: #131b2a;
-      --diag-card-border: #243049;
-
-      --diag-col1-border: #167e6c;
-      --diag-col1-header: #167e6c;
-      --diag-col1-accent: #2dd4bf;
-
-      --diag-col2-border: #3e5199;
-      --diag-col2-header: #3e5199;
-      --diag-col2-accent: #788cd4;
-
-      --diag-col3-border: #1b2d70;
-      --diag-col3-header: #1b2d70;
-      --diag-col3-accent: #93a5e8;
-
-      --diag-col4-border: #3e5199;
-      --diag-col4-header: #111a4a;
-      --diag-col4-accent: #cbd5e1;
-
-      --diag-text-main: #f8fafc;
-      --diag-text-dim: #94a3b8;
-      --diag-bottom-bg: #131b2a;
-      --diag-bottom-border: #243049;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-title: #788cd4;
-        --diag-header-sub: #94a3b8;
-        --diag-card-bg: #171d2b;
-        --diag-card-inner: #131b2a;
-        --diag-card-border: #243049;
-
-        --diag-col1-border: #167e6c;
-        --diag-col1-header: #167e6c;
-        --diag-col1-accent: #2dd4bf;
-
-        --diag-col2-border: #3e5199;
-        --diag-col2-header: #3e5199;
-        --diag-col2-accent: #788cd4;
-
-        --diag-col3-border: #1b2d70;
-        --diag-col3-header: #1b2d70;
-        --diag-col3-accent: #93a5e8;
-
-        --diag-col4-border: #3e5199;
-        --diag-col4-header: #111a4a;
-        --diag-col4-accent: #cbd5e1;
-
-        --diag-text-main: #f8fafc;
-        --diag-text-dim: #94a3b8;
-        --diag-bottom-bg: #131b2a;
-        --diag-bottom-border: #243049;
-      }
-    }
-
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .font-mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .font-sans { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   </style>
 
   <!-- Canvas Frame -->

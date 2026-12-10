@@ -28,57 +28,11 @@
       --diag-hypervisor-bg: #1b2d70;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header: #788cd4;
-      --diag-card-bg: #171d2b;
-      --diag-card-sub: #131b2a;
-      --diag-card-border: #243049;
-
-      --diag-vm-border: #1b2d70;
-      --diag-vm-title: #93a5e8;
-      --diag-container-border: #167e6c;
-      --diag-container-title: #2dd4bf;
-
-      --diag-title-main: #f8fafc;
-      --diag-text-main: #cbd5e1;
-      --diag-text-dim: #94a3b8;
-      --diag-code: #788cd4;
-
-      --diag-engine-bg: #111a4a;
-      --diag-hypervisor-bg: #1b2d70;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header: #788cd4;
-        --diag-card-bg: #171d2b;
-        --diag-card-sub: #131b2a;
-        --diag-card-border: #243049;
-
-        --diag-vm-border: #1b2d70;
-        --diag-vm-title: #93a5e8;
-        --diag-container-border: #167e6c;
-        --diag-container-title: #2dd4bf;
-
-        --diag-title-main: #f8fafc;
-        --diag-text-main: #cbd5e1;
-        --diag-text-dim: #94a3b8;
-        --diag-code: #788cd4;
-
-        --diag-engine-bg: #111a4a;
-        --diag-hypervisor-bg: #1b2d70;
-      }
-    }
-
-    .title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; fill: var(--diag-title-main); letter-spacing: 0.5px; }
-    .header { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; fill: var(--diag-header); }
-    .text-sm { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: var(--diag-text-main); }
-    .text-dim { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: var(--diag-text-dim); }
-    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+    .title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; fill: var(--diag-title-main); letter-spacing: 0.5px; }
+    .header { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; fill: var(--diag-header); }
+    .text-sm { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-text-main); }
+    .text-dim { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; fill: var(--diag-text-dim); }
+    .tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
   </style>
 
   <!-- Background Base Canvas -->

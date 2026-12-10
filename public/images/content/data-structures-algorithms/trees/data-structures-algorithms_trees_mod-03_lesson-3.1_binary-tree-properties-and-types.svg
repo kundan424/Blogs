@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.8px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">BINARY TREES — ANATOMY, TERMINOLOGY, 6 TREE TYPES &amp; FORMULAS</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Each node holds a value plus two Heap pointers (left, right); balanced structure turns O(N) scans into O(log N).</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== LEFT CARD: TREE ANATOMY & HEIGHT/LEVEL ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="424" height="318" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="89" width="360" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="244" y="105" text-anchor="middle" class="pill-title">A. Node Anatomy, Height vs. Level &amp; Terms</text>
+
+  <!-- Tree Illustration -->
+  <!-- Edges -->
+  <line x1="200" y1="154" x2="128" y2="206" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="200" y1="154" x2="272" y2="206" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="128" y1="206" x2="86" y2="262" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="128" y1="206" x2="170" y2="262" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="272" y1="206" x2="310" y2="262" stroke="var(--diag-emerald)" stroke-width="1.8" />
+
+  <!-- Nodes -->
+  <circle cx="200" cy="150" r="19" fill="var(--diag-emerald-strong)" />
+  <text x="200" y="154" text-anchor="middle" class="mono-light">15</text>
+  <text x="275" y="146" class="tag-green">ROOT (Level 0, h=2)</text>
+
+  <circle cx="128" cy="206" r="17" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="128" y="210" text-anchor="middle" class="mono">6</text>
+
+  <circle cx="272" cy="206" r="17" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="272" y="210" text-anchor="middle" class="mono">9</text>
+  <text x="302" y="209" class="box-sub">Siblings (Level 1)</text>
+
+  <circle cx="86" cy="262" r="16" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="86" y="266" text-anchor="middle" class="mono">8</text>
+
+  <circle cx="170" cy="262" r="16" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="170" y="266" text-anchor="middle" class="mono">14</text>
+
+  <circle cx="310" cy="262" r="16" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="310" y="266" text-anchor="middle" class="mono">20</text>
+  <text x="336" y="266" class="box-sub">Leaf Nodes (deg=0)</text>
+
+  <!-- Edge Callout -->
+  <text x="148" y="176" class="tag-green">Edge</text>
+
+  <!-- Terminology Box -->
+  <rect x="48" y="294" width="392" height="112" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="314" class="mono-small">• Size = total nodes (6) | Degree = child count (0, 1, or 2)</text>
+  <text x="62" y="335" class="mono-small">• Height(u) = max edges from u down to a Leaf (null = -1)</text>
+  <text x="62" y="356" class="mono-small">• Level(u)  = height(root) - height(u) (root is Level 0)</text>
+  <text x="62" y="377" class="mono-small">• Ancestor / Descendant: 15 is ancestor of 8 &amp; 14</text>
+  <text x="62" y="396" class="mono-small">• Memory: Linked Node(val, left, right) vs. Array [2i+1, 2i+2]</text>
+
+  <!-- ==================== RIGHT CARD: 6 TYPES OF BINARY TREES ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="472" y="102" width="416" height="318" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="520" y="89" width="320" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="680" y="105" text-anchor="middle" class="pill-title">B. The 6 Binary Tree Classifications</text>
+
+  <!-- 6 Mini Cards (2 cols x 3 rows) -->
+  <!-- Row 1 -->
+  <rect x="488" y="128" width="186" height="84" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="581" y="146" text-anchor="middle" class="pill-step">1. COMPLETE TREE</text>
+  <text x="498" y="165" class="box-sub">All levels full except last,</text>
+  <text x="498" y="182" class="box-sub">which fills left → right.</text>
+  <text x="498" y="201" class="tag-green">Used in: Heaps (arrays)</text>
+
+  <rect x="686" y="128" width="186" height="84" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="779" y="146" text-anchor="middle" class="pill-step">2. FULL / STRICT TREE</text>
+  <text x="696" y="165" class="box-sub">Every node has strictly</text>
+  <text x="696" y="182" class="box-sub">0 or 2 children (no 1-child).</text>
+  <text x="696" y="201" class="tag-green">Used in: Huffman, SegTree</text>
+
+  <!-- Row 2 -->
+  <rect x="488" y="222" width="186" height="84" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="581" y="240" text-anchor="middle" class="pill-step">3. PERFECT TREE</text>
+  <text x="498" y="259" class="box-sub">All internal nodes have 2</text>
+  <text x="498" y="276" class="box-sub">children; leaves same level.</text>
+  <text x="498" y="295" class="tag-green">Max nodes: 2^(h+1) - 1</text>
+
+  <rect x="686" y="222" width="186" height="84" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="779" y="240" text-anchor="middle" class="pill-step">4. HEIGHT-BALANCED</text>
+  <text x="696" y="259" class="box-sub">|h(left) - h(right)| ≤ 1 at</text>
+  <text x="696" y="276" class="box-sub">every node → O(log N) h.</text>
+  <text x="696" y="295" class="tag-green">Used in: AVL, Red-Black</text>
+
+  <!-- Row 3 -->
+  <rect x="488" y="316" width="186" height="86" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="581" y="334" text-anchor="middle" class="pill-step">5. SKEWED TREE</text>
+  <text x="498" y="353" class="box-sub">Every node has only 1</text>
+  <text x="498" y="370" class="box-sub">child → acts like Linked List.</text>
+  <text x="498" y="389" class="tag-green">Worst-case height: O(N)</text>
+
+  <rect x="686" y="316" width="186" height="86" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.3" />
+  <text x="779" y="334" text-anchor="middle" class="pill-step">6. ORDERED (BST)</text>
+  <text x="696" y="353" class="box-sub">Every node satisfies a rule:</text>
+  <text x="696" y="370" class="box-sub">all left &lt; node &lt; all right.</text>
+  <text x="696" y="389" class="tag-green">Enables O(log N) search</text>
+
+  <!-- ==================== BOTTOM CARD: FORMULAS & REAL-WORLD USES ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="446" width="856" height="184" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="210" y="433" width="500" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="449" text-anchor="middle" class="pill-title">C. Key Mathematical Properties &amp; Real-World Applications</text>
+
+  <!-- Left Box: Formulas -->
+  <rect x="48" y="472" width="440" height="142" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="64" y="492" class="pill-step">PERFECT &amp; STRICT TREE IDENTITIES (GP &amp; INDUCTION)</text>
+  <text x="64" y="514" class="mono-small">• Nodes at level i = 2^i  |  Total (Perfect) = 2^(h+1) - 1</text>
+  <text x="64" y="536" class="mono-small">• Perfect Leaves = 2^h    |  Internal Nodes = 2^h - 1</text>
+  <text x="64" y="558" class="mono-small">• Min levels for N nodes/leaves = log2(N) + 1  (H = O(log N))</text>
+  <text x="64" y="580" class="mono-small">• Strict Tree: Leaves = Internal + 1 (add 2 leaves -&gt; +1/+1)</text>
+  <text x="64" y="601" class="mono-small">• General Binary Tree: Leaf Nodes = 1 + Nodes with 2 Children</text>
+
+  <!-- Right Box: Uses -->
+  <rect x="504" y="472" width="368" height="142" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="520" y="492" class="pill-step">WHERE BINARY TREES POWER PRODUCTION</text>
+  <text x="520" y="514" class="box-sub">• File Systems: folders &amp; files parent-child hierarchy</text>
+  <text x="520" y="535" class="box-sub">• Databases: B-Trees / AVL for fast O(log N) indexing</text>
+  <text x="520" y="556" class="box-sub">• Math &amp; Compilers: Expression Trees (Pre / Post-Order)</text>
+  <text x="520" y="577" class="box-sub">• Compression &amp; ML: Huffman coding &amp; Decision Trees</text>
+  <text x="520" y="598" class="box-sub">• Foundations: Binary Heaps &amp; Graphs (Trees are DAGs)</text>
+</svg>

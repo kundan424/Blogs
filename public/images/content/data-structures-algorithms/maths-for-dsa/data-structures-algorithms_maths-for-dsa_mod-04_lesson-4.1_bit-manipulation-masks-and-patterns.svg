@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">BIT MANIPULATION PLAYBOOK — MASKS, POWER-OF-2, FAST POWER &amp; RANGE XOR</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">12 interview patterns powered by single-bit masks (1 &lt;&lt; k), n &amp; -n isolation, n &amp; (n - 1) stripping, and XOR mod-4 cycles.</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== LEFT CARD: BIT MASKS & LSB TRICKS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="418" height="528" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="89" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="105" text-anchor="middle" class="pill-title">A. Bit Masking &amp; Classic n &amp; (-n) / n &amp; (n - 1) Identities</text>
+
+  <!-- Sub-card 1: Parity & i-th Bit Masking -->
+  <rect x="48" y="126" width="386" height="148" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="146" class="pill-step">1. PARITY &amp; i-TH BIT MASK (mask = 1 &lt;&lt; (i - 1))</text>
+  <text x="62" y="166" class="mono-small">• Odd / Even:     (n &amp; 1) == 1  → odd (only 2⁰ bit is odd!)</text>
+  <text x="62" y="187" class="mono-small">• Get i-th bit:   (n &amp; mask) != 0</text>
+  <text x="62" y="208" class="mono-small">• Set i-th bit:   n | mask         (OR with 1 sets to 1)</text>
+  <text x="62" y="229" class="mono-small">• Reset i-th bit: n &amp; (~mask)      (AND with 0 clears to 0)</text>
+  <text x="62" y="254" class="tag-green">Note: ~mask sets target bit to 0 and keeps all other bits 1!</text>
+
+  <!-- Sub-card 2: Rightmost Set Bit & Counting Set Bits -->
+  <rect x="48" y="290" width="386" height="156" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="310" class="pill-step">2. RIGHTMOST SET BIT (n &amp; -n) &amp; STRIPPING SET BITS</text>
+  <text x="62" y="331" class="mono-small">n   = 1 0 1 1 0 0   (rightmost 1 is at pos 3)</text>
+  <text x="62" y="350" class="mono-small">-n  = 0 1 0 1 0 0   (~n + 1 flips left of rightmost 1, keeps 1)</text>
+  <text x="62" y="369" class="tag-green">n &amp; -n = 0 0 0 1 0 0   (Isolates rightmost set bit in O(1)!)</text>
+  <text x="62" y="394" class="mono-small">• Count Set Bits: while (n &gt; 0) { count++; n -= (n &amp; -n); }</text>
+  <text x="62" y="414" class="mono-small">• Or Kernighan's: while (n &gt; 0) { count++; n = n &amp; (n - 1); }</text>
+  <text x="62" y="434" class="box-sub">Runs in O(number of set bits), not all 32 bit positions!</text>
+
+  <!-- Sub-card 3: Power of 2 & Unique Element -->
+  <rect x="48" y="462" width="386" height="150" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="482" class="pill-step">3. POWER OF 2 CHECK &amp; ARRAY DEDUPLICATION</text>
+  <text x="62" y="503" class="mono-small">• Power of 2 (n &gt; 0):  (n &amp; (n - 1)) == 0   (1000 &amp; 0111 == 0)</text>
+  <text x="62" y="524" class="mono-small">• Appears Twice (1 unique): xor all nums    (a ^ a = 0 → unique)</text>
+  <text x="62" y="545" class="mono-small">• Appears 3× (1 unique): sum bit[b] % 3 for b = 0..31!</text>
+  <rect x="62" y="558" width="358" height="40" rx="5" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="241" y="582" text-anchor="middle" class="tag-green">Each 3× duplicate adds 3 to every set bit → mod 3 leaves only unique!</text>
+
+  <!-- ==================== RIGHT CARD: EXPONENTIATION, DIGITS, XOR & MATRIX ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="102" width="418" height="528" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="510" y="89" width="338" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="105" text-anchor="middle" class="pill-title">B. Binary Exponentiation, Math Shortcuts &amp; Range XOR</text>
+
+  <!-- Sub-card 1: Binary Exponentiation a^b -->
+  <rect x="486" y="126" width="386" height="148" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="146" class="pill-step">4. FAST EXPONENTIATION aᵇ IN O(log b): TRACE 3⁶</text>
+  <text x="500" y="166" class="mono-small">6₁₀ = 110₂  ⇒  3⁶ = 3⁴ × 3² = (1 × 81) × 9 = 729</text>
+  <text x="500" y="187" class="mono-small">while (power &gt; 0) {</text>
+  <text x="500" y="206" class="mono-small">  if ((power &amp; 1) == 1) ans *= base;</text>
+  <text x="500" y="225" class="mono-small">  base *= base;  power &gt;&gt;= 1;</text>
+  <text x="500" y="244" class="mono-small">}</text>
+  <text x="500" y="264" class="tag-green">Reduces O(b) multiplications down to O(log₂ b) steps!</text>
+
+  <!-- Sub-card 2: Magic Number, Digits, Pascal Row Sum -->
+  <rect x="486" y="290" width="386" height="148" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="310" class="pill-step">5. MAGIC NUMBER, DIGITS IN BASE b &amp; PASCAL ROW SUM</text>
+  <text x="500" y="331" class="mono-small">• Magic #n: read bits of n (LSB→MSB), add 5¹, 5², 5³...</text>
+  <text x="500" y="350" class="box-sub">  n=6 (110₂) → 0·5¹ + 1·5² + 1·5³ = 25 + 125 = 150</text>
+  <text x="500" y="372" class="mono-small">• Digits in base b: (int)(Math.log(n) / Math.log(b)) + 1</text>
+  <text x="500" y="393" class="mono-small">• Pascal's Triangle row n (1-indexed) sum: 1 &lt;&lt; (n - 1)</text>
+  <text x="500" y="416" class="tag-green">Change-of-base finds digit length in O(1) without looping!</text>
+
+  <!-- Sub-card 3: Range XOR & Flipping an Image -->
+  <rect x="486" y="454" width="386" height="158" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="474" class="pill-step">6. RANGE XOR [a..b] IN O(1) &amp; FLIPPING AN IMAGE (LC #832)</text>
+  <text x="500" y="495" class="mono-small">xor(0..a) repeats every 4 (a % 4):</text>
+  <text x="500" y="514" class="mono-small">  0 → a   |   1 → 1   |   2 → a + 1   |   3 → 0</text>
+  <text x="500" y="536" class="tag-green">XOR(a..b) = xor(b) ^ xor(a - 1)   // 0..a-1 cancels!</text>
+  <rect x="500" y="548" width="358" height="50" rx="5" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="512" y="567" class="mono-small">Flip &amp; Invert Row (LC #832): i = 0 .. (cols + 1) / 2</text>
+  <text x="512" y="586" class="tag-green">swap(row[i] ^ 1, row[cols - 1 - i] ^ 1) // 1 pass!</text>
+</svg>

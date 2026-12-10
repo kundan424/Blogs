@@ -43,82 +43,12 @@
       --diag-bot-box-text: #1b2d70;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-card-title: #ffffff;
-      --diag-desc-text: #cbd5e1;
-
-      --diag-1nf-border: #111a4a;
-      --diag-1nf-badge-bg: #111a4a;
-      --diag-1nf-badge-text: #ffffff;
-      --diag-1nf-card-bg: #111a4a15;
-      --diag-1nf-box-bg: #0c1017;
-      --diag-1nf-box-border: #3e5199;
-
-      --diag-2nf-border: #1b2d70;
-      --diag-2nf-badge-bg: #1b2d70;
-      --diag-2nf-badge-text: #ffffff;
-      --diag-2nf-card-bg: #111a4a15;
-      --diag-2nf-box-bg: #0c1017;
-      --diag-2nf-box-border: #3e5199;
-
-      --diag-3nf-border: #167e6c;
-      --diag-3nf-badge-bg: #167e6c;
-      --diag-3nf-badge-text: #ffffff;
-      --diag-3nf-card-bg: #167e6c15;
-      --diag-3nf-box-bg: #0c1017;
-      --diag-3nf-box-border: #167e6c;
-
-      --diag-bot-box-bg: #0c1017;
-      --diag-bot-box-border: #3e5199;
-      --diag-bot-box-text: #cbd5e1;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-card-title: #ffffff;
-        --diag-desc-text: #cbd5e1;
-
-        --diag-1nf-border: #111a4a;
-        --diag-1nf-badge-bg: #111a4a;
-        --diag-1nf-badge-text: #ffffff;
-        --diag-1nf-card-bg: #111a4a15;
-        --diag-1nf-box-bg: #0c1017;
-        --diag-1nf-box-border: #3e5199;
-
-        --diag-2nf-border: #1b2d70;
-        --diag-2nf-badge-bg: #1b2d70;
-        --diag-2nf-badge-text: #ffffff;
-        --diag-2nf-card-bg: #111a4a15;
-        --diag-2nf-box-bg: #0c1017;
-        --diag-2nf-box-border: #3e5199;
-
-        --diag-3nf-border: #167e6c;
-        --diag-3nf-badge-bg: #167e6c;
-        --diag-3nf-badge-text: #ffffff;
-        --diag-3nf-card-bg: #167e6c15;
-        --diag-3nf-box-bg: #0c1017;
-        --diag-3nf-box-border: #167e6c;
-
-        --diag-bot-box-bg: #0c1017;
-        --diag-bot-box-border: #3e5199;
-        --diag-bot-box-text: #cbd5e1;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .step-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-card-title); }
-    .step-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px; }
-    .desc-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-desc-text); }
-    .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .step-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; fill: var(--diag-card-title); }
+    .step-meta { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px; }
+    .desc-text { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-desc-text); }
+    .code-pill { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
   </style>
 
   <!-- Background Base Canvas -->
@@ -135,7 +65,7 @@
     <rect width="275" height="375" rx="8" fill="var(--diag-1nf-card-bg)" stroke="var(--diag-1nf-border)" stroke-width="1.5" />
 
     <rect x="16" y="16" width="60" height="24" rx="4" fill="var(--diag-1nf-badge-bg)" stroke="var(--diag-1nf-border)" stroke-width="1" />
-    <text x="46" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diag-1nf-badge-text)">1NF</text>
+    <text x="46" y="32" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="var(--diag-1nf-badge-text)">1NF</text>
     <text x="88" y="27" class="step-title">Atomic Values</text>
     <text x="88" y="42" class="step-meta" fill="#111a4a">NO REPEATING GROUPS</text>
 
@@ -154,16 +84,16 @@
     <g transform="translate(16, 195)">
       <rect width="243" height="80" rx="5" fill="var(--diag-1nf-box-bg)" stroke="var(--diag-1nf-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#1b2d70">BEFORE (Unnormalized):</text>
-      <text x="10" y="38" font-family="ui-monospace, monospace" font-size="10" fill="var(--diag-desc-text)">items: "Laptop, Mouse"</text>
+      <text x="10" y="38" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diag-desc-text)">items: "Laptop, Mouse"</text>
       <text x="10" y="56" class="code-pill" fill="#167e6c">AFTER (1NF):</text>
-      <text x="10" y="72" font-family="ui-monospace, monospace" font-size="10" fill="var(--diag-desc-text)">1 row per item with atomic ID</text>
+      <text x="10" y="72" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diag-desc-text)">1 row per item with atomic ID</text>
     </g>
 
     <g transform="translate(16, 290)">
       <rect width="243" height="65" rx="5" fill="var(--diag-bot-box-bg)" stroke="var(--diag-bot-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#3e5199">Eliminates:</text>
-      <text x="10" y="38" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Regex parsing inside SQL queries and</text>
-      <text x="10" y="52" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">index search blockage.</text>
+      <text x="10" y="38" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Regex parsing inside SQL queries and</text>
+      <text x="10" y="52" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">index search blockage.</text>
     </g>
   </g>
 
@@ -177,7 +107,7 @@
     <rect width="275" height="375" rx="8" fill="var(--diag-2nf-card-bg)" stroke="var(--diag-2nf-border)" stroke-width="1.5" />
 
     <rect x="16" y="16" width="60" height="24" rx="4" fill="var(--diag-2nf-badge-bg)" stroke="var(--diag-2nf-border)" stroke-width="1" />
-    <text x="46" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diag-2nf-badge-text)">2NF</text>
+    <text x="46" y="32" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="var(--diag-2nf-badge-text)">2NF</text>
     <text x="88" y="27" class="step-title">Full Dependency</text>
     <text x="88" y="42" class="step-meta" fill="#1b2d70">NO PARTIAL KEYS</text>
 
@@ -194,16 +124,16 @@
     <g transform="translate(16, 195)">
       <rect width="243" height="80" rx="5" fill="var(--diag-2nf-box-bg)" stroke="var(--diag-2nf-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#1b2d70">PARTIAL DEPENDENCY:</text>
-      <text x="10" y="38" font-family="ui-monospace, monospace" font-size="10" fill="var(--diag-desc-text)">PK: (order_id, product_id)</text>
-      <text x="10" y="54" font-family="ui-monospace, monospace" font-size="10" fill="#3e5199">product_name depends only</text>
-      <text x="10" y="70" font-family="ui-monospace, monospace" font-size="10" fill="#3e5199">on product_id (part of PK!)</text>
+      <text x="10" y="38" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diag-desc-text)">PK: (order_id, product_id)</text>
+      <text x="10" y="54" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#3e5199">product_name depends only</text>
+      <text x="10" y="70" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#3e5199">on product_id (part of PK!)</text>
     </g>
 
     <g transform="translate(16, 290)">
       <rect width="243" height="65" rx="5" fill="var(--diag-bot-box-bg)" stroke="var(--diag-bot-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#3e5199">Decomposition Solution:</text>
-      <text x="10" y="38" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Extract into dedicated products and</text>
-      <text x="10" y="52" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">order_items junction tables.</text>
+      <text x="10" y="38" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Extract into dedicated products and</text>
+      <text x="10" y="52" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">order_items junction tables.</text>
     </g>
   </g>
 
@@ -217,7 +147,7 @@
     <rect width="275" height="375" rx="8" fill="var(--diag-3nf-card-bg)" stroke="var(--diag-3nf-border)" stroke-width="1.5" />
 
     <rect x="16" y="16" width="60" height="24" rx="4" fill="var(--diag-3nf-badge-bg)" stroke="var(--diag-3nf-border)" stroke-width="1" />
-    <text x="46" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diag-3nf-badge-text)">3NF</text>
+    <text x="46" y="32" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="var(--diag-3nf-badge-text)">3NF</text>
     <text x="88" y="27" class="step-title">Direct Relation</text>
     <text x="88" y="42" class="step-meta" fill="#167e6c">NO TRANSITIVE KEYS</text>
 
@@ -234,16 +164,16 @@
     <g transform="translate(16, 195)">
       <rect width="243" height="80" rx="5" fill="var(--diag-3nf-box-bg)" stroke="var(--diag-3nf-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#167e6c">TRANSITIVE CHAIN:</text>
-      <text x="10" y="38" font-family="ui-monospace, monospace" font-size="10" fill="var(--diag-desc-text)">user_id → zip_code → city</text>
-      <text x="10" y="56" font-family="-apple-system, sans-serif" font-size="10" fill="var(--diag-desc-text)">Changing city causes multi-row</text>
-      <text x="10" y="72" font-family="-apple-system, sans-serif" font-size="10" fill="#1b2d70">Update Inconsistencies!</text>
+      <text x="10" y="38" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diag-desc-text)">user_id → zip_code → city</text>
+      <text x="10" y="56" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="var(--diag-desc-text)">Changing city causes multi-row</text>
+      <text x="10" y="72" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#1b2d70">Update Inconsistencies!</text>
     </g>
 
     <g transform="translate(16, 290)">
       <rect width="243" height="65" rx="5" fill="var(--diag-bot-box-bg)" stroke="var(--diag-bot-box-border)" />
       <text x="10" y="20" class="code-pill" fill="#167e6c">Decomposition Solution:</text>
-      <text x="10" y="38" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Move zip_codes into a lookup table;</text>
-      <text x="10" y="52" font-family="-apple-system, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">link via foreign key.</text>
+      <text x="10" y="38" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">Move zip_codes into a lookup table;</text>
+      <text x="10" y="52" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="var(--diag-bot-box-text)">link via foreign key.</text>
     </g>
   </g>
 </svg>

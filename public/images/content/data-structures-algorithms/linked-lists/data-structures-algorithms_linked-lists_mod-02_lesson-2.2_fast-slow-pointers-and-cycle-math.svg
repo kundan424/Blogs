@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#167e6c" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #111a4a;
+      --diag-header-sub: #334155;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-box-bg: #f8fafc;
+      --diag-indigo: #3e5199;
+      --diag-indigo-bg: #eef2ff;
+      --diag-green: #167e6c;
+      --diag-green-bg: #ecfdf5;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-red: #dc2626;
+      --diag-red-bg: #fef2f2;
+      --diag-divider: #cbd5e1;
+    }
+
+    .title-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 0.8px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; fill: var(--diag-header-sub); }
+    .box-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; font-weight: 700; fill: var(--diag-text-main); }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-text-sub); }
+    .badge { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-text-main); }
+  </style>
+
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="36" y="40" class="title-tag">FAST &amp; SLOW POINTERS — CYCLE DETECTION, CYCLE START, HAPPY NUMBER &amp; MID SPLIT</text>
+  <text x="36" y="64" class="subtitle">Two pointers moving at 1× and 2× speeds solve cycles, hidden number loops, and middle-splits in O(N) time, O(1) space.</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- PANEL 1 (Top Left): Cycle Detection & Length -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="96" width="412" height="248" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  </g>
+  <text x="54" y="122" class="box-title">A. Cycle Detection &amp; Cycle Length (LC #141)</text>
+  <text x="54" y="142" class="box-sub">Inside a loop, fast closes gap on slow by 2 - 1 = 1 node per step:</text>
+
+  <!-- Chain into Cycle -->
+  <circle cx="76" cy="186" r="16" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  <text x="76" y="191" text-anchor="middle" class="mono">1</text>
+  <line x1="92" y1="186" x2="122" y2="186" stroke="var(--diag-indigo)" stroke-width="1.5" marker-end="url(#arrowIndigo)" />
+
+  <circle cx="142" cy="186" r="16" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  <text x="142" y="191" text-anchor="middle" class="mono">2</text>
+  <line x1="158" y1="186" x2="188" y2="186" stroke="var(--diag-indigo)" stroke-width="1.5" marker-end="url(#arrowIndigo)" />
+
+  <!-- Cycle Nodes (4..8) -->
+  <circle cx="212" cy="186" r="16" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="2" />
+  <text x="212" y="191" text-anchor="middle" class="mono">4</text>
+  <line x1="228" y1="182" x2="274" y2="164" stroke="var(--diag-amber)" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+
+  <circle cx="294" cy="160" r="16" fill="var(--diag-canvas)" stroke="var(--diag-amber)" stroke-width="1.6" />
+  <text x="294" y="165" text-anchor="middle" class="mono">5</text>
+  <line x1="310" y1="162" x2="354" y2="180" stroke="var(--diag-amber)" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+
+  <circle cx="372" cy="186" r="16" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="2" />
+  <text x="372" y="191" text-anchor="middle" class="mono">7</text>
+  <text x="372" y="216" text-anchor="middle" class="badge" fill="var(--diag-green)">fast==slow</text>
+
+  <line x1="358" y1="196" x2="310" y2="216" stroke="var(--diag-amber)" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <circle cx="294" cy="222" r="16" fill="var(--diag-canvas)" stroke="var(--diag-amber)" stroke-width="1.6" />
+  <text x="294" y="227" text-anchor="middle" class="mono">8</text>
+  <line x1="278" y1="216" x2="228" y2="196" stroke="var(--diag-amber)" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+
+  <text x="54" y="262" class="mono-small">• No cycle: fast == null || fast.next == null → false</text>
+  <text x="54" y="284" class="mono-small">• Length L: freeze fast, walk temp = slow via do-while</text>
+  <text x="54" y="306" class="mono-small">  until temp == slow (here L = 4 nodes: 4, 5, 7, 8)</text>
+  <text x="54" y="328" class="badge" fill="var(--diag-indigo)">Time: O(N)   |   Space: O(1)</text>
+
+  <!-- PANEL 2 (Top Right): Finding Cycle Start (LC #142) -->
+  <g filter="url(#shadow)">
+    <rect x="472" y="96" width="412" height="248" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-green)" stroke-width="1.6" />
+  </g>
+  <text x="490" y="122" class="box-title">B. Find Cycle Start Node (LC #142)</text>
+  <text x="490" y="142" class="box-sub">Keep f at head; advance s by L (cycle length). Move both 1×:</text>
+
+  <!-- Distance Line -->
+  <rect x="492" y="164" width="66" height="34" rx="7" fill="var(--diag-canvas)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  <text x="525" y="185" text-anchor="middle" class="mono">head (f)</text>
+
+  <line x1="558" y1="181" x2="640" y2="181" stroke="var(--diag-indigo)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowIndigo)" />
+  <text x="599" y="172" text-anchor="middle" class="badge" fill="var(--diag-indigo)">d steps</text>
+
+  <rect x="644" y="164" width="102" height="34" rx="7" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="2" />
+  <text x="695" y="185" text-anchor="middle" class="mono">START (L-loop)</text>
+
+  <path d="M 746 181 C 824 148, 846 218, 748 189" fill="none" stroke="var(--diag-green)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+  <text x="822" y="185" text-anchor="middle" class="badge" fill="var(--diag-green)">ring len L</text>
+
+  <!-- Math Proof -->
+  <rect x="492" y="218" width="372" height="108" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-divider)" />
+  <text x="508" y="241" class="mono-small">1. Find cycle length L, reset f = head, s = head</text>
+  <text x="508" y="262" class="mono-small">2. Move s ahead L steps (distance between f &amp; s = L)</text>
+  <text x="508" y="283" class="mono-small">3. Advance both 1×: f moves d → hits START;</text>
+  <text x="508" y="303" class="mono-small">   s moves d from L → at (d + L) ≡ START! f == s!</text>
+
+  <!-- PANEL 3 (Bottom Left): Happy Number (LC #202) -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="366" width="412" height="260" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-amber)" stroke-width="1.6" />
+  </g>
+  <text x="54" y="392" class="box-title">C. Hidden Cycle: Happy Number (Google — LC #202)</text>
+  <text x="54" y="412" class="box-sub">Apply findSquare(n) repeatedly: either hits 1 OR enters a cycle!</text>
+
+  <rect x="54" y="428" width="376" height="44" rx="8" fill="var(--diag-green-bg)" stroke="var(--diag-green)" />
+  <text x="68" y="455" class="mono-small">n = 19 → 82 → 68 → 100 → 1  (slow == fast == 1 → true!)</text>
+
+  <rect x="54" y="484" width="376" height="66" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red)" />
+  <text x="68" y="508" class="mono-small">n = 12 → 5 → 25 → 29 → 85 → 89 → 145 → 42 → 20 → 4</text>
+  <text x="68" y="532" class="mono-small">→ 16 → 37 → 58 → 89  (Loops back to 89! No HashSet needed)</text>
+
+  <text x="54" y="576" class="mono-small">slow = findSquare(slow);</text>
+  <text x="54" y="596" class="mono-small">fast = findSquare(findSquare(fast));</text>
+  <text x="54" y="614" class="badge" fill="var(--diag-amber)">Loop while (slow != fast) → return slow == 1;</text>
+
+  <!-- PANEL 4 (Bottom Right): Middle Node & Sort List Split -->
+  <g filter="url(#shadow)">
+    <rect x="472" y="366" width="412" height="260" rx="12" fill="var(--diag-box-bg)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  </g>
+  <text x="490" y="392" class="box-title">D. Middle Node (#876) &amp; Merge Sort Split (#148)</text>
+  <text x="490" y="412" class="box-sub">When 2× runner crosses finish line, 1× runner is halfway:</text>
+
+  <rect x="492" y="432" width="44" height="32" rx="6" fill="var(--diag-canvas)" stroke="var(--diag-divider)" />
+  <text x="514" y="452" text-anchor="middle" class="mono">1</text>
+  <line x1="536" y1="448" x2="556" y2="448" stroke="var(--diag-indigo)" marker-end="url(#arrowIndigo)" />
+
+  <rect x="560" y="432" width="54" height="32" rx="6" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" />
+  <text x="587" y="452" text-anchor="middle" class="mono">2 (mp)</text>
+  <line x1="614" y1="448" x2="634" y2="448" stroke="var(--diag-red)" stroke-dasharray="3 2" />
+  <text x="624" y="438" text-anchor="middle" class="badge" fill="var(--diag-red)">✂</text>
+
+  <rect x="638" y="432" width="54" height="32" rx="6" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="1.8" />
+  <text x="665" y="452" text-anchor="middle" class="mono">3(mid)</text>
+  <line x1="692" y1="448" x2="712" y2="448" stroke="var(--diag-indigo)" marker-end="url(#arrowIndigo)" />
+
+  <rect x="716" y="432" width="44" height="32" rx="6" fill="var(--diag-canvas)" stroke="var(--diag-divider)" />
+  <text x="738" y="452" text-anchor="middle" class="mono">4</text>
+  <line x1="760" y1="448" x2="780" y2="448" stroke="var(--diag-indigo)" marker-end="url(#arrowIndigo)" />
+
+  <rect x="784" y="432" width="44" height="32" rx="6" fill="var(--diag-canvas)" stroke="var(--diag-divider)" />
+  <text x="806" y="452" text-anchor="middle" class="mono">5</text>
+
+  <rect x="492" y="486" width="372" height="122" rx="8" fill="var(--diag-canvas)" stroke="var(--diag-divider)" />
+  <text x="508" y="510" class="badge" fill="var(--diag-indigo)">CRITICAL MERGE SORT SPLIT TRICK (LC #148):</text>
+  <text x="508" y="534" class="mono-small">ListNode midPrev = null; // lags 1 behind slow!</text>
+  <text x="508" y="556" class="mono-small">ListNode mid = midPrev.next;</text>
+  <text x="508" y="578" class="mono-small">midPrev.next = null;     // ✂ Disconnects left half!</text>
+  <text x="508" y="598" class="box-sub">Without midPrev.next = null, left half stays attached &amp; loops!</text>
+</svg>

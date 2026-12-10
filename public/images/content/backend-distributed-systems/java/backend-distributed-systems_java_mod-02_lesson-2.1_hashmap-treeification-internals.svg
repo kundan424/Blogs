@@ -50,86 +50,14 @@
       --diag-arrow-indigo: #3e5199;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-main: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-rule-box-bg: #111a4a15;
-      --diag-rule-box-border: #3e5199;
-      --diag-rule-title: #ffffff;
-      --diag-rule-desc: #cbd5e1;
-
-      --diag-table-label: #5568ad;
-      --diag-bucket-bg: #0c1017;
-      --diag-bucket-border: #3e5199;
-      --diag-dim: #cbd5e1;
-
-      --diag-chain-card-bg: #111a4a15;
-      --diag-chain-card-border: #3e5199;
-      --diag-node-bg: #0c1017;
-      --diag-node-border: #3e5199;
-      --diag-node-text: #ffffff;
-
-      --diag-tree-card-bg: #167e6c15;
-      --diag-tree-card-border: #167e6c;
-      --diag-tree-black-bg: #0c1017;
-      --diag-tree-black-border: #111a4a;
-      --diag-tree-black-text: #ffffff;
-      --diag-tree-red-bg: #167e6c22;
-      --diag-tree-red-border: #167e6c;
-      --diag-tree-red-text: #167e6c;
-
-      --diag-arrow-amber: #3e5199;
-      --diag-arrow-red: #167e6c;
-      --diag-arrow-indigo: #3e5199;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-main: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-rule-box-bg: #111a4a15;
-        --diag-rule-box-border: #3e5199;
-        --diag-rule-title: #ffffff;
-        --diag-rule-desc: #cbd5e1;
-
-        --diag-table-label: #5568ad;
-        --diag-bucket-bg: #0c1017;
-        --diag-bucket-border: #3e5199;
-        --diag-dim: #cbd5e1;
-
-        --diag-chain-card-bg: #111a4a15;
-        --diag-chain-card-border: #3e5199;
-        --diag-node-bg: #0c1017;
-        --diag-node-border: #3e5199;
-        --diag-node-text: #ffffff;
-
-        --diag-tree-card-bg: #167e6c15;
-        --diag-tree-card-border: #167e6c;
-        --diag-tree-black-bg: #0c1017;
-        --diag-tree-black-border: #111a4a;
-        --diag-tree-black-text: #ffffff;
-        --diag-tree-red-bg: #167e6c22;
-        --diag-tree-red-border: #167e6c;
-        --diag-tree-red-text: #167e6c;
-
-        --diag-arrow-amber: #3e5199;
-        --diag-arrow-red: #167e6c;
-        --diag-arrow-indigo: #3e5199;
-      }
-    }
-
-    .header-main { font-family: ui-monospace, SFMono-Regular, "IBM Plex Mono", Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-main); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .table-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: var(--diag-table-label); }
-    .node-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-node-text); }
-    .node-dim { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: var(--diag-dim); }
-    .rule-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--diag-rule-title); }
-    .rule-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: var(--diag-rule-desc); }
-    .tree-node-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
+    .header-main { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-main); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .table-label { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: var(--diag-table-label); }
+    .node-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-node-text); }
+    .node-dim { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: var(--diag-dim); }
+    .rule-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--diag-rule-title); }
+    .rule-desc { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-rule-desc); }
+    .tree-node-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; }
   </style>
 
   <!-- Background Base Canvas -->
@@ -143,9 +71,9 @@
   <g transform="translate(480, 20)">
     <rect width="445" height="42" rx="6" fill="var(--diag-rule-box-bg)" stroke="var(--diag-rule-box-border)" stroke-width="1" />
     <text x="14" y="17" class="rule-title">Bitmask Indexing:</text>
-    <text x="135" y="17" class="rule-desc"><tspan font-family="monospace">index = (n - 1) &amp; [h ^ (h &gt;&gt;&gt; 16)]</tspan></text>
+    <text x="135" y="17" class="rule-desc"><tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">index = (n - 1) &amp; [h ^ (h &gt;&gt;&gt; 16)]</tspan></text>
     <text x="14" y="32" class="rule-title">Treeify Invariants:</text>
-    <text x="135" y="32" class="rule-desc"><tspan font-family="monospace">bin &gt;= 8</tspan> AND <tspan font-family="monospace">table.length &gt;= 64</tspan> (Untreeify at 6)</text>
+    <text x="135" y="32" class="rule-desc"><tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">bin &gt;= 8</tspan> AND <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">table.length &gt;= 64</tspan> (Untreeify at 6)</text>
   </g>
 
   <!-- ========================================================================= -->

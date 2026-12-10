@@ -43,79 +43,15 @@
       --diag-server-note-text: #167e6c;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-
-      --diag-node-bg: #111a4a15;
-      --diag-node-border: #3e5199;
-      --diag-node-title: #ffffff;
-      --diag-node-sub: #cbd5e1;
-      --diag-lifeline: #3e5199;
-
-      --diag-text-main: #ffffff;
-      --diag-text-sub: #cbd5e1;
-      --diag-text-data: #cbd5e1;
-      --diag-key: #5568ad;
-
-      --diag-step1-method: #3e5199;
-      --diag-step2-ok: #167e6c;
-      --diag-step3-method: #3e5199;
-      --diag-step4-ok: #167e6c;
-
-      --diag-pill-bg: #0c1017;
-      --diag-pill-border: #3e5199;
-      --diag-pill-text: #cbd5e1;
-
-      --diag-server-note-bg: #167e6c15;
-      --diag-server-note-border: #167e6c;
-      --diag-server-note-text: #167e6c;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-
-        --diag-node-bg: #111a4a15;
-        --diag-node-border: #3e5199;
-        --diag-node-title: #ffffff;
-        --diag-node-sub: #cbd5e1;
-        --diag-lifeline: #3e5199;
-
-        --diag-text-main: #ffffff;
-        --diag-text-sub: #cbd5e1;
-        --diag-text-data: #cbd5e1;
-        --diag-key: #5568ad;
-
-        --diag-step1-method: #3e5199;
-        --diag-step2-ok: #167e6c;
-        --diag-step3-method: #3e5199;
-        --diag-step4-ok: #167e6c;
-
-        --diag-pill-bg: #0c1017;
-        --diag-pill-border: #3e5199;
-        --diag-pill-text: #cbd5e1;
-
-        --diag-server-note-bg: #167e6c15;
-        --diag-server-note-border: #167e6c;
-        --diag-server-note-text: #167e6c;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .node-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 700; fill: var(--diag-node-title); text-anchor: middle; }
-    .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: var(--diag-node-sub); text-anchor: middle; }
-    .step-main { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
-    .step-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .node-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 700; fill: var(--diag-node-title); text-anchor: middle; }
+    .node-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-node-sub); text-anchor: middle; }
+    .step-main { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
+    .step-sub { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; }
     .lifeline { stroke: var(--diag-lifeline); stroke-width: 1.5; stroke-dasharray: 6 5; }
-    .pill-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-pill-text); }
-    .server-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; fill: var(--diag-server-note-text); }
+    .pill-note { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-pill-text); }
+    .server-pill { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; fill: var(--diag-server-note-text); }
   </style>
 
   <!-- Background Base Canvas -->

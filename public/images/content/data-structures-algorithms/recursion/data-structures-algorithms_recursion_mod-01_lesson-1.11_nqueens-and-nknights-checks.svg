@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+    <marker id="rayIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="rayRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #ffffff;
+      --diag-header-tag: #0f2942;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-card-bg: #f8fafc;
+      --diag-inner-bg: #ffffff;
+      --diag-indigo: #3e5199;
+      --diag-indigo-bg: #eef2ff;
+      --diag-indigo-pill: #3b5998;
+      --diag-green: #167e6c;
+      --diag-green-bg: #ecfdf5;
+      --diag-green-pill: #167e6c;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-amber-pill: #d97706;
+      --diag-red: #dc2626;
+      --diag-red-bg: #fef2f2;
+      --diag-divider: #cbd5e1;
+      --diag-cell-muted: #f1f5f9;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: #ffffff; letter-spacing: 0.4px; }
+    .section-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.35px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-text-sub); }
+    .caption { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: var(--diag-text-sub); font-style: italic; }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; fill: var(--diag-text-main); font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-text-main); }
+    .cell-coord { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; fill: var(--diag-red); }
+    .axis-label { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: var(--diag-text-sub); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="32" y="40" class="hero-title">
+    <tspan fill="var(--diag-green)">N-QUEENS &amp; N-KNIGHTS</tspan>
+    <tspan fill="var(--diag-header-tag)"> // UPWARD SAFETY CHECKS &amp; PLACEMENT</tspan>
+  </text>
+  <text x="32" y="64" class="subtitle">Because pieces are placed top-to-bottom, isSafe() only inspects rows strictly above the current cell (row, col).</text>
+  <line x1="32" y1="80" x2="888" y2="80" stroke="var(--diag-divider)" stroke-width="1.2" />
+
+  <!-- ==================== LEFT CARD: N-QUEENS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="96" width="418" height="444" rx="12" fill="var(--diag-card-bg)" stroke="var(--diag-indigo)" stroke-width="1.6" />
+  </g>
+
+  <!-- Pill Header -->
+  <rect x="50" y="112" width="268" height="24" rx="12" fill="var(--diag-indigo-pill)" />
+  <text x="184" y="128" text-anchor="middle" class="pill-text">1. N-QUEENS: 3 UPWARD CHECK RAYS</text>
+  <text x="50" y="154" class="box-sub">1 Queen per row → recurse queens(board, row + 1)</text>
+
+  <!-- Axis Labels for 4x4 Grid (x=144..336, cell=48x36, y=178..322) -->
+  <text x="168" y="172" text-anchor="middle" class="axis-label">c=0</text>
+  <text x="216" y="172" text-anchor="middle" class="axis-label">c=1</text>
+  <text x="264" y="172" text-anchor="middle" class="axis-label">c=2</text>
+  <text x="312" y="172" text-anchor="middle" class="axis-label">c=3</text>
+
+  <text x="134" y="200" text-anchor="end" class="axis-label">r=0</text>
+  <text x="134" y="236" text-anchor="end" class="axis-label">r=1</text>
+  <text x="134" y="272" text-anchor="end" class="axis-label">r=2</text>
+  <text x="134" y="308" text-anchor="end" class="axis-label">r=3</text>
+
+  <!-- 4x4 Chess Grid -->
+  <!-- Row 0 -->
+  <rect x="144" y="178" width="48" height="36" fill="var(--diag-indigo-bg)" stroke="var(--diag-indigo)" stroke-width="1.2" />
+  <text x="168" y="201" text-anchor="middle" class="mono-small">↖</text>
+  <rect x="192" y="178" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="240" y="178" width="48" height="36" fill="var(--diag-indigo-bg)" stroke="var(--diag-indigo)" stroke-width="1.2" />
+  <text x="264" y="201" text-anchor="middle" class="mono-small">↑</text>
+  <rect x="288" y="178" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+
+  <!-- Row 1 -->
+  <rect x="144" y="214" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="192" y="214" width="48" height="36" fill="var(--diag-indigo-bg)" stroke="var(--diag-indigo)" stroke-width="1.2" />
+  <text x="216" y="237" text-anchor="middle" class="mono-small">↖</text>
+  <rect x="240" y="214" width="48" height="36" fill="var(--diag-indigo-bg)" stroke="var(--diag-indigo)" stroke-width="1.2" />
+  <text x="264" y="237" text-anchor="middle" class="mono-small">↑</text>
+  <rect x="288" y="214" width="48" height="36" fill="var(--diag-indigo-bg)" stroke="var(--diag-indigo)" stroke-width="1.2" />
+  <text x="312" y="237" text-anchor="middle" class="mono-small">↗</text>
+
+  <!-- Row 2 (candidate Q? at (2, 2)) -->
+  <rect x="144" y="250" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="192" y="250" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="240" y="250" width="48" height="36" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="2" />
+  <text x="264" y="273" text-anchor="middle" class="mono">Q?</text>
+  <rect x="288" y="250" width="48" height="36" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+
+  <!-- Row 3 (unplaced rows below) -->
+  <rect x="144" y="286" width="48" height="36" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+  <rect x="192" y="286" width="48" height="36" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+  <rect x="240" y="286" width="48" height="36" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+  <rect x="288" y="286" width="48" height="36" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+
+  <!-- Upward attack ray hints -->
+  <line x1="252" y1="255" x2="176" y2="202" stroke="var(--diag-indigo)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#rayIndigo)" opacity="0.7" />
+  <line x1="264" y1="250" x2="264" y2="205" stroke="var(--diag-indigo)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#rayIndigo)" opacity="0.7" />
+  <line x1="276" y1="255" x2="306" y2="238" stroke="var(--diag-indigo)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#rayIndigo)" opacity="0.7" />
+
+  <text x="241" y="340" text-anchor="middle" class="caption">Row 3 skipped — below rows contain zero queens yet</text>
+
+  <!-- Inner Card: Formulas -->
+  <rect x="50" y="356" width="382" height="168" rx="10" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" stroke-width="1.2" />
+  <text x="66" y="378" class="section-tag" fill="var(--diag-indigo)">THREE UPWARD CHECKS AT (row, col)</text>
+  <text x="66" y="401" class="mono-small">1. Vertical Up ↑ : i = 0 .. row - 1 → board[i][col]</text>
+  <text x="66" y="423" class="mono-small">2. Diag Left   ↖ : steps = Math.min(row, col)</text>
+  <text x="66" y="445" class="mono-small">3. Diag Right  ↗ : steps = Math.min(row, N - col - 1)</text>
+  <line x1="66" y1="462" x2="416" y2="462" stroke="var(--diag-divider)" stroke-width="1" />
+  <text x="66" y="484" class="box-sub">Solutions: N = 4 gives 2 ways   |   N = 5 gives 10 ways</text>
+  <text x="66" y="508" class="section-tag" fill="var(--diag-amber)">Recurrence: T(N) = N·T(N - 1) + O(N²) ⇒ Time O(N!)</text>
+
+  <!-- ==================== RIGHT CARD: N-KNIGHTS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="96" width="418" height="444" rx="12" fill="var(--diag-card-bg)" stroke="var(--diag-green)" stroke-width="1.6" />
+  </g>
+
+  <!-- Pill Header -->
+  <rect x="488" y="112" width="290" height="24" rx="12" fill="var(--diag-green-pill)" />
+  <text x="633" y="128" text-anchor="middle" class="pill-text">2. N-KNIGHTS: 4 UPWARD L-OFFSETS</text>
+  <text x="488" y="154" class="box-sub">Take or Skip cell (r, c) — replaces loop with arguments</text>
+
+  <!-- 5x5 Knight Grid (cell 46x29 => 230x145, centered at x=564..794, y=177..322) -->
+  <!-- Col headers -->
+  <text x="587" y="171" text-anchor="middle" class="axis-label">c-2</text>
+  <text x="633" y="171" text-anchor="middle" class="axis-label">c-1</text>
+  <text x="679" y="171" text-anchor="middle" class="axis-label">c</text>
+  <text x="725" y="171" text-anchor="middle" class="axis-label">c+1</text>
+  <text x="771" y="171" text-anchor="middle" class="axis-label">c+2</text>
+
+  <!-- Row headers -->
+  <text x="556" y="195" text-anchor="end" class="axis-label">r-2</text>
+  <text x="556" y="224" text-anchor="end" class="axis-label">r-1</text>
+  <text x="556" y="253" text-anchor="end" class="axis-label">r</text>
+  <text x="556" y="282" text-anchor="end" class="axis-label">r+1</text>
+  <text x="556" y="311" text-anchor="end" class="axis-label">r+2</text>
+
+  <!-- Row r-2 -->
+  <rect x="564" y="177" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="610" y="177" width="46" height="29" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.5" />
+  <text x="633" y="195" text-anchor="middle" class="cell-coord">(-2,-1)</text>
+  <rect x="656" y="177" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="702" y="177" width="46" height="29" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.5" />
+  <text x="725" y="195" text-anchor="middle" class="cell-coord">(-2,+1)</text>
+  <rect x="748" y="177" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+
+  <!-- Row r-1 -->
+  <rect x="564" y="206" width="46" height="29" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.5" />
+  <text x="587" y="224" text-anchor="middle" class="cell-coord">(-1,-2)</text>
+  <rect x="610" y="206" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="656" y="206" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="702" y="206" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="748" y="206" width="46" height="29" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.5" />
+  <text x="771" y="224" text-anchor="middle" class="cell-coord">(-1,+2)</text>
+
+  <!-- Row r (candidate K? at center) -->
+  <rect x="564" y="235" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="610" y="235" width="46" height="29" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" />
+  <rect x="656" y="235" width="46" height="29" fill="var(--diag-green-bg)" stroke="var(--diag-green)" stroke-width="2" />
+  <text x="679" y="254" text-anchor="middle" class="mono">K?</text>
+  <rect x="702" y="235" width="46" height="29" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+  <rect x="748" y="235" width="46" height="29" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+
+  <!-- Rows r+1 & r+2 (unexplored) -->
+  <rect x="564" y="264" width="230" height="58" fill="var(--diag-cell-muted)" stroke="var(--diag-divider)" stroke-dasharray="3 2" />
+  <text x="679" y="297" text-anchor="middle" class="caption">unexplored cells below / right</text>
+
+  <text x="679" y="340" text-anchor="middle" class="caption">Each offset (r+dr, c+dc) guarded by isValid() before access</text>
+
+  <!-- Inner Card: Branching Rules -->
+  <rect x="488" y="356" width="382" height="168" rx="10" fill="var(--diag-inner-bg)" stroke="var(--diag-divider)" stroke-width="1.2" />
+  <text x="504" y="378" class="section-tag" fill="var(--diag-green)">ELIMINATE THE FOR LOOP VIA ARGUMENTS</text>
+  <text x="504" y="401" class="mono-small">• if (knights == 0) → display(board); return;</text>
+  <text x="504" y="423" class="mono-small">• if (col == N) → knight(board, row + 1, 0, k);</text>
+  <text x="504" y="445" class="mono-small">1. If safe: board[r][c] = true; knight(r, c+1, k-1);</text>
+  <text x="504" y="467" class="mono-small">   then backtrack: board[r][c] = false;</text>
+  <text x="504" y="489" class="mono-small">2. Always skip:  knight(board, r, c + 1, k);</text>
+  <text x="504" y="511" class="box-sub">Use a single isValid(board, r, c) helper to keep checks DRY.</text>
+
+  <!-- ==================== BOTTOM BANNER ==================== -->
+  <rect x="32" y="556" width="856" height="74" rx="12" fill="var(--diag-amber-bg)" stroke="var(--diag-amber)" stroke-width="1.5" />
+  <rect x="50" y="567" width="236" height="22" rx="11" fill="var(--diag-amber-pill)" />
+  <text x="168" y="582" text-anchor="middle" class="pill-text">BACKTRACKING RECOGNITION RULE</text>
+  <text x="50" y="613" class="box-sub">Whenever placing a choice affects valid options in future calls, try it, mark state, recurse, and undo it on unwind.</text>
+</svg>

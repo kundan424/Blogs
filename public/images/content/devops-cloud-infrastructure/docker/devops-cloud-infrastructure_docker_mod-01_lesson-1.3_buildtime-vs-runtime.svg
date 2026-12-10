@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" font-family="'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
   <defs>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08" />
@@ -32,60 +32,7 @@
       --diag-text-dim: #64748b;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-title: #788cd4;
-      --diag-divider: #243049;
-
-      --diag-build-border: #3e5199;
-      --diag-build-header: #3e5199;
-      --diag-build-badge: #3e5199;
-      --diag-build-text: #ffffff;
-      --diag-build-sub: #93a5e8;
-
-      --diag-run-border: #167e6c;
-      --diag-run-header: #167e6c;
-      --diag-run-badge: #167e6c;
-      --diag-run-text: #ffffff;
-      --diag-run-sub: #2dd4bf;
-
-      --diag-card-bg: #171d2b;
-      --diag-card-inner: #131b2a;
-      --diag-card-border: #243049;
-
-      --diag-text-main: #f8fafc;
-      --diag-text-dim: #94a3b8;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-title: #788cd4;
-        --diag-divider: #243049;
-
-        --diag-build-border: #3e5199;
-        --diag-build-header: #3e5199;
-        --diag-build-badge: #3e5199;
-        --diag-build-text: #ffffff;
-        --diag-build-sub: #93a5e8;
-
-        --diag-run-border: #167e6c;
-        --diag-run-header: #167e6c;
-        --diag-run-badge: #167e6c;
-        --diag-run-text: #ffffff;
-        --diag-run-sub: #2dd4bf;
-
-        --diag-card-bg: #171d2b;
-        --diag-card-inner: #131b2a;
-        --diag-card-border: #243049;
-
-        --diag-text-main: #f8fafc;
-        --diag-text-dim: #94a3b8;
-      }
-    }
-  </style>
+    </style>
 
   <rect width="960" height="390" rx="12" fill="var(--diag-canvas)" />
 
@@ -116,31 +63,31 @@
       <!-- Row 1: FROM -->
       <rect x="0" y="0" width="399" height="36" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="7" width="76" height="22" rx="4" fill="var(--diag-build-badge)" />
-      <text x="46" y="22" text-anchor="middle" fill="var(--diag-build-text)" font-family="monospace" font-size="11" font-weight="700">FROM</text>
+      <text x="46" y="22" text-anchor="middle" fill="var(--diag-build-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">FROM</text>
       <text x="96" y="22" fill="var(--diag-text-main)" font-size="11.5">Downloads base OS &amp; JDK/JRE 21 layer</text>
 
       <!-- Row 2: WORKDIR -->
       <rect x="0" y="44" width="399" height="36" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="51" width="76" height="22" rx="4" fill="var(--diag-build-badge)" />
-      <text x="46" y="66" text-anchor="middle" fill="var(--diag-build-text)" font-family="monospace" font-size="11" font-weight="700">WORKDIR</text>
+      <text x="46" y="66" text-anchor="middle" fill="var(--diag-build-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">WORKDIR</text>
       <text x="96" y="66" fill="var(--diag-text-main)" font-size="11.5">Creates &amp; enters directory (/app) inside image</text>
 
       <!-- Row 3: COPY -->
       <rect x="0" y="88" width="399" height="36" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="95" width="76" height="22" rx="4" fill="var(--diag-build-badge)" />
-      <text x="46" y="110" text-anchor="middle" fill="var(--diag-build-text)" font-family="monospace" font-size="11" font-weight="700">COPY</text>
+      <text x="46" y="110" text-anchor="middle" fill="var(--diag-build-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">COPY</text>
       <text x="96" y="110" fill="var(--diag-text-main)" font-size="11.5">Copies pom.xml, src/, or .jar from host into image</text>
 
       <!-- Row 4: RUN -->
       <rect x="0" y="132" width="399" height="36" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="139" width="76" height="22" rx="4" fill="var(--diag-build-badge)" />
-      <text x="46" y="154" text-anchor="middle" fill="var(--diag-build-text)" font-family="monospace" font-size="11" font-weight="700">RUN</text>
+      <text x="46" y="154" text-anchor="middle" fill="var(--diag-build-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">RUN</text>
       <text x="96" y="154" fill="var(--diag-text-main)" font-size="11.5">Executes `./mvnw package` or `adduser` &amp; commits layer</text>
 
       <!-- Row 5: ARG -->
       <rect x="0" y="176" width="399" height="36" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="183" width="76" height="22" rx="4" fill="var(--diag-build-badge)" />
-      <text x="46" y="198" text-anchor="middle" fill="var(--diag-build-text)" font-family="monospace" font-size="11" font-weight="700">ARG</text>
+      <text x="46" y="198" text-anchor="middle" fill="var(--diag-build-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ARG</text>
       <text x="96" y="198" fill="var(--diag-text-main)" font-size="11.5">Build-only variables (e.g., JAR_FILE path); gone at runtime</text>
     </g>
   </g>
@@ -171,28 +118,28 @@
       <!-- Row 1: ENTRYPOINT -->
       <rect x="0" y="0" width="399" height="50" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-run-border)" stroke-width="1.2" />
       <rect x="8" y="14" width="92" height="22" rx="4" fill="var(--diag-run-badge)" />
-      <text x="54" y="29" text-anchor="middle" fill="var(--diag-run-text)" font-family="monospace" font-size="11" font-weight="700">ENTRYPOINT</text>
+      <text x="54" y="29" text-anchor="middle" fill="var(--diag-run-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ENTRYPOINT</text>
       <text x="110" y="22" fill="var(--diag-text-main)" font-size="11.5" font-weight="600">Starts PID 1 (`java -jar app.jar`)</text>
       <text x="110" y="39" fill="var(--diag-text-dim)" font-size="10.5">Spring Boot boots, connects to DB &amp; runs Flyway</text>
 
       <!-- Row 2: CMD -->
       <rect x="0" y="58" width="399" height="44" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="69" width="92" height="22" rx="4" fill="var(--diag-run-badge)" />
-      <text x="54" y="84" text-anchor="middle" fill="var(--diag-run-text)" font-family="monospace" font-size="11" font-weight="700">CMD</text>
+      <text x="54" y="84" text-anchor="middle" fill="var(--diag-run-text)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">CMD</text>
       <text x="110" y="79" fill="var(--diag-text-main)" font-size="11.5">Passes default flags to ENTRYPOINT</text>
-      <text x="110" y="94" fill="var(--diag-text-dim)" font-family="monospace" font-size="10">e.g. ["--spring.profiles.active=prod"]</text>
+      <text x="110" y="94" fill="var(--diag-text-dim)" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">e.g. ["--spring.profiles.active=prod"]</text>
 
       <!-- Row 3: ENV -->
       <rect x="0" y="110" width="399" height="46" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="122" width="92" height="22" rx="4" fill="#1b2d70" />
-      <text x="54" y="137" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">ENV</text>
+      <text x="54" y="137" text-anchor="middle" fill="#ffffff" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ENV</text>
       <text x="110" y="130" fill="var(--diag-text-main)" font-size="11.5">Persists into container OS environment</text>
       <text x="110" y="146" fill="#1b2d70" font-size="10.5">Overridden at runtime via `docker run -e DB_URL=...`</text>
 
       <!-- Row 4: HEALTHCHECK -->
       <rect x="0" y="164" width="399" height="48" rx="5" fill="var(--diag-card-inner)" stroke="var(--diag-card-border)" />
       <rect x="8" y="177" width="92" height="22" rx="4" fill="#167e6c" />
-      <text x="54" y="192" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">HEALTHCHECK</text>
+      <text x="54" y="192" text-anchor="middle" fill="#ffffff" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">HEALTHCHECK</text>
       <text x="110" y="185" fill="var(--diag-text-main)" font-size="11.5">Periodically pings `/actuator/health`</text>
       <text x="110" y="201" fill="#167e6c" font-size="10.5">Tells orchestrator if Spring Boot is ready for traffic</text>
     </g>

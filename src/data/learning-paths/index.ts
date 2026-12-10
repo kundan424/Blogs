@@ -6,6 +6,7 @@ import { javaCorePath } from './java-core';
 import { dockerPath } from './docker';
 import { systemDesignPath } from './system-design';
 import { typescriptPath } from './typescript';
+import { dsaPath } from './dsa';
 
 export const learningPaths: LearningPath[] = [
   reactPath,
@@ -15,6 +16,7 @@ export const learningPaths: LearningPath[] = [
   javaCorePath,
   dockerPath,
   typescriptPath,
+  dsaPath,
 ];
 
 export {
@@ -25,4 +27,5 @@ export {
   javaCorePath,
   dockerPath,
   typescriptPath,
+  dsaPath,
 };

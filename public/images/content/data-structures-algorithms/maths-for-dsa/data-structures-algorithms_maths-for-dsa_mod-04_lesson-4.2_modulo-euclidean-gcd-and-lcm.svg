@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">MODULO PROPERTIES, EUCLIDEAN GCD (HCF) &amp; LCM</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">From Die Hard water jugs (ax + by) to gcd(b % a, a) in O(log(min(a, b))) and LCM = (a × b) / gcd(a, b).</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP CARD: MODULO ARITHMETIC ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="856" height="190" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="205" y="89" width="510" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="105" text-anchor="middle" class="pill-title">A. Essential Modulo Arithmetic Rules &amp; Multiplicative Inverse</text>
+
+  <rect x="48" y="126" width="404" height="150" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="146" class="pill-step">DISTRIBUTIVE MODULO IDENTITIES</text>
+  <text x="62" y="168" class="mono-small">(a + b) % m = ((a % m) + (b % m)) % m</text>
+  <text x="62" y="190" class="mono-small">(a - b) % m = ((a % m) - (b % m) + m) % m  // +m prevents &lt; 0</text>
+  <text x="62" y="212" class="mono-small">(a * b) % m = ((a % m) * (b % m)) % m</text>
+  <text x="62" y="234" class="mono-small">(a % m) % m = a % m   |   (mˣ) % m = 0  (x ∈ Z⁺)</text>
+  <text x="62" y="258" class="tag-green">Prevents 32/64-bit integer overflow inside intermediate steps!</text>
+
+  <rect x="468" y="126" width="404" height="150" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="482" y="146" class="pill-step">DIVISION MODULO &amp; MULTIPLICATIVE INVERSE (b⁻¹)</text>
+  <text x="482" y="168" class="mono-small">(a / b) % m = ((a % m) * (b⁻¹ % m)) % m</text>
+  <text x="482" y="190" class="box-sub">• y = b⁻¹ (mod m) means (b * y) % m == 1 (requires b, m co-prime!)</text>
+  <text x="482" y="211" class="mono-small">• Example: (6 * y) % 7 = 1 → y = 6  (since 36 % 7 = 1)</text>
+  <text x="482" y="234" class="mono-small">• Fermat's Little Theorem (prime p ∤ a): aᵖ⁻¹ % p = 1</text>
+  <text x="482" y="258" class="tag-green">Co-prime means gcd(b, m) == 1 (no common factor &gt; 1).</text>
+
+  <!-- ==================== BOTTOM LEFT: DIE HARD JUGS & EUCLIDEAN GCD ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="318" width="418" height="312" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="305" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="321" text-anchor="middle" class="pill-title">B. Water Jugs (ax + by) → Euclidean GCD Algorithm</text>
+
+  <rect x="48" y="342" width="386" height="104" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="361" class="pill-step">DIE HARD PUZZLE (3L &amp; 5L JUGS → MEASURE 4L)</text>
+  <text x="62" y="381" class="box-sub">Every fill/empty/pour produces a linear combination ax + by (x,y ∈ Z).</text>
+  <text x="62" y="401" class="tag-green">Smallest positive value of (ax + by) == GCD(a, b)!</text>
+  <text x="62" y="421" class="mono-small">• GCD(3, 5) = 1 → can measure ANY target (e.g. 4L!)</text>
+  <text x="62" y="438" class="mono-small">• GCD(2, 4) = 2 → multiples of 2 only (5L impossible!)</text>
+
+  <rect x="48" y="458" width="386" height="156" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="477" class="pill-step">EUCLIDEAN REDUCTION: gcd(a, b) = gcd(b % a, a)</text>
+  <text x="62" y="498" class="mono-small">Trace gcd(105, 224):</text>
+  <text x="62" y="518" class="mono-small">  gcd(105, 224) → gcd(224 % 105 = 14, 105)</text>
+  <text x="62" y="537" class="mono-small">                → gcd(105 % 14  = 7,  14)</text>
+  <text x="62" y="556" class="mono-small">                → gcd(14 % 7    = 0,  7) → return 7!</text>
+  <text x="62" y="580" class="tag-green">Why? Common divisors of (a, b) also divide (b - k·a) = b % a.</text>
+  <text x="62" y="600" class="mono-small">Base: if (a == 0) return b;  // O(log(min(a, b)))</text>
+
+  <!-- ==================== BOTTOM RIGHT: LCM DERIVATION & CO-PRIME SPLIT ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="318" width="418" height="312" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="502" y="305" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="321" text-anchor="middle" class="pill-title">C. Least Common Multiple (LCM) &amp; GCD Proof</text>
+
+  <rect x="486" y="342" width="386" height="142" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="361" class="pill-step">FACTORING OUT d = gcd(a, b)</text>
+  <text x="500" y="382" class="mono-small">Let d = gcd(a, b),  f = a / d,  g = b / d</text>
+  <text x="500" y="403" class="box-sub">• Since all common factors went into d, f &amp; g are CO-PRIME!</text>
+  <text x="500" y="424" class="mono-small">• Example: a = 9, b = 18 → d = 9, f = 1, g = 2 (gcd(1,2)=1)</text>
+  <text x="500" y="446" class="mono-small">• Smallest number divisible by both f·d and g·d is f · g · d</text>
+  <text x="500" y="468" class="tag-green">a × b = (f·d) × (g·d) = (f·g·d) × d = LCM(a, b) × GCD(a, b)</text>
+
+  <rect x="486" y="498" width="386" height="116" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="517" class="pill-step">JAVA IMPLEMENTATION (OVERFLOW-SAFE ORDER)</text>
+  <text x="500" y="540" class="mono-small">static int gcd(int a, int b) {</text>
+  <text x="500" y="559" class="mono-small">  return a == 0 ? b : gcd(b % a, a);</text>
+  <text x="500" y="578" class="mono-small">}</text>
+  <text x="500" y="600" class="tag-green">static int lcm(int a, int b) { return (a / gcd(a, b)) * b; }</text>
+</svg>

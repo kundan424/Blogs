@@ -35,74 +35,14 @@
       --diag-rule-usecase: #64748b;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #788cd4;
-      --diag-header-sub: #94a3b8;
-
-      --diag-strict-bg: #171d2b;
-      --diag-strict-border: #3e5199;
-      --diag-strict-title: #f8fafc;
-      --diag-strict-badge-bg: #131b2a;
-      --diag-strict-meta: #93a5e8;
-
-      --diag-lax-bg: #171d2b;
-      --diag-lax-border: #167e6c;
-      --diag-lax-title: #2dd4bf;
-      --diag-lax-badge-bg: #0d2822;
-      --diag-lax-meta: #2dd4bf;
-
-      --diag-none-bg: #171d2b;
-      --diag-none-border: #3e5199;
-      --diag-none-title: #788cd4;
-      --diag-none-badge-bg: #131b2a;
-      --diag-none-meta: #93a5e8;
-
-      --diag-rule-head: #f8fafc;
-      --diag-rule-body: #cbd5e1;
-      --diag-rule-usecase: #94a3b8;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #788cd4;
-        --diag-header-sub: #94a3b8;
-
-        --diag-strict-bg: #171d2b;
-        --diag-strict-border: #3e5199;
-        --diag-strict-title: #f8fafc;
-        --diag-strict-badge-bg: #131b2a;
-        --diag-strict-meta: #93a5e8;
-
-        --diag-lax-bg: #171d2b;
-        --diag-lax-border: #167e6c;
-        --diag-lax-title: #2dd4bf;
-        --diag-lax-badge-bg: #0d2822;
-        --diag-lax-meta: #2dd4bf;
-
-        --diag-none-bg: #171d2b;
-        --diag-none-border: #3e5199;
-        --diag-none-title: #788cd4;
-        --diag-none-badge-bg: #131b2a;
-        --diag-none-meta: #93a5e8;
-
-        --diag-rule-head: #f8fafc;
-        --diag-rule-body: #cbd5e1;
-        --diag-rule-usecase: #94a3b8;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .pill-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
-    .tier-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; }
-    .tag-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px; }
-    .rule-headline { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: var(--diag-rule-head); }
-    .rule-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-rule-body); }
-    .rule-usecase { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-style: italic; fill: var(--diag-rule-usecase); }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
+    .tier-meta { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; }
+    .tag-badge { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px; }
+    .rule-headline { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: var(--diag-rule-head); }
+    .rule-body { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-rule-body); }
+    .rule-usecase { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-style: italic; fill: var(--diag-rule-usecase); }
   </style>
 
   <!-- Background Base Canvas -->

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">AVL MECHANICS — POINTER REWIRING, BST INVARIANT &amp; O(log N) GUARANTEE</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Every rotation keeps T1 &lt; C &lt; T2 &lt; P &lt; T3 intact while rebalancing the lowest broken ancestor in O(1) time.</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP CARD: RIGHT & LEFT ROTATE REWIRING ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="856" height="312" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="195" y="89" width="530" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="105" text-anchor="middle" class="pill-title">A. Fundamental Rotations: Only Middle Subtree (T2) Reattaches!</text>
+
+  <!-- Left State (Before rightRotate / After leftRotate) -->
+  <rect x="52" y="128" width="246" height="170" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="175" y="147" text-anchor="middle" class="pill-step">LEFT-HEAVY FORM (P ON TOP)</text>
+
+  <line x1="194" y1="176" x2="142" y2="218" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="194" y1="176" x2="246" y2="218" stroke="var(--diag-divider)" stroke-width="1.4" />
+  <line x1="142" y1="218" x2="100" y2="262" stroke="var(--diag-divider)" stroke-width="1.4" />
+  <line x1="142" y1="218" x2="184" y2="262" stroke="var(--diag-emerald)" stroke-width="1.8" stroke-dasharray="4 3" />
+
+  <circle cx="194" cy="176" r="15" fill="var(--diag-emerald-strong)" />
+  <text x="194" y="180" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="142" cy="218" r="15" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="142" y="222" text-anchor="middle" class="mono">C</text>
+
+  <rect x="232" y="209" width="28" height="20" rx="4" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="246" y="223" text-anchor="middle" class="mono-small">T3</text>
+  <rect x="86" y="253" width="28" height="20" rx="4" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="100" y="267" text-anchor="middle" class="mono-small">T1</text>
+  <rect x="170" y="253" width="28" height="20" rx="4" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="184" y="267" text-anchor="middle" class="tag-green">T2</text>
+
+  <!-- Center Bidirectional Arrows & Code -->
+  <path d="M 314 176 L 426 176" fill="none" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="370" y="166" text-anchor="middle" class="tag-green">rightRotate(P) →</text>
+
+  <path d="M 426 244 L 314 244" fill="none" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="370" y="234" text-anchor="middle" class="tag-green">← leftRotate(C)</text>
+
+  <rect x="310" y="192" width="120" height="24" rx="5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="370" y="208" text-anchor="middle" class="mono-small">T1 &lt; C &lt; T2 &lt; P &lt; T3</text>
+
+  <!-- Right State (After rightRotate / Before leftRotate) -->
+  <rect x="442" y="128" width="246" height="170" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="565" y="147" text-anchor="middle" class="pill-step">RIGHT-HEAVY FORM (C ON TOP)</text>
+
+  <line x1="546" y1="176" x2="494" y2="218" stroke="var(--diag-divider)" stroke-width="1.4" />
+  <line x1="546" y1="176" x2="598" y2="218" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="598" y1="218" x2="556" y2="262" stroke="var(--diag-emerald)" stroke-width="1.8" stroke-dasharray="4 3" />
+  <line x1="598" y1="218" x2="640" y2="262" stroke="var(--diag-divider)" stroke-width="1.4" />
+
+  <circle cx="546" cy="176" r="15" fill="var(--diag-emerald-strong)" />
+  <text x="546" y="180" text-anchor="middle" class="mono-light">C</text>
+  <rect x="480" y="209" width="28" height="20" rx="4" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="494" y="223" text-anchor="middle" class="mono-small">T1</text>
+  <circle cx="598" cy="218" r="15" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="598" y="222" text-anchor="middle" class="mono">P</text>
+
+  <rect x="542" y="253" width="28" height="20" rx="4" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="556" y="267" text-anchor="middle" class="tag-green">T2</text>
+  <rect x="626" y="253" width="28" height="20" rx="4" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="640" y="267" text-anchor="middle" class="mono-small">T3</text>
+
+  <!-- Rightmost Code Summary Card -->
+  <rect x="702" y="128" width="170" height="170" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="787" y="147" text-anchor="middle" class="pill-step">JAVA POINTER REWIRE</text>
+  <text x="712" y="168" class="tag-green">rightRotate(Node p):</text>
+  <text x="712" y="184" class="mono-small">Node c = p.left;</text>
+  <text x="712" y="200" class="mono-small">Node t = c.right; // T2</text>
+  <text x="712" y="216" class="mono-small">c.right = p; p.left = t;</text>
+  <text x="712" y="238" class="tag-green">leftRotate(Node c):</text>
+  <text x="712" y="254" class="mono-small">Node p = c.right;</text>
+  <text x="712" y="270" class="mono-small">Node t = p.left;  // T2</text>
+  <text x="712" y="286" class="mono-small">p.left = c; c.right = t;</text>
+
+  <!-- Bottom Banner inside Top Card: Height Update Order -->
+  <rect x="52" y="312" width="820" height="84" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="68" y="334" class="pill-step">CRITICAL HEIGHT UPDATE ORDER (LOWERED NODE FIRST, PROMOTED NODE SECOND!)</text>
+  <text x="68" y="356" class="mono-small">• In rightRotate(p): update p.height FIRST, then c.height = max(height(c.left), height(c.right)) + 1; return c;</text>
+  <text x="68" y="378" class="mono-small">• In leftRotate(c):  update c.height FIRST, then p.height = max(height(p.left), height(p.right)) + 1; return p;</text>
+
+  <!-- ==================== BOTTOM LEFT CARD: WHY BOTTOM-UP WORKS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="438" width="448" height="192" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="62" y="425" width="388" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="256" y="441" text-anchor="middle" class="pill-title">B. The 3-Step AVL Insertion Algorithm &amp; Proof Sketch</text>
+
+  <rect x="48" y="462" width="416" height="152" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="484" class="mono-small">1. Insert node N normally (standard BST recursion downward).</text>
+  <text x="62" y="506" class="mono-small">2. Unwind bottom-up calling node = rotate(node) at each frame.</text>
+  <text x="62" y="528" class="mono-small">3. Only the FIRST broken ancestor P triggers 1 of the 4 rules.</text>
+  <text x="62" y="554" class="tag-green">Why do all ancestors above P stay balanced automatically?</text>
+  <text x="62" y="575" class="box-sub">Before N was added, all existing nodes were already balanced.</text>
+  <text x="62" y="596" class="box-sub">Rotating P restores P's subtree height to its pre-insert height!</text>
+
+  <!-- ==================== BOTTOM RIGHT CARD: COMPLEXITY & STRESS TEST ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="498" y="438" width="390" height="192" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="538" y="425" width="310" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="693" y="441" text-anchor="middle" class="pill-title">C. Complexity &amp; Sequential 1,000-Node Proof</text>
+
+  <rect x="514" y="462" width="358" height="152" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="528" y="484" class="tag-green">Insert / Search / Delete Time: O(log N)</text>
+  <text x="528" y="506" class="box-sub">• Tree height is strictly bounded by O(log N) at all times.</text>
+  <text x="528" y="527" class="box-sub">• Each insertion triggers at most 2 rotations → O(1) rebalance.</text>
+  <rect x="528" y="542" width="330" height="58" rx="6" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="540" y="562" class="mono-small">for (int i = 0; i &lt; 1000; i++) tree.insert(i);</text>
+  <text x="540" y="584" class="tag-green">Naive BST height: 999 (skewed) | AVL height: 9!</text>
+</svg>

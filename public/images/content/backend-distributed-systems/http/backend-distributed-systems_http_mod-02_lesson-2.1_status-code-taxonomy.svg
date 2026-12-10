@@ -42,87 +42,13 @@
       --diag-5xx-text: #111a4a;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #788cd4;
-      --diag-header-sub: #94a3b8;
-      --diag-card-bg: #171d2b;
-      --diag-card-border: #243049;
-      --diag-th-bg: #131b2a;
-      --diag-th-text: #cbd5e1;
-      --diag-grid-line: #243049;
-
-      --diag-row-title: #f8fafc;
-      --diag-row-desc: #cbd5e1;
-      --diag-row-eg: #94a3b8;
-
-      --diag-1xx-bg: #131b2a;
-      --diag-1xx-border: #3e5199;
-      --diag-1xx-text: #788cd4;
-
-      --diag-2xx-bg: #0d2822;
-      --diag-2xx-border: #167e6c;
-      --diag-2xx-text: #2dd4bf;
-
-      --diag-3xx-bg: #161e30;
-      --diag-3xx-border: #1b2d70;
-      --diag-3xx-text: #93a5e8;
-
-      --diag-4xx-bg: #171d2b;
-      --diag-4xx-border: #3e5199;
-      --diag-4xx-text: #788cd4;
-
-      --diag-5xx-bg: #1a2035;
-      --diag-5xx-border: #3e5199;
-      --diag-5xx-text: #f8fafc;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #788cd4;
-        --diag-header-sub: #94a3b8;
-        --diag-card-bg: #171d2b;
-        --diag-card-border: #243049;
-        --diag-th-bg: #131b2a;
-        --diag-th-text: #cbd5e1;
-        --diag-grid-line: #243049;
-
-        --diag-row-title: #f8fafc;
-        --diag-row-desc: #cbd5e1;
-        --diag-row-eg: #94a3b8;
-
-        --diag-1xx-bg: #131b2a;
-        --diag-1xx-border: #3e5199;
-        --diag-1xx-text: #788cd4;
-
-        --diag-2xx-bg: #0d2822;
-        --diag-2xx-border: #167e6c;
-        --diag-2xx-text: #2dd4bf;
-
-        --diag-3xx-bg: #161e30;
-        --diag-3xx-border: #1b2d70;
-        --diag-3xx-text: #93a5e8;
-
-        --diag-4xx-bg: #171d2b;
-        --diag-4xx-border: #3e5199;
-        --diag-4xx-text: #788cd4;
-
-        --diag-5xx-bg: #1a2035;
-        --diag-5xx-border: #3e5199;
-        --diag-5xx-text: #f8fafc;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .th-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: var(--diag-th-text); letter-spacing: 0.5px; text-transform: uppercase; }
-    .code-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
-    .row-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; fill: var(--diag-row-title); }
-    .row-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-row-desc); }
-    .row-eg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-row-eg); }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .th-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; fill: var(--diag-th-text); letter-spacing: 0.5px; text-transform: uppercase; }
+    .code-badge { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; }
+    .row-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; fill: var(--diag-row-title); }
+    .row-desc { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-row-desc); }
+    .row-eg { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-row-eg); }
     .grid-line { stroke: var(--diag-grid-line); stroke-width: 1.2; }
   </style>
 

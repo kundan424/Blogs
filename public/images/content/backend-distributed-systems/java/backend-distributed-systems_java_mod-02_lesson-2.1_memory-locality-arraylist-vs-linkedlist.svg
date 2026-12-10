@@ -42,75 +42,13 @@
       --diag-miss-text: #ffffff;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-panel-bg: #111a4a15;
-      --diag-panel-border: #3e5199;
-      --diag-panel-title: #ffffff;
-
-      --diag-slot-bg: #167e6c15;
-      --diag-slot-border: #167e6c;
-      --diag-slot-text: #ffffff;
-      --diag-slot-dim: #cbd5e1;
-
-      --diag-node-bg: #111a4a15;
-      --diag-node-border: #1b2d70;
-      --diag-node-inner: #0c1017;
-      --diag-node-inner-border: #3e5199;
-      --diag-node-text: #ffffff;
-
-      --diag-bracket: #3e5199;
-      --diag-hit-bg: #167e6c;
-      --diag-hit-border: #167e6c;
-      --diag-hit-text: #ffffff;
-
-      --diag-miss-bg: #1b2d70;
-      --diag-miss-border: #1b2d70;
-      --diag-miss-text: #ffffff;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-panel-bg: #111a4a15;
-        --diag-panel-border: #3e5199;
-        --diag-panel-title: #ffffff;
-
-        --diag-slot-bg: #167e6c15;
-        --diag-slot-border: #167e6c;
-        --diag-slot-text: #ffffff;
-        --diag-slot-dim: #cbd5e1;
-
-        --diag-node-bg: #111a4a15;
-        --diag-node-border: #1b2d70;
-        --diag-node-inner: #0c1017;
-        --diag-node-inner-border: #3e5199;
-        --diag-node-text: #ffffff;
-
-        --diag-bracket: #3e5199;
-        --diag-hit-bg: #167e6c;
-        --diag-hit-border: #167e6c;
-        --diag-hit-text: #ffffff;
-
-        --diag-miss-bg: #1b2d70;
-        --diag-miss-border: #1b2d70;
-        --diag-miss-text: #ffffff;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, "IBM Plex Mono", Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .panel-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 600; fill: var(--diag-panel-title); }
-    .badge-hit { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: var(--diag-hit-text); }
-    .badge-miss { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: var(--diag-miss-text); }
-    .mono-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-slot-text); }
-    .mono-dim { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: var(--diag-slot-dim); }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .panel-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 600; fill: var(--diag-panel-title); }
+    .badge-hit { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: var(--diag-hit-text); }
+    .badge-miss { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; fill: var(--diag-miss-text); }
+    .mono-code { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-slot-text); }
+    .mono-dim { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: var(--diag-slot-dim); }
     .arrow-line-navy { stroke: #1b2d70; stroke-width: 1.5; fill: none; }
     .cache-bracket { stroke: var(--diag-bracket); stroke-width: 1.8; fill: none; }
   </style>
@@ -137,7 +75,7 @@
     <path d="M 20 54 L 870 54" class="cache-bracket" stroke-dasharray="3,3" />
     <path d="M 20 48 L 20 60" class="cache-bracket" />
     <path d="M 870 48 L 870 60" class="cache-bracket" />
-    <text x="445" y="48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="var(--diag-bracket)" font-weight="600">
+    <text x="445" y="48" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="var(--diag-bracket)" font-weight="600">
       ◄─── Single 64-Byte CPU Cache Line (Prefetches multiple elements concurrently into L1 Cache) ───►
     </text>
 
@@ -204,9 +142,9 @@
 
     <!-- Forward & Backward Pointers Node 1 <-> Node 2 -->
     <path d="M 240 82 L 340 82" class="arrow-line-navy" marker-end="url(#arrowNavy)" />
-    <text x="290" y="74" text-anchor="middle" font-family="monospace" font-size="9" fill="#1b2d70">next ──►</text>
+    <text x="290" y="74" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1b2d70">next ──►</text>
     <path d="M 340 105 L 240 105" class="arrow-line-navy" marker-end="url(#arrowNavy)" />
-    <text x="290" y="120" text-anchor="middle" font-family="monospace" font-size="9" fill="#1b2d70">◄── prev</text>
+    <text x="290" y="120" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1b2d70">◄── prev</text>
 
     <!-- Node 2 -->
     <g transform="translate(340, 48)">
@@ -220,9 +158,9 @@
 
     <!-- Forward & Backward Pointers Node 2 <-> Node 3 -->
     <path d="M 550 82 L 650 82" class="arrow-line-navy" marker-end="url(#arrowNavy)" />
-    <text x="600" y="74" text-anchor="middle" font-family="monospace" font-size="9" fill="#1b2d70">next ──►</text>
+    <text x="600" y="74" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1b2d70">next ──►</text>
     <path d="M 650 105 L 550 105" class="arrow-line-navy" marker-end="url(#arrowNavy)" />
-    <text x="600" y="120" text-anchor="middle" font-family="monospace" font-size="9" fill="#1b2d70">◄── prev</text>
+    <text x="600" y="120" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1b2d70">◄── prev</text>
 
     <!-- Node 3 -->
     <g transform="translate(650, 48)">

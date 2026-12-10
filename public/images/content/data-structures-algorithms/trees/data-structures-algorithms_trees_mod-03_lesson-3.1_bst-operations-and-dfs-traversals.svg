@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.8px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">BINARY SEARCH TREES (BST) &amp; RECURSIVE DFS TRAVERSALS</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">BST ordering narrows every insert/search to 1 comparison per level (O(log N)); traversal order dictates the problem solved.</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== LEFT CARD: BST INSERTION & BALANCE ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="418" height="528" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="89" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="105" text-anchor="middle" class="pill-title">A. BST Insertion, Return-Node Pattern &amp; Balance</text>
+
+  <!-- BST Diagram: inserting 8 into 15 -> 10 -> 5 -> 8 -->
+  <line x1="216" y1="154" x2="146" y2="206" stroke="var(--diag-emerald)" stroke-width="2" />
+  <line x1="216" y1="154" x2="296" y2="206" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <line x1="146" y1="206" x2="100" y2="262" stroke="var(--diag-emerald)" stroke-width="2" />
+  <line x1="146" y1="206" x2="194" y2="262" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <line x1="100" y1="262" x2="142" y2="314" stroke="var(--diag-emerald)" stroke-width="2" stroke-dasharray="4 3" />
+
+  <circle cx="216" cy="150" r="18" fill="var(--diag-emerald-strong)" />
+  <text x="216" y="154" text-anchor="middle" class="mono-light">15</text>
+  <text x="246" y="146" class="tag-green">h=3 (&lt;15 left, &gt;15 right)</text>
+
+  <circle cx="146" cy="206" r="17" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="146" y="210" text-anchor="middle" class="mono">10</text>
+  <text x="90" y="209" class="tag-green">h=2</text>
+
+  <circle cx="296" cy="206" r="17" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="296" y="210" text-anchor="middle" class="mono">20</text>
+  <text x="322" y="210" class="box-sub">h=0</text>
+
+  <circle cx="100" cy="262" r="16" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="100" y="266" text-anchor="middle" class="mono">5</text>
+  <text x="58" y="266" class="tag-green">h=1</text>
+
+  <circle cx="194" cy="262" r="16" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="194" y="266" text-anchor="middle" class="mono">12</text>
+
+  <circle cx="142" cy="316" r="16" fill="var(--diag-emerald-strong)" />
+  <text x="142" y="320" text-anchor="middle" class="mono-light">8</text>
+  <text x="168" y="320" class="tag-green">New node (null → new Node(8))</text>
+
+  <!-- Sub-card 1: Return Node Trick -->
+  <rect x="48" y="352" width="386" height="122" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="76" y="341" width="330" height="21" rx="10.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="241" y="355" text-anchor="middle" class="pill-step">RECURSIVE insert(value, node) RETURN PATTERN</text>
+
+  <text x="62" y="381" class="mono-small">if (node == null) return new Node(value);</text>
+  <text x="62" y="401" class="mono-small">if (val &lt; node.val) node.left  = insert(val, node.left);</text>
+  <text x="62" y="421" class="mono-small">if (val &gt; node.val) node.right = insert(val, node.right);</text>
+  <text x="62" y="441" class="mono-small">node.height = max(height(left), height(right)) + 1;</text>
+  <text x="62" y="461" class="tag-green">return node; // Existing links stay untouched on unwind!</text>
+
+  <!-- Sub-card 2: Balanced vs Sorted Array -->
+  <rect x="48" y="492" width="386" height="122" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="76" y="481" width="330" height="21" rx="10.5" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="241" y="495" text-anchor="middle" class="pill-step">SORTED INPUT TRAP &amp; BALANCED() GUARD</text>
+
+  <text x="62" y="520" class="box-sub">• Naive sorted insert [1,2,3,4,5] creates skewed O(N) chain!</text>
+  <text x="62" y="541" class="mono-small">• Fix 1: populateSorted → insert(nums[mid]), recurse</text>
+  <text x="62" y="560" class="mono-small">  [start..mid) and [mid+1..end) in O(N log N) time.</text>
+  <text x="62" y="581" class="mono-small">• Fix 2: Self-balancing AVL / Red-Black (Lesson 3.2).</text>
+  <text x="62" y="601" class="tag-green">balanced(): |h(left) - h(right)| &lt;= 1 at EVERY subtree</text>
+
+  <!-- ==================== RIGHT CARD: 3 DFS TRAVERSALS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="102" width="418" height="528" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="514" y="89" width="330" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="105" text-anchor="middle" class="pill-title">B. DFS Traversals (O(N) Time) &amp; When to Use Each</text>
+
+  <!-- Reference Mini Tree for Traversals -->
+  <rect x="488" y="124" width="382" height="114" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="679" y="141" text-anchor="middle" class="pill-step">SAMPLE TREE: ROOT=10, LEFT=20(15,13), RIGHT=12</text>
+
+  <line x1="679" y1="163" x2="612" y2="190" stroke="var(--diag-emerald)" stroke-width="1.6" />
+  <line x1="679" y1="163" x2="746" y2="190" stroke="var(--diag-emerald)" stroke-width="1.6" />
+  <line x1="612" y1="190" x2="572" y2="218" stroke="var(--diag-emerald)" stroke-width="1.6" />
+  <line x1="612" y1="190" x2="652" y2="218" stroke="var(--diag-emerald)" stroke-width="1.6" />
+
+  <circle cx="679" cy="161" r="13" fill="var(--diag-emerald-strong)" />
+  <text x="679" y="165" text-anchor="middle" class="mono-light">10</text>
+  <circle cx="612" cy="190" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="612" y="194" text-anchor="middle" class="mono">20</text>
+  <circle cx="746" cy="190" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="746" y="194" text-anchor="middle" class="mono">12</text>
+  <circle cx="572" cy="219" r="13" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="572" y="223" text-anchor="middle" class="mono">15</text>
+  <circle cx="652" cy="219" r="13" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="652" y="223" text-anchor="middle" class="mono">13</text>
+
+  <!-- Sub-card 1: Pre-Order -->
+  <rect x="488" y="256" width="382" height="106" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="502" y="245" width="234" height="21" rx="10.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="619" y="259" text-anchor="middle" class="pill-step">1. PRE-ORDER (NODE → LEFT → RIGHT)</text>
+
+  <text x="502" y="284" class="mono-small">Output: [10, 20, 15, 13, 12]</text>
+  <text x="502" y="305" class="box-sub">• Process Node first, then recursively visit Left &amp; Right.</text>
+  <text x="502" y="325" class="box-sub">• Uses: Evaluating math expressions, copying a tree,</text>
+  <text x="502" y="344" class="box-sub">  serializing / deserializing a tree to string or array.</text>
+
+  <!-- Sub-card 2: In-Order -->
+  <rect x="488" y="382" width="382" height="106" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="502" y="371" width="226" height="21" rx="10.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="615" y="385" text-anchor="middle" class="pill-step">2. IN-ORDER (LEFT → NODE → RIGHT)</text>
+
+  <text x="502" y="410" class="mono-small">Output: [15, 20, 13, 10, 12]</text>
+  <text x="502" y="431" class="box-sub">• Visit entire Left subtree before printing current Node.</text>
+  <rect x="502" y="443" width="354" height="32" rx="5" fill="var(--diag-mint-deep)" />
+  <text x="679" y="463" text-anchor="middle" class="tag-green">KEY PROPERTY: In a BST, In-Order visits nodes in SORTED order!</text>
+
+  <!-- Sub-card 3: Post-Order -->
+  <rect x="488" y="508" width="382" height="106" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="502" y="497" width="244" height="21" rx="10.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="624" y="511" text-anchor="middle" class="pill-step">3. POST-ORDER (LEFT → RIGHT → NODE)</text>
+
+  <text x="502" y="536" class="mono-small">Output: [15, 13, 20, 12, 10]</text>
+  <text x="502" y="557" class="box-sub">• Handle both children completely before touching parent.</text>
+  <text x="502" y="577" class="box-sub">• Uses: Deleting a binary tree safely, bottom-up metrics</text>
+  <text x="502" y="596" class="box-sub">  (computing node height, diameter, subtree sums).</text>
+</svg>

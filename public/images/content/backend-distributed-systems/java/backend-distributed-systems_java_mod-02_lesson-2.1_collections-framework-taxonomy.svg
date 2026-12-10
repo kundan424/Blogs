@@ -47,83 +47,17 @@
       --diag-legend-border: #3e5199;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-text-main: #ffffff;
-      --diag-text-sub: #cbd5e1;
-
-      --diag-interface-bg: #111a4a15;
-      --diag-interface-border: #3e5199;
-      --diag-interface-badge: #5568ad;
-
-      --diag-class-bg: #167e6c15;
-      --diag-class-border: #167e6c;
-      --diag-class-badge: #167e6c;
-
-      --diag-map-bg: #111a4a15;
-      --diag-map-border: #111a4a;
-      --diag-map-badge: #5568ad;
-
-      --diag-map-class-bg: #111a4a15;
-      --diag-map-class-border: #1b2d70;
-      --diag-map-class-badge: #5568ad;
-
-      --diag-link-indigo: #3e5199;
-      --diag-link-green: #167e6c;
-      --diag-link-pink: #3e5199;
-      --diag-divider: #3e5199;
-      --diag-legend-bg: #0c1017;
-      --diag-legend-border: #3e5199;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-text-main: #ffffff;
-        --diag-text-sub: #cbd5e1;
-
-        --diag-interface-bg: #111a4a15;
-        --diag-interface-border: #3e5199;
-        --diag-interface-badge: #5568ad;
-
-        --diag-class-bg: #167e6c15;
-        --diag-class-border: #167e6c;
-        --diag-class-badge: #167e6c;
-
-        --diag-map-bg: #111a4a15;
-        --diag-map-border: #111a4a;
-        --diag-map-badge: #5568ad;
-
-        --diag-map-class-bg: #111a4a15;
-        --diag-map-class-border: #1b2d70;
-        --diag-map-class-badge: #5568ad;
-
-        --diag-link-indigo: #3e5199;
-        --diag-link-green: #167e6c;
-        --diag-link-pink: #3e5199;
-        --diag-divider: #3e5199;
-        --diag-legend-bg: #0c1017;
-        --diag-legend-border: #3e5199;
-      }
-    }
-
-    .title-header { font-family: ui-monospace, SFMono-Regular, "IBM Plex Mono", Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; }
-    .subtitle-header { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .node-title { font-family: ui-monospace, SFMono-Regular, "IBM Plex Mono", Menlo, monospace; font-size: 13px; font-weight: 600; fill: var(--diag-text-main); }
-    .node-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: var(--diag-text-sub); }
-    .badge-interface { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-interface-badge); letter-spacing: 0.5px; }
-    .badge-class { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-class-badge); letter-spacing: 0.5px; }
-    .badge-map-class { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-map-class-badge); letter-spacing: 0.5px; }
+    .title-header { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; }
+    .subtitle-header { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .node-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; fill: var(--diag-text-main); }
+    .node-desc { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; fill: var(--diag-text-sub); }
+    .badge-interface { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-interface-badge); letter-spacing: 0.5px; }
+    .badge-class { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-class-badge); letter-spacing: 0.5px; }
+    .badge-map-class { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 600; fill: var(--diag-map-class-badge); letter-spacing: 0.5px; }
     .link-line { stroke: var(--diag-link-indigo); stroke-width: 1.5; fill: none; }
     .link-green { stroke: var(--diag-link-green); stroke-width: 1.5; fill: none; }
     .link-pink { stroke: var(--diag-link-pink); stroke-width: 1.5; fill: none; }
-    .legend-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-sub); }
+    .legend-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-sub); }
   </style>
 
   <!-- Background Base Canvas -->

@@ -42,75 +42,13 @@
       --diag-text-mock: #167e6c;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-
-      --diag-prod-bg: #111a4a15;
-      --diag-prod-border: #1b2d70;
-      --diag-prod-badge-bg: #1b2d70;
-      --diag-prod-badge-text: #ffffff;
-      --diag-prod-title: #ffffff;
-      --diag-prod-box: #0c1017;
-      --diag-prod-box-border: #3e5199;
-      --diag-prod-arrow: #3e5199;
-
-      --diag-test-bg: #167e6c15;
-      --diag-test-border: #167e6c;
-      --diag-test-badge-bg: #167e6c;
-      --diag-test-badge-text: #ffffff;
-      --diag-test-title: #ffffff;
-      --diag-test-box: #0c1017;
-      --diag-test-box-border: #167e6c;
-      --diag-test-arrow: #167e6c;
-
-      --diag-text-main: #ffffff;
-      --diag-text-sub: #cbd5e1;
-      --diag-text-code: #5568ad;
-      --diag-text-mock: #167e6c;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-
-        --diag-prod-bg: #111a4a15;
-        --diag-prod-border: #1b2d70;
-        --diag-prod-badge-bg: #1b2d70;
-        --diag-prod-badge-text: #ffffff;
-        --diag-prod-title: #ffffff;
-        --diag-prod-box: #0c1017;
-        --diag-prod-box-border: #3e5199;
-        --diag-prod-arrow: #3e5199;
-
-        --diag-test-bg: #167e6c15;
-        --diag-test-border: #167e6c;
-        --diag-test-badge-bg: #167e6c;
-        --diag-test-badge-text: #ffffff;
-        --diag-test-title: #ffffff;
-        --diag-test-box: #0c1017;
-        --diag-test-box-border: #167e6c;
-        --diag-test-arrow: #167e6c;
-
-        --diag-text-main: #ffffff;
-        --diag-text-sub: #cbd5e1;
-        --diag-text-code: #5568ad;
-        --diag-text-mock: #167e6c;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .section-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; }
-    .badge-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
-    .node-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: var(--diag-text-main); text-anchor: middle; }
-    .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: var(--diag-text-sub); text-anchor: middle; }
-    .timing-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .section-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; }
+    .badge-pill { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .node-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: var(--diag-text-main); text-anchor: middle; }
+    .node-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; fill: var(--diag-text-sub); text-anchor: middle; }
+    .timing-badge { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
   </style>
 
   <!-- Background Base Canvas -->
@@ -147,7 +85,7 @@
 
     <!-- Arrow to Postgres -->
     <path d="M 230 90 L 320 90" stroke="var(--diag-prod-arrow)" stroke-width="1.8" marker-end="url(#arrowNavy)" />
-    <text x="275" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#1b2d70">JDBC</text>
+    <text x="275" y="82" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#1b2d70">JDBC</text>
 
     <!-- Postgres Repo Box -->
     <g transform="translate(325, 60)">
@@ -160,7 +98,7 @@
 
     <!-- Arrow to Stripe -->
     <path d="M 555 90 L 645 90" stroke="var(--diag-prod-arrow)" stroke-width="1.8" marker-end="url(#arrowNavy)" />
-    <text x="600" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#1b2d70">HTTPS</text>
+    <text x="600" y="82" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#1b2d70">HTTPS</text>
 
     <!-- Stripe Gateway Box -->
     <g transform="translate(650, 60)">
@@ -199,7 +137,7 @@
 
     <!-- Arrow to Mock Repo -->
     <path d="M 230 90 L 320 90" stroke="var(--diag-test-arrow)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
-    <text x="275" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#167e6c">STUB</text>
+    <text x="275" y="82" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#167e6c">STUB</text>
 
     <!-- Mock Repo Box -->
     <g transform="translate(325, 60)">
@@ -212,7 +150,7 @@
 
     <!-- Arrow to Mock Gateway -->
     <path d="M 555 90 L 645 90" stroke="var(--diag-test-arrow)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
-    <text x="600" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#167e6c">MOCK</text>
+    <text x="600" y="82" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#167e6c">MOCK</text>
 
     <!-- Mock Stripe Box -->
     <g transform="translate(650, 60)">

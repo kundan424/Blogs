@@ -46,82 +46,12 @@
       --diag-arrow: #3e5199;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-
-      --diag-step-bg: #111a4a15;
-      --diag-step-border: #3e5199;
-      --diag-step-title: #ffffff;
-      --diag-step-desc: #cbd5e1;
-      --diag-step-pill: #5568ad;
-
-      --diag-badge-bg: #111a4a;
-      --diag-badge-border: #111a4a;
-      --diag-badge-text: #ffffff;
-
-      --diag-badge2-bg: #1b2d70;
-      --diag-badge2-border: #1b2d70;
-      --diag-badge2-text: #ffffff;
-
-      --diag-box-inner: #0c1017;
-      --diag-box-inner-border: #3e5199;
-      --diag-code: #5568ad;
-
-      --diag-exec-bg: #167e6c15;
-      --diag-exec-border: #167e6c;
-      --diag-exec-title: #ffffff;
-      --diag-exec-desc: #167e6c;
-      --diag-exec-badge-bg: #167e6c;
-      --diag-exec-badge-text: #ffffff;
-
-      --diag-arrow: #3e5199;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-
-        --diag-step-bg: #111a4a15;
-        --diag-step-border: #3e5199;
-        --diag-step-title: #ffffff;
-        --diag-step-desc: #cbd5e1;
-        --diag-step-pill: #5568ad;
-
-        --diag-badge-bg: #111a4a;
-        --diag-badge-border: #111a4a;
-        --diag-badge-text: #ffffff;
-
-        --diag-badge2-bg: #1b2d70;
-        --diag-badge2-border: #1b2d70;
-        --diag-badge2-text: #ffffff;
-
-        --diag-box-inner: #0c1017;
-        --diag-box-inner-border: #3e5199;
-        --diag-code: #5568ad;
-
-        --diag-exec-bg: #167e6c15;
-        --diag-exec-border: #167e6c;
-        --diag-exec-title: #ffffff;
-        --diag-exec-desc: #167e6c;
-        --diag-exec-badge-bg: #167e6c;
-        --diag-exec-badge-text: #ffffff;
-
-        --diag-arrow: #3e5199;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .step-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-step-title); }
-    .step-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
-    .step-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-step-desc); }
-    .code-snippet { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-code); }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .step-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-step-title); }
+    .step-meta { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .step-desc { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-step-desc); }
+    .code-snippet { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-code); }
   </style>
 
   <!-- Background Base Canvas -->
@@ -155,7 +85,7 @@
 
     <g transform="translate(16, 245)">
       <rect width="233" height="110" rx="6" fill="var(--diag-box-inner)" stroke="var(--diag-box-inner-border)" stroke-width="1" />
-      <text x="12" y="22" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diag-step-title)">BeanDefinition Creation:</text>
+      <text x="12" y="22" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--diag-step-title)">BeanDefinition Creation:</text>
       <text x="12" y="42" class="step-desc">• Records class metadata</text>
       <text x="12" y="62" class="step-desc">• Discovers constructor parameters</text>
       <text x="12" y="82" class="step-desc">• Configures scope (Singleton)</text>
@@ -183,28 +113,28 @@
       <rect width="233" height="135" rx="6" fill="var(--diag-box-inner)" stroke="var(--diag-box-inner-border)" stroke-width="1" />
       <!-- Node: Leaf repos -->
       <rect x="12" y="12" width="98" height="26" rx="4" fill="var(--diag-step-bg)" stroke="var(--diag-step-border)" />
-      <text x="61" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">PostgresRepo</text>
+      <text x="61" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">PostgresRepo</text>
 
       <rect x="122" y="12" width="98" height="26" rx="4" fill="var(--diag-step-bg)" stroke="var(--diag-step-border)" />
-      <text x="171" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">StripeGateway</text>
+      <text x="171" y="29" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">StripeGateway</text>
 
       <path d="M 61 40 L 61 58 L 116 58" stroke="var(--diag-arrow)" stroke-width="1.5" />
       <path d="M 171 40 L 171 58 L 116 58" stroke="var(--diag-arrow)" stroke-width="1.5" />
 
       <!-- Node: OrderService -->
       <rect x="52" y="62" width="130" height="26" rx="4" fill="#1b2d70" stroke="#1b2d70" />
-      <text x="117" y="79" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#ffffff">OrderService</text>
+      <text x="117" y="79" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#ffffff">OrderService</text>
 
       <path d="M 117 90 L 117 100" stroke="var(--diag-arrow)" stroke-width="1.5" marker-end="url(#arrowBlue)" />
 
       <!-- Node: OrderController -->
       <rect x="42" y="102" width="150" height="24" rx="4" fill="var(--diag-step-bg)" stroke="var(--diag-step-border)" />
-      <text x="117" y="118" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">OrderController</text>
+      <text x="117" y="118" text-anchor="middle" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" fill="var(--diag-step-title)">OrderController</text>
     </g>
 
     <g transform="translate(16, 245)">
       <rect width="233" height="110" rx="6" fill="var(--diag-box-inner)" stroke="var(--diag-box-inner-border)" stroke-width="1" />
-      <text x="12" y="22" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diag-step-title)">Constructor Resolution:</text>
+      <text x="12" y="22" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--diag-step-title)">Constructor Resolution:</text>
       <text x="12" y="42" class="step-desc">• Instantiates leaves first (Postgres)</text>
       <text x="12" y="62" class="step-desc">• Injects dependencies upwards</text>
       <text x="12" y="82" class="step-desc">• Detects circular loops at startup</text>
@@ -240,7 +170,7 @@
 
     <g transform="translate(16, 245)">
       <rect width="233" height="110" rx="6" fill="var(--diag-box-inner)" stroke="var(--diag-exec-border)" stroke-width="1" />
-      <text x="12" y="22" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diag-exec-title)">Architectural Separation:</text>
+      <text x="12" y="22" font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="var(--diag-exec-title)">Architectural Separation:</text>
       <text x="12" y="42" class="step-desc" fill="var(--diag-exec-desc)">Creation: Handled once at startup</text>
       <text x="12" y="62" class="step-desc" fill="var(--diag-exec-desc)">Execution: Scalable stateless requests</text>
       <text x="12" y="82" class="step-desc" fill="var(--diag-exec-desc)">Garbage Collection: Near-zero churn</text>

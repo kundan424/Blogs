@@ -1,0 +1,252 @@
+import { LearningPath, LearningModule } from '../../types';
+
+export const dsaModules: LearningModule[] = [
+  // -----------------------------------------------------------------------
+  // Module 01 — Recursion
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-01',
+    number: '01',
+    title: 'Recursion',
+    description:
+      'Master recursion from first principles: Call Stack mechanics, base conditions, recurrence relations, stack unwinding, helper functions, array reference passing, sorting, strings, subsets, and variable-call permutations.',
+    lessons: [
+      {
+        id: 'dsa-1-1',
+        number: '1.1',
+        title: 'Introduction to Recursion: Call Stack Mechanics, Base Conditions & Recurrence Relations',
+        description:
+          'Why recursion powers 90% of DSA (Trees, Linked Lists, BSTs, Heaps, Graphs, DP), tracing function call stacks step-by-step, transforming print1–print5 into print(n), base conditions & StackOverflowError, tail recursion, the 5-step problem-solving framework, full dry runs of Fibonacci & Binary Search, and Linear vs. Divide-and-Conquer recurrence relations.',
+        status: 'published',
+        noteSlug: 'recursion-introduction-call-stack-and-recurrence-relations',
+        readTime: '22m read',
+        topics: ['dsa', 'recursion', 'call-stack', 'fibonacci', 'binary-search', 'java'],
+      },
+      {
+        id: 'dsa-1-2',
+        number: '1.2',
+        title: 'Recursion Level 1 (Easy Problems): Stack Unwinding, Helper Functions & Propagating Values',
+        description:
+          'Master core recursive patterns through 8 foundational problems—N to 1, 1 to N (post-call unwinding), Factorial & Sum, Sum & Product of Digits, the n-- vs --n infinite-recursion trap, Reversing a Number (external state vs. pure helper function), Palindrome check, Counting Zeros, and Number of Steps to Reduce to Zero.',
+        status: 'published',
+        noteSlug: 'recursion-level-1-easy-problems-and-patterns',
+        readTime: '24m read',
+        topics: ['dsa', 'recursion', 'call-stack', 'helper-functions', 'java'],
+      },
+      {
+        id: 'dsa-1-3',
+        number: '1.3',
+        title: 'Recursion with Arrays: Sorted Check, Linear Search, Returning ArrayLists & Rotated Binary Search',
+        description:
+          'How array and ArrayList references behave across recursive frames, checking if an array is sorted, forward & backward recursive Linear Search, passing an ArrayList in arguments vs. creating a fresh ArrayList in every frame and merging ansFromBelowCalls on unwind, and Rotated Binary Search with recursion.',
+        status: 'published',
+        noteSlug: 'recursion-with-arrays-arraylist-and-rotated-binary-search',
+        readTime: '25m read',
+        topics: ['dsa', 'recursion', 'arrays', 'arraylist', 'binary-search', 'java'],
+      },
+      {
+        id: 'dsa-1-4',
+        number: '1.4',
+        title: 'Recursion Patterns, Bubble Sort & Selection Sort',
+        description:
+          'Convert nested-loop star triangles into (row, col) recursive functions, flip inverted to upright triangles using stack unwinding, and map that exact 2D recursive traversal directly onto Bubble Sort and Selection Sort (tracking max index across arguments).',
+        status: 'published',
+        noteSlug: 'recursion-patterns-bubble-sort-and-selection-sort',
+        readTime: '22m read',
+        topics: ['dsa', 'recursion', 'patterns', 'sorting', 'bubble-sort', 'selection-sort', 'java'],
+      },
+      {
+        id: 'dsa-1-5',
+        number: '1.5',
+        title: 'Merge Sort Using Recursion: Array Copying vs. In-Place Index Merging & O(N log N) Analysis',
+        description:
+          'Divide, sort both halves recursively, and merge with two pointers—comparing Arrays.copyOfRange new-array returning vs. in-place [s .. mid) and [mid .. e) index-range merging, plus full [5, 4, 3, 2, 1] dry runs and O(N log N) time & O(N) space complexity proofs.',
+        status: 'published',
+        noteSlug: 'recursion-merge-sort-divide-and-conquer-in-place',
+        readTime: '24m read',
+        topics: ['dsa', 'recursion', 'merge-sort', 'divide-and-conquer', 'sorting', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-1-6',
+        number: '1.6',
+        title: 'Quick Sort Using Recursion: Pivot Partitioning, Complexity, Merge Sort Comparison & Hybrid Sorts',
+        description:
+          'Master Quick Sort from first principles: placing a pivot in its sorted position via two-pointer violation swaps (low/high vs. s/e), full dry runs on unsorted and sorted arrays, best O(N log N) vs. worst O(N²) recurrence analysis, Quick Sort vs. Merge Sort (arrays, linked lists, stability), and hybrid algorithms like TimSort & Dual-Pivot Quicksort.',
+        status: 'published',
+        noteSlug: 'recursion-quick-sort-partitioning-complexity-and-hybrid-sorts',
+        readTime: '24m read',
+        topics: ['dsa', 'recursion', 'quick-sort', 'divide-and-conquer', 'sorting', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-1-7',
+        number: '1.7',
+        title: 'Recursion with Strings, Subsets & Subsequences (Take-It-or-Ignore-It Pattern)',
+        description:
+          'Processed vs. Unprocessed string recursion (skipping characters, words, and conditional substrings), the Take-It-or-Ignore-It Subset & Subsequence tree, merging left and right ArrayLists upward, 3-branch ASCII subsequences, iterative subset generation in O(N · 2^N), and eliminating duplicate subsets via sorting and start = end + 1.',
+        status: 'published',
+        noteSlug: 'recursion-strings-subsets-and-subsequences',
+        readTime: '26m read',
+        topics: ['dsa', 'recursion', 'strings', 'subsets', 'subsequences', 'arraylist', 'java'],
+      },
+      {
+        id: 'dsa-1-8',
+        number: '1.8',
+        title: 'Recursion Permutations: Variable Function Calls, Returning Lists & Counting',
+        description:
+          'Move from fixed 2-branch recursion to variable (p.length() + 1) branching using a for loop—inserting characters at every substring slot to generate all n! permutations, returning ArrayList<String> via addAll, and counting permutations recursively.',
+        status: 'published',
+        noteSlug: 'recursion-permutations-variable-calls-and-counting',
+        readTime: '20m read',
+        topics: ['dsa', 'recursion', 'permutations', 'strings', 'arraylist', 'java'],
+      },
+      {
+        id: 'dsa-1-9',
+        number: '1.9',
+        title: 'Recursion Interview Problems: Phone Keypad Combinations & Dice Target Sum',
+        description:
+          'Apply Processed vs. Unprocessed + variable-loop recursion to classic Google & Amazon interview questions: Letter Combinations of a Phone Number (pad, padRet, padCount with ASCII character range mapping) and Dice Throw Target Sum (dice, diceRet, custom diceFace, and overlapping subproblems preview).',
+        status: 'published',
+        noteSlug: 'recursion-phone-keypad-and-dice-combinations',
+        readTime: '22m read',
+        topics: ['dsa', 'recursion', 'strings', 'combinations', 'interview-questions', 'java'],
+      },
+      {
+        id: 'dsa-1-10',
+        number: '1.10',
+        title: 'Backtracking Introduction: Maze Problems, Obstacles & All-Direction Paths',
+        description:
+          'Master Backtracking from first principles using Maze problems: counting paths, printing & returning Right/Down/Diagonal routes, pruning river obstacles with boolean matrices, diagnosing the infinite loop & shared Heap mutation bugs in 4-direction traversal, and fixing them by restoring state on stack unwind.',
+        status: 'published',
+        noteSlug: 'recursion-backtracking-maze-problems-and-paths',
+        readTime: '28m read',
+        topics: ['dsa', 'recursion', 'backtracking', 'maze', 'matrix', 'java'],
+      },
+      {
+        id: 'dsa-1-11',
+        number: '1.11',
+        title: 'Backtracking Interview Classics: N-Queens, N-Knights & Sudoku Solver',
+        description:
+          'Complete the Recursion & Backtracking module by solving three flagship FAANG interview problems with one unified template: N-Queens (row-by-row placement & O(N!) analysis), N-Knights (eliminating loops with (row, col, knights) arguments), and Sudoku Solver (sub-box modulo arithmetic & boolean early-exit backtracking).',
+        status: 'published',
+        noteSlug: 'recursion-backtracking-nqueens-nknights-sudoku',
+        readTime: '32m read',
+        topics: ['dsa', 'recursion', 'backtracking', 'n-queens', 'sudoku', 'java'],
+      },
+    ],
+  },
+  // -----------------------------------------------------------------------
+  // Module 02 — Linked Lists
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-02',
+    number: '02',
+    title: 'Linked Lists',
+    description:
+      'Master Linked List internals from scratch: non-contiguous Heap nodes, pointer mutation vs. reassignment, and custom Singly, Doubly, and Circular Linked List implementations with full complexity analysis.',
+    lessons: [
+      {
+        id: 'dsa-2-1',
+        number: '2.1',
+        title: 'Linked Lists Deep Dive: Custom Singly, Doubly & Circular Implementations',
+        description:
+          'Why arrays & ArrayLists struggle with fixed size and resizing, how Node references link scattered Heap memory, maintaining head vs. tail for O(1) operations, why temp = head prevents structural corruption, and full Java implementations of Singly (LL), Doubly (DLL), and Circular (CLL) Linked Lists.',
+        status: 'published',
+        noteSlug: 'linked-list-singly-doubly-circular-implementation',
+        readTime: '34m read',
+        topics: ['dsa', 'linked-list', 'doubly-linked-list', 'circular-linked-list', 'pointers', 'java'],
+      },
+      {
+        id: 'dsa-2-2',
+        number: '2.2',
+        title: 'Linked List Interview Patterns: Recursion, Fast & Slow Pointers, In-Place Reversal & Sorting',
+        description:
+          'Master the 3 patterns that crack FAANG Linked List interviews: recursive node insertion & Bubble/Merge Sort on lists, Fast & Slow pointers (Cycle Detection, Cycle Length/Start, Happy Number, Middle Node), and 3-pointer In-Place Reversal (Reverse I & II, Palindrome, Reorder List, k-Group, and Rotate List).',
+        status: 'published',
+        noteSlug: 'linked-list-interview-patterns-fast-slow-reversal',
+        readTime: '42m read',
+        topics: ['dsa', 'linked-list', 'two-pointers', 'recursion', 'sorting', 'interview-questions', 'java'],
+      },
+    ],
+  },
+  // -----------------------------------------------------------------------
+  // Module 03 — Trees
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-03',
+    number: '03',
+    title: 'Trees',
+    description:
+      'Master Binary Trees, Binary Search Trees (BSTs), and recursive DFS traversals from first principles: tree anatomy, mathematical properties, Linked vs. Array memory layout, custom implementations, and Pre/In/Post-Order patterns.',
+    lessons: [
+      {
+        id: 'dsa-3-1',
+        number: '3.1',
+        title: 'Binary Trees Deep Dive: Anatomy, Properties, Custom Implementation, BSTs & Traversals',
+        description:
+          'Why Trees dominate FAANG interviews, core tree terminology & mathematical proofs, Linked vs. Sequential memory layout, custom Java implementations of BinaryTree (populate, prettyDisplay) and BST (insert, balanced check, populateSorted), and Pre-Order, In-Order & Post-Order traversals.',
+        status: 'published',
+        noteSlug: 'binary-trees-introduction-traversals-and-bst',
+        readTime: '38m read',
+        topics: ['dsa', 'binary-trees', 'binary-search-tree', 'tree-traversal', 'recursion', 'data-structures', 'java'],
+      },
+      {
+        id: 'dsa-3-2',
+        number: '3.2',
+        title: 'Self-Balancing Binary Trees (AVL): Balance Factors, All 4 Rotation Cases & Full Code',
+        description:
+          'Why naive BSTs collapse to O(N) on sequential data, formal height-balance invariant, the 3-step bottom-up rebalancing algorithm, all 4 rotation cases (LL, LR, RR, RL) with pointer-rewiring traces, O(log N) complexity proof, and complete AVL.java tested on 1,000 ascending insertions.',
+        status: 'published',
+        noteSlug: 'avl-trees-rotations-and-self-balancing-bst',
+        readTime: '34m read',
+        topics: ['dsa', 'avl-tree', 'self-balancing-bst', 'binary-search-tree', 'binary-trees', 'recursion', 'java'],
+      },
+    ],
+  },
+  // -----------------------------------------------------------------------
+  // Module 04 — Maths for DSA
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-04',
+    number: '04',
+    title: 'Maths for DSA',
+    description:
+      'Master binary & mathematical algorithms for interviews: number systems, bitwise operators, Two\'s Complement, bit masking, fast exponentiation, primes, Sieve of Eratosthenes, GCD/LCM, and modular arithmetic.',
+    lessons: [
+      {
+        id: 'dsa-4-1',
+        number: '4.1',
+        title: "Bitwise Operators, Number Systems, Two's Complement & 12 Interview Bit Tricks",
+        description:
+          'Decimal/Binary/Octal/Hex conversions, all 6 bitwise operators (&, |, ^, ~, <<, >>), Two\'s Complement negative numbers & signed integer range asymmetry, plus 12 classic bit manipulation patterns including Unique (2x & 3x), Bit Masking, n & -n, Power of 2, Binary Exponentiation, Range XOR, and Flipping an Image (#832).',
+        status: 'published',
+        noteSlug: 'bitwise-operators-number-systems-and-bit-manipulation',
+        readTime: '44m read',
+        topics: ['dsa', 'bit-manipulation', 'bitwise-operators', 'number-systems', 'mathematics', 'interview-questions', 'java'],
+      },
+      {
+        id: 'dsa-4-2',
+        number: '4.2',
+        title: 'Primes, Sieve of Eratosthenes, Square Roots, Factors, Modulo Arithmetic, GCD & LCM',
+        description:
+          'O(sqrt(N)) primality testing via factor symmetry, Sieve of Eratosthenes and its O(N log(log N)) harmonic proof, Binary Search and Newton-Raphson square roots, sorted factors in O(sqrt(N)), modulo arithmetic identities & multiplicative inverses, and deriving Euclidean GCD & LCM from water-jug linear combinations.',
+        status: 'published',
+        noteSlug: 'primes-sieve-sqrt-modulo-gcd-lcm',
+        readTime: '40m read',
+        topics: ['dsa', 'prime-numbers', 'sieve-of-eratosthenes', 'euclidean-algorithm', 'gcd-lcm', 'mathematics', 'java'],
+      },
+    ],
+  },
+];
+
+export const dsaPath: LearningPath = {
+  id: 'dsa-mastery',
+  slug: 'data-structures-algorithms',
+  title: 'Data Structures & Algorithms',
+  description:
+    'First-principles DSA & interview preparation: mastering recursion, call-stack memory mechanics, core problem patterns, and algorithmic thinking.',
+  subjectSlug: 'data-structures-algorithms',
+  icon: 'account_tree',
+  level: 'Intermediate',
+  estimatedDuration: '4 Modules • 17 Lessons',
+  modules: dsaModules,
+};

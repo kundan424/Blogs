@@ -63,110 +63,18 @@
       --diag-tbl-row-alt: #f1f5f9;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-header-tag: #3e5199;
-      --diag-header-sub: #5568ad;
-      --diag-arrow: #3e5199;
-      --diag-line: #3e5199;
-
-      --diag-top-bg: #111a4a15;
-      --diag-top-border: #111a4a;
-      --diag-top-text: #ffffff;
-
-      --diag-box-bg: #111a4a15;
-      --diag-box-border: #3e5199;
-      --diag-box-title: #ffffff;
-      --diag-box-sub: #cbd5e1;
-
-      --diag-badge-bg: #111a4a;
-      --diag-badge-border: #111a4a;
-      --diag-badge-text: #ffffff;
-
-      --diag-local-bg: #167e6c15;
-      --diag-local-border: #167e6c;
-      --diag-local-badge-bg: #167e6c;
-      --diag-local-badge-text: #ffffff;
-
-      --diag-remote-bg: #111a4a15;
-      --diag-remote-border: #1b2d70;
-      --diag-remote-badge-bg: #1b2d70;
-      --diag-remote-badge-text: #ffffff;
-
-      --diag-phase-bg: #0c1017;
-      --diag-phase-border: #3e5199;
-      --diag-phase-text: #ffffff;
-      --diag-phase-arrow: #3e5199;
-
-      --diag-tbl-hdr-bg: #111a4a;
-      --diag-tbl-hdr-text: #ffffff;
-      --diag-tbl-border: #3e5199;
-      --diag-tbl-phase: #5568ad;
-      --diag-tbl-goal: #167e6c;
-      --diag-tbl-desc: #cbd5e1;
-      --diag-tbl-row-alt: #0c1017;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-header-tag: #3e5199;
-        --diag-header-sub: #5568ad;
-        --diag-arrow: #3e5199;
-        --diag-line: #3e5199;
-
-        --diag-top-bg: #111a4a15;
-        --diag-top-border: #111a4a;
-        --diag-top-text: #ffffff;
-
-        --diag-box-bg: #111a4a15;
-        --diag-box-border: #3e5199;
-        --diag-box-title: #ffffff;
-        --diag-box-sub: #cbd5e1;
-
-        --diag-badge-bg: #111a4a;
-        --diag-badge-border: #111a4a;
-        --diag-badge-text: #ffffff;
-
-        --diag-local-bg: #167e6c15;
-        --diag-local-border: #167e6c;
-        --diag-local-badge-bg: #167e6c;
-        --diag-local-badge-text: #ffffff;
-
-        --diag-remote-bg: #111a4a15;
-        --diag-remote-border: #1b2d70;
-        --diag-remote-badge-bg: #1b2d70;
-        --diag-remote-badge-text: #ffffff;
-
-        --diag-phase-bg: #0c1017;
-        --diag-phase-border: #3e5199;
-        --diag-phase-text: #ffffff;
-        --diag-phase-arrow: #3e5199;
-
-        --diag-tbl-hdr-bg: #111a4a;
-        --diag-tbl-hdr-text: #ffffff;
-        --diag-tbl-border: #3e5199;
-        --diag-tbl-phase: #5568ad;
-        --diag-tbl-goal: #167e6c;
-        --diag-tbl-desc: #cbd5e1;
-        --diag-tbl-row-alt: #0c1017;
-      }
-    }
-
-    .header-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
-    .header-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
-    .top-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 800; fill: var(--diag-top-text); letter-spacing: 1px; text-anchor: middle; }
-    .box-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-box-title); }
-    .box-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-box-sub); }
-    .badge-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px; }
-    .phase-pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-phase-text); text-anchor: middle; }
-    .th-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-tbl-hdr-text); text-transform: uppercase; letter-spacing: 0.5px; }
-    .td-phase { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diag-tbl-phase); }
-    .td-goal { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diag-tbl-goal); }
-    .td-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-tbl-desc); }
-    .sync-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: var(--diag-header-tag); text-anchor: middle; }
+    .header-tag { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-header-tag); letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-header-sub); }
+    .top-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 800; fill: var(--diag-top-text); letter-spacing: 1px; text-anchor: middle; }
+    .box-title { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: var(--diag-box-title); }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-box-sub); }
+    .badge-pill { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px; }
+    .phase-pill-text { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-phase-text); text-anchor: middle; }
+    .th-cell { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-tbl-hdr-text); text-transform: uppercase; letter-spacing: 0.5px; }
+    .td-phase { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diag-tbl-phase); }
+    .td-goal { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diag-tbl-goal); }
+    .td-desc { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; fill: var(--diag-tbl-desc); }
+    .sync-note { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: var(--diag-header-tag); text-anchor: middle; }
   </style>
 
   <!-- Background Base Canvas -->

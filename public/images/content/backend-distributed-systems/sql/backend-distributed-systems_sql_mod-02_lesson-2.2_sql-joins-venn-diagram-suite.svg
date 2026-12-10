@@ -22,55 +22,21 @@
       --diag-header-sub: #3e5199;
     }
 
-    /* Dark Mode (Web Application) */
-    html.dark svg, .dark svg {
-      --diag-canvas: #12161e;
-      --diag-card-bg: #171d2b;
-      --diag-card-border: #243049;
-      --diag-stroke: #3e5199;
-      --diag-text: #f8fafc;
-      --diag-title: #788cd4;
-      --diag-label: #cbd5e1;
-      --diag-fill: #167e6c;
-      --diag-fill-opacity: 0.6;
-      --diag-fill-unselected: #131b2a;
-      --diag-header-title: #788cd4;
-      --diag-header-sub: #cbd5e1;
-    }
-
-    /* Standalone SVG Viewer */
-    @media (prefers-color-scheme: dark) {
-      :root:not(html) {
-        --diag-canvas: #12161e;
-        --diag-card-bg: #171d2b;
-        --diag-card-border: #243049;
-        --diag-stroke: #3e5199;
-        --diag-text: #f8fafc;
-        --diag-title: #788cd4;
-        --diag-label: #cbd5e1;
-        --diag-fill: #167e6c;
-        --diag-fill-opacity: 0.6;
-        --diag-fill-unselected: #131b2a;
-        --diag-header-title: #788cd4;
-        --diag-header-sub: #cbd5e1;
-      }
-    }
-
     .suite-header-title {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 20px;
       font-weight: 700;
       fill: var(--diag-header-title);
     }
 
     .suite-header-sub {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 13px;
       fill: var(--diag-header-sub);
     }
 
     .join-quad-title {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 18px;
       font-weight: 700;
       fill: var(--diag-title);
@@ -78,7 +44,7 @@
     }
 
     .quad-label {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 14px;
       font-weight: 600;
       fill: var(--diag-label);

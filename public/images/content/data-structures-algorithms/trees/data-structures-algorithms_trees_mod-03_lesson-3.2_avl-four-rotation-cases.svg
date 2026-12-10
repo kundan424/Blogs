@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">AVL TREES — THE 4 ROTATION CASES (LL, LR, RR, RL) ON UNBALANCED SUBTREES</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Goal: straighten zigzag paths (LR / RL) into a single line first, then rotate Parent (P) so C or G rises to balance |h(L) - h(R)| ≤ 1.</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== CASE 1: LEFT-LEFT (TOP LEFT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="418" height="252" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="89" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="105" text-anchor="middle" class="pill-title">1. Left-Left (LL): Straight Left → rightRotate(P)</text>
+
+  <!-- Before Tree (P -> C -> G left) -->
+  <line x1="126" y1="142" x2="92" y2="184" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="126" y1="142" x2="156" y2="184" stroke="var(--diag-divider)" stroke-width="1.3" />
+  <line x1="92" y1="184" x2="62" y2="226" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="92" y1="184" x2="122" y2="226" stroke="var(--diag-divider)" stroke-width="1.3" />
+
+  <circle cx="126" cy="142" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="126" y="146" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="92" cy="184" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="92" y="188" text-anchor="middle" class="mono">C</text>
+  <rect x="144" y="175" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="156" y="188" text-anchor="middle" class="mono-small">T4</text>
+  <circle cx="62" cy="226" r="14" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="62" y="230" text-anchor="middle" class="mono">G</text>
+  <rect x="110" y="217" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="122" y="230" text-anchor="middle" class="mono-small">T3</text>
+
+  <!-- Arrow -->
+  <path d="M 186 184 L 236 184" fill="none" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="211" y="174" text-anchor="middle" class="tag-green">R(P)</text>
+
+  <!-- After Tree (C on top: G left, P right) -->
+  <line x1="336" y1="142" x2="290" y2="186" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="336" y1="142" x2="382" y2="186" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="382" y1="186" x2="356" y2="226" stroke="var(--diag-divider)" stroke-width="1.3" />
+  <line x1="382" y1="186" x2="408" y2="226" stroke="var(--diag-divider)" stroke-width="1.3" />
+
+  <circle cx="336" cy="142" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="336" y="146" text-anchor="middle" class="mono-light">C</text>
+  <circle cx="290" cy="186" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="290" y="190" text-anchor="middle" class="mono">G</text>
+  <circle cx="382" cy="186" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="382" y="190" text-anchor="middle" class="mono">P</text>
+  <rect x="344" y="217" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="356" y="230" text-anchor="middle" class="mono-small">T3</text>
+  <rect x="396" y="217" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="408" y="230" text-anchor="middle" class="mono-small">T4</text>
+
+  <!-- Condition & Rule Footer -->
+  <rect x="48" y="260" width="386" height="80" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="280" class="mono-small">Condition: h(L) - h(R) &gt; 1 AND h(L.L) - h(L.R) &gt; 0</text>
+  <text x="62" y="302" class="tag-green">Action: return rightRotate(node);</text>
+  <text x="62" y="324" class="box-sub">Example: Insert 3 into 10 → 5 → 4 → 3 unbalances P=10 → R(10).</text>
+
+  <!-- ==================== CASE 2: LEFT-RIGHT (TOP RIGHT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="102" width="418" height="252" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="502" y="89" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="105" text-anchor="middle" class="pill-title">2. Left-Right (LR): Zigzag → leftRotate(C) then rightRotate(P)</text>
+
+  <!-- Step 1: Zigzag P -> left C -> right G -->
+  <line x1="538" y1="142" x2="508" y2="184" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="508" y1="184" x2="538" y2="226" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="538" cy="142" r="13" fill="var(--diag-emerald-strong)" />
+  <text x="538" y="146" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="508" cy="184" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="508" y="188" text-anchor="middle" class="mono">C</text>
+  <circle cx="538" cy="226" r="13" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="538" y="230" text-anchor="middle" class="mono">G</text>
+
+  <path d="M 562 184 L 598 184" fill="none" stroke="var(--diag-emerald)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <text x="580" y="174" text-anchor="middle" class="tag-green">L(C)</text>
+
+  <!-- Step 2: Straightened P -> G -> C (same as LL!) -->
+  <line x1="654" y1="142" x2="632" y2="184" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="632" y1="184" x2="610" y2="226" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="654" cy="142" r="13" fill="var(--diag-emerald-strong)" />
+  <text x="654" y="146" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="632" cy="184" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="632" y="188" text-anchor="middle" class="mono">G</text>
+  <circle cx="610" cy="226" r="13" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="610" y="230" text-anchor="middle" class="mono">C</text>
+
+  <path d="M 678 184 L 714 184" fill="none" stroke="var(--diag-emerald)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <text x="696" y="174" text-anchor="middle" class="tag-green">R(P)</text>
+
+  <!-- Step 3: Balanced G on top -->
+  <line x1="794" y1="148" x2="754" y2="196" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="794" y1="148" x2="834" y2="196" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="794" cy="148" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="794" y="152" text-anchor="middle" class="mono-light">G</text>
+  <circle cx="754" cy="196" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="754" y="200" text-anchor="middle" class="mono">C</text>
+  <circle cx="834" cy="196" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="834" y="200" text-anchor="middle" class="mono">P</text>
+
+  <!-- Condition & Rule Footer -->
+  <rect x="486" y="260" width="386" height="80" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="280" class="mono-small">Condition: h(L) - h(R) &gt; 1 AND h(L.L) - h(L.R) &lt; 0</text>
+  <text x="500" y="302" class="tag-green">Action: node.left = leftRotate(node.left); return rightRotate(node);</text>
+  <text x="500" y="324" class="box-sub">Straightens LR into LL first, then runs Case 1 (2 rotations max).</text>
+
+  <!-- ==================== CASE 3: RIGHT-RIGHT (BOTTOM LEFT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="378" width="418" height="252" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="365" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="381" text-anchor="middle" class="pill-title">3. Right-Right (RR): Straight Right → leftRotate(P)</text>
+
+  <!-- Before Tree (P -> C -> G right) -->
+  <line x1="92" y1="418" x2="62" y2="460" stroke="var(--diag-divider)" stroke-width="1.3" />
+  <line x1="92" y1="418" x2="126" y2="460" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="126" y1="460" x2="96" y2="502" stroke="var(--diag-divider)" stroke-width="1.3" />
+  <line x1="126" y1="460" x2="156" y2="502" stroke="var(--diag-emerald)" stroke-width="1.8" />
+
+  <circle cx="92" cy="418" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="92" y="422" text-anchor="middle" class="mono-light">P</text>
+  <rect x="50" y="451" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="62" y="464" text-anchor="middle" class="mono-small">T1</text>
+  <circle cx="126" cy="460" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="126" y="464" text-anchor="middle" class="mono">C</text>
+  <rect x="84" y="493" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="96" y="506" text-anchor="middle" class="mono-small">T2</text>
+  <circle cx="156" cy="502" r="14" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="156" y="506" text-anchor="middle" class="mono">G</text>
+
+  <path d="M 186 460 L 236 460" fill="none" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="211" y="450" text-anchor="middle" class="tag-green">L(P)</text>
+
+  <!-- After Tree (C on top: P left, G right) -->
+  <line x1="336" y1="418" x2="290" y2="462" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="336" y1="418" x2="382" y2="462" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="290" y1="462" x2="264" y2="502" stroke="var(--diag-divider)" stroke-width="1.3" />
+  <line x1="290" y1="462" x2="316" y2="502" stroke="var(--diag-divider)" stroke-width="1.3" />
+
+  <circle cx="336" cy="418" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="336" y="422" text-anchor="middle" class="mono-light">C</text>
+  <circle cx="290" cy="462" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="290" y="466" text-anchor="middle" class="mono">P</text>
+  <circle cx="382" cy="462" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="382" y="466" text-anchor="middle" class="mono">G</text>
+  <rect x="252" y="493" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="264" y="506" text-anchor="middle" class="mono-small">T1</text>
+  <rect x="304" y="493" width="24" height="18" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="316" y="506" text-anchor="middle" class="mono-small">T2</text>
+
+  <!-- Condition & Rule Footer -->
+  <rect x="48" y="536" width="386" height="80" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="556" class="mono-small">Condition: h(L) - h(R) &lt; -1 AND h(R.L) - h(R.R) &lt; 0</text>
+  <text x="62" y="578" class="tag-green">Action: return leftRotate(node);</text>
+  <text x="62" y="600" class="box-sub">Example: Insert 45 into 30 → 35 → 40 → 45 unbalances P=30 → L(30).</text>
+
+  <!-- ==================== CASE 4: RIGHT-LEFT (BOTTOM RIGHT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="378" width="418" height="252" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="502" y="365" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="381" text-anchor="middle" class="pill-title">4. Right-Left (RL): Zigzag → rightRotate(C) then leftRotate(P)</text>
+
+  <!-- Step 1: Zigzag P -> right C -> left G -->
+  <line x1="508" y1="418" x2="538" y2="460" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="538" y1="460" x2="508" y2="502" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="508" cy="418" r="13" fill="var(--diag-emerald-strong)" />
+  <text x="508" y="422" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="538" cy="460" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="538" y="464" text-anchor="middle" class="mono">C</text>
+  <circle cx="508" cy="502" r="13" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="508" y="506" text-anchor="middle" class="mono">G</text>
+
+  <path d="M 562 460 L 598 460" fill="none" stroke="var(--diag-emerald)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <text x="580" y="450" text-anchor="middle" class="tag-green">R(C)</text>
+
+  <!-- Step 2: Straightened P -> G -> C (same as RR!) -->
+  <line x1="610" y1="418" x2="632" y2="460" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="632" y1="460" x2="654" y2="502" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="610" cy="418" r="13" fill="var(--diag-emerald-strong)" />
+  <text x="610" y="422" text-anchor="middle" class="mono-light">P</text>
+  <circle cx="632" cy="460" r="13" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="632" y="464" text-anchor="middle" class="mono">G</text>
+  <circle cx="654" cy="502" r="13" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="654" y="506" text-anchor="middle" class="mono">C</text>
+
+  <path d="M 678 460 L 714 460" fill="none" stroke="var(--diag-emerald)" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <text x="696" y="450" text-anchor="middle" class="tag-green">L(P)</text>
+
+  <!-- Step 3: Balanced G on top -->
+  <line x1="794" y1="424" x2="754" y2="472" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <line x1="794" y1="424" x2="834" y2="472" stroke="var(--diag-emerald)" stroke-width="1.8" />
+  <circle cx="794" cy="424" r="14" fill="var(--diag-emerald-strong)" />
+  <text x="794" y="428" text-anchor="middle" class="mono-light">G</text>
+  <circle cx="754" cy="472" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="754" y="476" text-anchor="middle" class="mono">P</text>
+  <circle cx="834" cy="472" r="14" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="834" y="476" text-anchor="middle" class="mono">C</text>
+
+  <!-- Condition & Rule Footer -->
+  <rect x="486" y="536" width="386" height="80" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="556" class="mono-small">Condition: h(L) - h(R) &lt; -1 AND h(R.L) - h(R.R) &gt; 0</text>
+  <text x="500" y="578" class="tag-green">Action: node.right = rightRotate(node.right); return leftRotate(node);</text>
+  <text x="500" y="600" class="box-sub">Straightens RL into RR first, then runs Case 3 (O(1) rotation work).</text>
+</svg>

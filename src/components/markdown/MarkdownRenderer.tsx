@@ -31,6 +31,38 @@ function replaceLatexSymbols(input: string): string {
     text = text.replace(/\\(?:text(?:tt)?|mathbf|mathit|mathrm|mathcal)\{([^{}]+)\}/g, '$1');
   }
 
+  // 1b. Fractions, roots, binomials, brackets & delimiters
+  while (/\\frac\{([^{}]+)\}\{([^{}]+)\}/.test(text)) {
+    text = text.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_m, num, den) => {
+      const n = /^[a-zA-Z0-9_√]+$/.test(num.trim()) ? num.trim() : `(${num.trim()})`;
+      const d = /^[a-zA-Z0-9_√]+$/.test(den.trim()) ? den.trim() : `(${den.trim()})`;
+      return `${n} / ${d}`;
+    });
+  }
+  while (/\\binom\{([^{}]+)\}\{([^{}]+)\}/.test(text)) {
+    text = text.replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, 'C($1, $2)');
+  }
+  while (/\\sqrt\{([^{}]+)\}/.test(text)) {
+    text = text.replace(/\\sqrt\{([^{}]+)\}/g, (_m, inner) => {
+      const t = inner.trim();
+      return /^[a-zA-Z0-9]+$/.test(t) ? `√${t}` : `√(${t})`;
+    });
+  }
+  text = text
+    .replace(/\\left\s*([(|[\]{}.])/g, (_m, ch) => (ch === '.' ? '' : ch))
+    .replace(/\\right\s*([)|[\]{}.])/g, (_m, ch) => (ch === '.' ? '' : ch))
+    .replace(/\\lfloor/g, '⌊')
+    .replace(/\\rfloor/g, '⌋')
+    .replace(/\\lceil/g, '⌈')
+    .replace(/\\rceil/g, '⌉')
+    .replace(/\\pmod\{([^{}]+)\}/g, '(mod $1)')
+    .replace(/\\bmod\b/g, 'mod')
+    .replace(/\\(?:log|ln|gcd|min|max)\b/g, (m) => m.slice(1))
+    .replace(/\\Theta\b/g, 'Θ')
+    .replace(/\\Omega\b/g, 'Ω')
+    .replace(/\\equiv/g, '≡')
+    .replace(/\\nmid/g, '∤');
+
   // 2. Blackboard bold & specialized math sets
   text = text
     .replace(/\\mathbb\{U\}/g, '𝕌')
@@ -92,6 +124,7 @@ function replaceLatexSymbols(input: string): string {
 
   // 6. Spacing and escaped characters
   text = text
+    .replace(/\\,/g, ' ')
     .replace(/\\;/g, ' ')
     .replace(/\\quad/g, ' ')
     .replace(/\\qquad/g, '  ')
@@ -312,14 +345,24 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
     };
   }, [src, isSvg]);
 
+  const closeFullscreen = React.useCallback(() => {
+    setIsFullscreen(false);
+    setZoom(1);
+  }, []);
+
   React.useEffect(() => {
     if (!isFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsFullscreen(false);
+      if (e.key === 'Escape') closeFullscreen();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isFullscreen]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isFullscreen, closeFullscreen]);
 
   const handleCopy = async () => {
     if (!svgContent) return;
@@ -394,8 +437,7 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
             return;
           }
 
-          const isDark = document.documentElement.classList.contains('dark');
-          ctx.fillStyle = isDark ? '#12161e' : '#ffffff';
+          ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -434,13 +476,13 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
 
   return (
     <>
-      <figure
-        className={cn(
-          'my-8 rounded-[8px] overflow-hidden border border-[#232730]/30 dark:border-[#232730] bg-bright-white dark:bg-[#12161e] shadow-catalog-edge group',
-          !isSvg && 'max-w-[640px] mx-auto'
-        )}
-      >
-        <div className="w-full flex justify-center bg-bright-white dark:bg-[#12161e] p-0 overflow-hidden">
+      <figure className="my-8 w-full rounded-[8px] overflow-hidden border border-[#232730]/30 dark:border-[#232730] bg-bright-white dark:bg-[#12161e] shadow-catalog-edge group">
+        <div
+          className={cn(
+            'w-full flex justify-center p-0 overflow-hidden',
+            isSvg ? 'bg-bright-white' : 'bg-bright-white dark:bg-[#12161e]'
+          )}
+        >
           {isSvg && svgContent ? (
             <div
               className="w-full h-auto flex justify-center overflow-hidden [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-w-full [&>svg]:block"
@@ -450,7 +492,11 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
             <img
               src={src}
               alt={alt || 'Technical architectural diagram'}
-              className="w-full h-auto max-w-full object-contain block"
+              onClick={() => {
+                setZoom(1);
+                setIsFullscreen(true);
+              }}
+              className="w-full h-auto block cursor-zoom-in"
               loading="lazy"
             />
           )}
@@ -508,29 +554,31 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
                   <span className="material-symbols-outlined text-[13px]">{isPngDownloading ? 'hourglass_top' : 'image'}</span>
                   <span>{isPngDownloading ? '...' : 'PNG'}</span>
                 </button>
-
-                {/* Fullscreen Expand */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setZoom(1);
-                    setIsFullscreen(true);
-                  }}
-                  className="inline-flex items-center gap-1 px-1.5 py-1 rounded-[5px] text-[11px] font-mono border border-[#232730]/30 dark:border-[#232730] text-[#3e5199] dark:text-[#5568ad] hover:text-white hover:bg-[#3e5199] dark:hover:bg-[#1b2d70] transition-colors cursor-pointer"
-                  title="Fullscreen zoom view"
-                >
-                  <span className="material-symbols-outlined text-[14px]">fullscreen</span>
-                </button>
               </>
+            )}
+
+            {/* Fullscreen Expand (SVG + Raster Images) */}
+            {(Boolean(svgContent) || !isSvg) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setZoom(1);
+                  setIsFullscreen(true);
+                }}
+                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-[5px] text-[11px] font-mono border border-[#232730]/30 dark:border-[#232730] text-[#3e5199] dark:text-[#5568ad] hover:text-white hover:bg-[#3e5199] dark:hover:bg-[#1b2d70] transition-colors cursor-pointer"
+                title="Fullscreen zoom view"
+              >
+                <span className="material-symbols-outlined text-[14px]">fullscreen</span>
+              </button>
             )}
           </div>
         </figcaption>
       </figure>
 
       {/* Fullscreen Lightbox Modal */}
-      {isFullscreen && svgContent && (
+      {isFullscreen && (svgContent || !isSvg) && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#080b32]/95 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[9999] flex flex-col bg-[#080b32]/95 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
         >
@@ -577,62 +625,101 @@ export const DiagramFigure: React.FC<DiagramFigureProps> = ({ src, alt, title })
               <div className="h-4 w-px bg-[#333333] mx-1 hidden sm:block" />
 
               {/* Action Buttons in Modal */}
-              <button
-                type="button"
-                onClick={handleCopy}
-                className={cn(
-                  'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] transition-colors border',
-                  copied
-                    ? 'border-white bg-white text-black'
-                    : 'border-[#333333] text-[#a3a3a3] hover:text-white hover:bg-[#333333]'
-                )}
-              >
-                <span className="material-symbols-outlined text-[15px]">{copied ? 'check' : 'content_copy'}</span>
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadSvg}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] text-[#5568ad] hover:text-white hover:bg-[#3e5199] border border-[#232730] transition-colors"
-              >
-                <span className="material-symbols-outlined text-[15px]">file_download</span>
-                <span>SVG</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPng}
-                disabled={isPngDownloading}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] text-[#5568ad] hover:text-white hover:bg-[#3e5199] border border-[#232730] transition-colors"
-              >
-                <span className="material-symbols-outlined text-[15px]">image</span>
-                <span>PNG</span>
-              </button>
+              {isSvg && svgContent && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={cn(
+                      'hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] transition-colors border',
+                      copied
+                        ? 'border-white bg-white text-black'
+                        : 'border-[#333333] text-[#a3a3a3] hover:text-white hover:bg-[#333333]'
+                    )}
+                  >
+                    <span className="material-symbols-outlined text-[15px]">{copied ? 'check' : 'content_copy'}</span>
+                    <span>{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadSvg}
+                    className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] text-[#5568ad] hover:text-white hover:bg-[#3e5199] border border-[#232730] transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">file_download</span>
+                    <span>SVG</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPng}
+                    disabled={isPngDownloading}
+                    className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] font-mono text-[11.5px] text-[#5568ad] hover:text-white hover:bg-[#3e5199] border border-[#232730] transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">image</span>
+                    <span>PNG</span>
+                  </button>
+                </>
+              )}
 
               <div className="h-4 w-px bg-[#232730] mx-1" />
 
-              {/* Close Button */}
+              {/* Close / Restore Cross Button */}
               <button
                 type="button"
-                onClick={() => setIsFullscreen(false)}
-                className="p-1.5 rounded-[6px] text-white/70 hover:text-white hover:bg-[#111a4a] border border-[#232730] transition-colors"
-                title="Close (Esc)"
+                onClick={closeFullscreen}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] text-white bg-white/10 hover:bg-red-500/80 border border-white/25 transition-colors cursor-pointer font-mono text-[11.5px]"
+                title="Restore original size (Esc)"
+                aria-label="Close fullscreen view"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span className="hidden sm:inline">Esc</span>
               </button>
             </div>
           </div>
 
           {/* Modal Body */}
-          <div className="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8">
-            <div
-              style={{
-                transform: `scale(${zoom})`,
-                transformOrigin: 'center center',
-                transition: 'transform 0.12s ease-out',
-              }}
-              className="w-full max-w-5xl h-auto flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[82vh] [&>svg]:block"
-              dangerouslySetInnerHTML={{ __html: svgContent }}
-            />
+          <div
+            className="flex-1 overflow-auto flex p-4 sm:p-8"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeFullscreen();
+            }}
+          >
+            {isSvg && svgContent ? (
+              <div
+                style={{
+                  width: zoom === 1 ? 'min(1024px, 90vw)' : `${Math.round(zoom * 90)}vw`,
+                  maxWidth: zoom <= 1 ? '100%' : 'none',
+                }}
+                className={cn(
+                  'm-auto h-auto flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:block',
+                  zoom === 1 && '[&>svg]:max-h-[82vh]'
+                )}
+                dangerouslySetInnerHTML={{ __html: svgContent }}
+              />
+            ) : (
+              <div
+                style={
+                  zoom === 1
+                    ? undefined
+                    : {
+                        width: `${Math.round(zoom * 88)}vw`,
+                        maxWidth: 'none',
+                      }
+                }
+                className="m-auto flex items-center justify-center"
+              >
+                <img
+                  src={src}
+                  alt={alt || 'Technical architectural diagram'}
+                  className={cn(
+                    'rounded-[6px] shadow-2xl block',
+                    zoom === 1 ? 'max-w-full max-h-[85vh] w-auto h-auto object-contain' : 'w-full h-auto max-w-none'
+                  )}
+                />
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -898,7 +985,7 @@ const markdownComponents: Components = {
     const isTaskItem = className?.includes('task-list-item');
     if (isTaskItem) {
       return (
-        <li className="flex items-start gap-3 p-3.5 rounded-[8px] bg-[#ffffff] dark:bg-[#1a1a1a] border border-[#d9d9d9] dark:border-[#333333] text-[#161616] dark:text-[#e5e5e5] leading-relaxed my-2">
+        <li className="relative pl-10 pr-4 py-3.5 rounded-[8px] bg-[#ffffff] dark:bg-[#1a1a1a] border border-[#d9d9d9] dark:border-[#333333] text-[#161616] dark:text-[#e5e5e5] leading-relaxed my-2 [&>p]:inline [&>p]:my-0">
           {children}
         </li>
       );
@@ -908,7 +995,7 @@ const markdownComponents: Components = {
   input: ({ type, checked, disabled, ...props }) => {
     if (type === 'checkbox') {
       return (
-        <span className="material-symbols-outlined text-[18px] text-[#161616] dark:text-[#fafafa] shrink-0 mt-0.5 select-none">
+        <span className="material-symbols-outlined text-[18px] text-[#161616] dark:text-[#fafafa] select-none absolute left-3.5 top-[18px]">
           {checked ? 'check_circle' : 'radio_button_unchecked'}
         </span>
       );
@@ -1073,7 +1160,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
           return (
             <div
               key={idx}
-              className="my-8 rounded-[8px] border border-[#d9d9d9] dark:border-[#333333] bg-bright-white dark:bg-[#161616] p-0 flex justify-center shadow-catalog-edge overflow-hidden [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
+              className="my-8 rounded-[8px] border border-[#d9d9d9] dark:border-[#333333] bg-bright-white p-0 flex justify-center shadow-catalog-edge overflow-hidden [&>svg]:w-full [&>svg]:h-auto [&>svg]:block"
               dangerouslySetInnerHTML={{ __html: block.content }}
             />
           );

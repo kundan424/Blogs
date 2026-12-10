@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-grid-border: #334155;
+      --diag-grid-thin: #cbd5e1;
+      --diag-divider: #cbd5e1;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 18px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .axis-label { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--diag-text-sub); }
+    .axis-accent { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 800; fill: var(--diag-emerald); }
+    .cell-tag { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; fill: var(--diag-text-main); }
+    .cell-coord-dark { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 800; fill: var(--diag-header-title); }
+    .cell-coord-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 800; fill: #ffffff; }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: var(--diag-text-main); font-weight: 500; }
+    .mono-sub { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-text-main); font-weight: 500; }
+    .prose-note { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-text-sub); }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">SUDOKU SOLVER — 3×3 SUB-BOX MODULO ARITHMETIC &amp; BACKTRACK FLOW</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Check row, column, and the enclosing 3×3 box computed via rowStart = row - row % 3, colStart = col - col % 3.</text>
+  <line x1="32" y1="77" x2="888" y2="77" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== LEFT CARD ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="104" width="418" height="440" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <!-- Top-Centered Pill -->
+  <rect x="86" y="91" width="310" height="25" rx="12.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="108" text-anchor="middle" class="pill-title">A. Locating the Enclosing 3×3 Sub-Box for (7, 4)</text>
+
+  <!-- 9x9 Grid at x=138..372 (26px cells => 234x234), y=148..382 -->
+  <rect x="138" y="148" width="234" height="234" fill="var(--diag-card-bg)" stroke="var(--diag-grid-border)" stroke-width="1.8" />
+
+  <!-- Highlight Row 7 (y = 148 + 7*26 = 330) and Col 4 (x = 138 + 4*26 = 242) -->
+  <rect x="138" y="330" width="234" height="26" fill="var(--diag-mint-bg)" />
+  <rect x="242" y="148" width="26" height="234" fill="var(--diag-mint-bg)" />
+
+  <!-- Enclosing 3x3 sub-box (rows 6..8, cols 3..5 -> x=216..294, y=304..382) -->
+  <rect x="216" y="304" width="78" height="78" fill="var(--diag-mint-bg)" fill-opacity="0.55" />
+
+  <!-- Thin inner grid lines -->
+  <g stroke="var(--diag-grid-thin)" stroke-width="0.9">
+    <line x1="164" y1="148" x2="164" y2="382" />
+    <line x1="190" y1="148" x2="190" y2="382" />
+    <line x1="242" y1="148" x2="242" y2="382" />
+    <line x1="268" y1="148" x2="268" y2="382" />
+    <line x1="320" y1="148" x2="320" y2="382" />
+    <line x1="346" y1="148" x2="346" y2="382" />
+
+    <line x1="138" y1="174" x2="372" y2="174" />
+    <line x1="138" y1="200" x2="372" y2="200" />
+    <line x1="138" y1="252" x2="372" y2="252" />
+    <line x1="138" y1="278" x2="372" y2="278" />
+    <line x1="138" y1="330" x2="372" y2="330" />
+    <line x1="138" y1="356" x2="372" y2="356" />
+  </g>
+
+  <!-- Thick 3x3 sub-box dividers -->
+  <g stroke="var(--diag-grid-border)" stroke-width="1.8">
+    <line x1="216" y1="148" x2="216" y2="382" />
+    <line x1="294" y1="148" x2="294" y2="382" />
+    <line x1="138" y1="226" x2="372" y2="226" />
+    <line x1="138" y1="304" x2="372" y2="304" />
+  </g>
+
+  <!-- Active 3x3 Box Outline -->
+  <rect x="216" y="304" width="78" height="78" fill="none" stroke="var(--diag-emerald)" stroke-width="2.4" />
+
+  <!-- Corner Cell (6,3) & Target Cell (7,4) -->
+  <rect x="216" y="304" width="26" height="26" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  <text x="229" y="320" text-anchor="middle" class="cell-coord-dark">(6,3)</text>
+
+  <rect x="242" y="330" width="26" height="26" fill="var(--diag-emerald-strong)" />
+  <text x="255" y="346" text-anchor="middle" class="cell-coord-light">(7,4)</text>
+
+  <!-- Callout Badges with pointers -->
+  <rect x="42" y="274" width="76" height="22" rx="5" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="80" y="289" text-anchor="middle" class="cell-tag">Start Corner</text>
+  <path d="M 118 286 Q 168 286 212 312" fill="none" stroke="var(--diag-emerald)" stroke-width="1.2" marker-end="url(#arrowGreen)" />
+
+  <rect x="274" y="388" width="74" height="21" rx="5" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="311" y="402" text-anchor="middle" class="cell-tag">Target Cell</text>
+  <path d="M 274 398 L 258 359" fill="none" stroke="var(--diag-emerald)" stroke-width="1.2" marker-end="url(#arrowGreen)" />
+
+  <!-- Column Axis Labels (0..8) -->
+  <text x="151" y="140" text-anchor="middle" class="axis-label">0</text>
+  <text x="177" y="140" text-anchor="middle" class="axis-label">1</text>
+  <text x="203" y="140" text-anchor="middle" class="axis-label">2</text>
+  <text x="229" y="140" text-anchor="middle" class="axis-accent">3</text>
+  <text x="255" y="140" text-anchor="middle" class="axis-accent">4</text>
+  <text x="281" y="140" text-anchor="middle" class="axis-label">5</text>
+  <text x="307" y="140" text-anchor="middle" class="axis-label">6</text>
+  <text x="333" y="140" text-anchor="middle" class="axis-label">7</text>
+  <text x="359" y="140" text-anchor="middle" class="axis-label">8</text>
+
+  <!-- Row Axis Labels (0..8) -->
+  <text x="130" y="165" text-anchor="end" class="axis-label">0</text>
+  <text x="130" y="191" text-anchor="end" class="axis-label">1</text>
+  <text x="130" y="217" text-anchor="end" class="axis-label">2</text>
+  <text x="130" y="243" text-anchor="end" class="axis-label">3</text>
+  <text x="130" y="269" text-anchor="end" class="axis-label">4</text>
+  <text x="130" y="295" text-anchor="end" class="axis-label">5</text>
+  <text x="130" y="321" text-anchor="end" class="axis-accent">6</text>
+  <text x="130" y="347" text-anchor="end" class="axis-accent">7</text>
+  <text x="130" y="373" text-anchor="end" class="axis-label">8</text>
+
+  <!-- Formula Sub-Card -->
+  <rect x="56" y="426" width="370" height="98" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.3" />
+  <rect x="141" y="415" width="200" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="241" y="430" text-anchor="middle" class="pill-step">3×3 Sub-Box Corner Formula</text>
+
+  <text x="72" y="456" class="mono">sqrt = (int) Math.sqrt(board.length) = 3</text>
+  <text x="72" y="479" class="mono">For (7, 4): (7 - 7 % 3, 4 - 4 % 3) = (6, 3)</text>
+  <text x="72" y="502" class="mono">For (6, 8): (6 - 6 % 3, 8 - 8 % 3) = (6, 6)</text>
+
+  <!-- ==================== RIGHT CARD ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="104" width="418" height="440" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <!-- Top-Centered Pill -->
+  <rect x="527" y="91" width="304" height="25" rx="12.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="108" text-anchor="middle" class="pill-title">B. Argument-Free solve(int[][] board) Flow</text>
+
+  <!-- STEP 1 -->
+  <rect x="492" y="144" width="374" height="80" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="564" y="133" width="230" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="679" y="148" text-anchor="middle" class="pill-step">STEP 1: FIND NEXT EMPTY CELL (0)</text>
+  <text x="679" y="174" text-anchor="middle" class="mono">Scan board[i][j] == 0 → set (row, col), break</text>
+  <rect x="514" y="187" width="330" height="24" rx="5" fill="var(--diag-mint-deep)" />
+  <text x="679" y="203" text-anchor="middle" class="mono-sub">If none left (emptyLeft == true) → return true!</text>
+
+  <line x1="679" y1="224" x2="679" y2="242" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+
+  <!-- STEP 2 -->
+  <rect x="492" y="250" width="374" height="76" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="564" y="239" width="230" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="679" y="254" text-anchor="middle" class="pill-step">STEP 2: TRY CANDIDATES num = 1 .. 9</text>
+  <text x="679" y="281" text-anchor="middle" class="mono">if (isSafe(board, row, col, num)):</text>
+  <text x="679" y="302" text-anchor="middle" class="mono">board[row][col] = num;</text>
+
+  <line x1="679" y1="326" x2="679" y2="344" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+
+  <!-- STEP 3 -->
+  <rect x="492" y="352" width="374" height="60" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="574" y="341" width="210" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="679" y="356" text-anchor="middle" class="pill-step">STEP 3: RECURSE &amp; EARLY EXIT</text>
+  <text x="679" y="388" text-anchor="middle" class="mono">if (solve(board)) return true; // Solved!</text>
+
+  <line x1="679" y1="412" x2="679" y2="430" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+
+  <!-- STEP 4 -->
+  <rect x="492" y="438" width="374" height="86" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <rect x="569" y="427" width="220" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="679" y="442" text-anchor="middle" class="pill-step">STEP 4: BACKTRACK ON DEAD END</text>
+  <text x="679" y="468" text-anchor="middle" class="mono">else { board[row][col] = 0; } // Revert!</text>
+  <rect x="506" y="482" width="346" height="24" rx="5" fill="var(--diag-mint-deep)" />
+  <text x="679" y="498" text-anchor="middle" class="mono-sub">If 1..9 all fail → return false (triggers caller undo)</text>
+
+  <!-- ==================== BOTTOM BANNER ==================== -->
+  <rect x="32" y="568" width="856" height="62" rx="10" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.3" />
+  <rect x="48" y="556" width="244" height="23" rx="11.5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="170" y="572" text-anchor="middle" class="pill-step">COMPLEXITY &amp; LEETCODE #37 TIP</text>
+
+  <text x="48" y="605" class="prose-note">
+    Worst-case Time: <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700">O(9^(N²))</tspan> across empty cells (heavily pruned by <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">isSafe</tspan>)  |  Space: <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700">O(N²)</tspan>. On LeetCode #37 use <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">'.'</tspan> and <tspan font-family="'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">(char)(num + '0')</tspan>.
+  </text>
+</svg>

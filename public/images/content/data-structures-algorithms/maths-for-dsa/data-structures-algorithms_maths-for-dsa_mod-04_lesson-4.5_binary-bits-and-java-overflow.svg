@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.2px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.6px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.8px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-red { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-red); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="hero-title">BINARY BITS, 1 &lt;&lt; N POWERS, SIGN BIT &amp; JAVA INTEGER OVERFLOW</text>
+  <text x="460" y="58" text-anchor="middle" class="subtitle">Why 32-bit signed Java int peaks at 2&#179;&#185; - 1 (not 2&#179;&#178; - 1), how 1 &lt;&lt; 32 behaves in Java, and silent wraparound mechanics</text>
+  <line x1="32" y1="72" x2="888" y2="72" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP LEFT: 32-BIT SIGNED INT ANATOMY ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="90" width="468" height="260" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="92" y="79" width="348" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="266" y="94" text-anchor="middle" class="pill-title">A. 32-BIT JAVA INT BIT LAYOUT (TWO'S COMPLEMENT)</text>
+
+  <!-- Bit Boxes Diagram -->
+  <rect x="48" y="114" width="70" height="36" rx="5" fill="var(--diag-red-bg)" stroke="var(--diag-red)" stroke-width="1.4" />
+  <text x="83" y="130" text-anchor="middle" class="tag-red">Bit 31</text>
+  <text x="83" y="144" text-anchor="middle" class="box-sub">Sign Bit</text>
+
+  <rect x="124" y="114" width="360" height="36" rx="5" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="304" y="130" text-anchor="middle" class="tag-green">Bits 30 ... 0  (31 Magnitude / Value Bits)</text>
+  <text x="304" y="144" text-anchor="middle" class="box-sub">0 = Non-negative (0 .. 2&#179;&#185;-1)   |   1 = Negative (-2&#179;&#185; .. -1)</text>
+
+  <!-- Integer.MAX_VALUE row -->
+  <rect x="48" y="160" width="436" height="44" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="58" y="177" class="tag-green">MAX: 0 1111111 11111111 11111111 11111111</text>
+  <text x="58" y="195" class="mono-small">= (1L &lt;&lt; 31) - 1 = 2&#179;&#185; - 1 = +2,147,483,647 (Integer.MAX_VALUE)</text>
+
+  <!-- +1 Carry Overflow Arrow -->
+  <line x1="266" y1="204" x2="266" y2="226" stroke="var(--diag-red)" stroke-width="1.8" marker-end="url(#arrowRed)" />
+  <rect x="278" y="206" width="174" height="18" rx="4" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1" />
+  <text x="365" y="219" text-anchor="middle" class="tag-red">+ 1 carries into Sign Bit!</text>
+
+  <!-- Integer.MIN_VALUE row -->
+  <rect x="48" y="229" width="436" height="44" rx="6" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.2" />
+  <text x="58" y="246" class="tag-red">MIN: 1 0000000 00000000 00000000 00000000</text>
+  <text x="58" y="264" class="mono-small">= 1 &lt;&lt; 31 = -2&#179;&#185; = -2,147,483,648 (Integer.MIN_VALUE)</text>
+
+  <!-- Unsigned contrast -->
+  <rect x="48" y="282" width="436" height="56" rx="6" fill="#ffffff" stroke="#b8ddd3" stroke-width="1" />
+  <text x="58" y="299" class="pill-step">SIGNED vs. UNSIGNED CAPACITY (k BITS = 2&#7503; VALUES):</text>
+  <text x="58" y="315" class="box-sub">&#8226; 4 bits: 0000..1111 &#8594; 2&#8308; = 16 values (0..15 unsigned, or -8..+7 signed)</text>
+  <text x="58" y="331" class="box-sub">&#8226; Java has NO unsigned int keyword; use <tspan class="tag-green">long</tspan> or <tspan class="tag-green">Integer.toUnsignedLong()</tspan></text>
+
+  <!-- ==================== TOP RIGHT: 1 << N & JAVA SHIFT TRAP ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="514" y="90" width="374" height="260" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="556" y="79" width="290" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="701" y="94" text-anchor="middle" class="pill-title">B. 1 &lt;&lt; N POWERS OF 2 &amp; JAVA SHIFT RULES</text>
+
+  <!-- 1 << n Ladder -->
+  <rect x="528" y="112" width="346" height="106" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="540" y="129" class="pill-step">EXACT 2&#8319; IN O(1) WITHOUT Math.pow(2, n):</text>
+  <text x="540" y="147" class="mono-small">1 &lt;&lt; 0  =     1&#8322;  =  1   (2&#8304;)</text>
+  <text x="540" y="163" class="mono-small">1 &lt;&lt; 1  =    10&#8322;  =  2   (2&#185;)</text>
+  <text x="540" y="179" class="mono-small">1 &lt;&lt; 2  =   100&#8322;  =  4   (2&#178;)</text>
+  <text x="540" y="195" class="mono-small">1 &lt;&lt; 3  =  1000&#8322;  =  8   (2&#179;)</text>
+  <text x="540" y="211" class="mono-small">1 &lt;&lt; 4  = 10000&#8322;  = 16   (2&#8308;)</text>
+
+  <!-- Java shift & 31 trap -->
+  <rect x="528" y="226" width="346" height="112" rx="7" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.2" />
+  <rect x="538" y="235" width="136" height="16" rx="4" fill="var(--diag-red)" />
+  <text x="606" y="247" text-anchor="middle" class="mono-light">JAVA SHIFT GOTCHA</text>
+  <text x="538" y="267" class="mono-small">int a = 1 &lt;&lt; 32;        // == 1 &lt;&lt; (32 &amp; 31) = 1 !</text>
+  <text x="538" y="284" class="mono-small">long b = 1L &lt;&lt; 32;      // 4,294,967,296L (2&#179;&#178;)</text>
+  <text x="538" y="301" class="mono-small">int c = (int)(b - 1);   // 32 ones = -1 in int!</text>
+  <text x="538" y="321" class="box-sub">In Java, int shifts mask distance mod 32 (&amp; 0x1F); always</text>
+  <text x="538" y="333" class="box-sub">prefix <tspan class="tag-green">1L &lt;&lt; k</tspan> whenever k &#8805; 31 so long shifts mod 64 apply!</text>
+
+  <!-- ==================== BOTTOM PANEL: 5 JAVA OVERFLOW TRAPS & FIXES ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="370" width="856" height="262" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="276" y="359" width="368" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="374" text-anchor="middle" class="pill-title">C. SILENT INTEGER OVERFLOW IN JAVA — TRAPS &amp; SAFE FIXES</text>
+
+  <!-- Trap 1 -->
+  <rect x="46" y="392" width="406" height="58" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="58" y="409" class="pill-step">1. BINARY SEARCH MIDPOINT</text>
+  <text x="58" y="426" class="tag-red">BUG: int mid = (low + high) / 2;   // wraps &lt; 0 if sum &gt; 2&#179;&#185;-1</text>
+  <text x="58" y="442" class="tag-green">FIX: low + (high - low) / 2  OR  (low + high) &gt;&gt;&gt; 1</text>
+
+  <!-- Trap 2 -->
+  <rect x="468" y="392" width="406" height="58" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="480" y="409" class="pill-step">2. int * int BEFORE long ASSIGNMENT</text>
+  <text x="480" y="426" class="tag-red">BUG: long x = 100_000 * 100_000;   // overflows int FIRST!</text>
+  <text x="480" y="442" class="tag-green">FIX: long x = 100_000L * 100_000;  // widen BEFORE *</text>
+
+  <!-- Trap 3 -->
+  <rect x="46" y="458" width="406" height="58" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="58" y="475" class="pill-step">3. Math.abs(Integer.MIN_VALUE)</text>
+  <text x="58" y="492" class="tag-red">BUG: Math.abs(-2_147_483_648) == -2_147_483_648 (STILL NEG!)</text>
+  <text x="58" y="508" class="tag-green">FIX: Math.abs((long) x)  OR  use Math.absExact(x) (throws)</text>
+
+  <!-- Trap 4 -->
+  <rect x="468" y="458" width="406" height="58" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="480" y="475" class="pill-step">4. LONG FACTORIAL / COMBINATORICS</text>
+  <text x="480" y="492" class="tag-red">BUG: 21! wraps to -4.24&#215;10&#185;&#8312; in long (Long.MAX = 9.22&#215;10&#185;&#8312;)</text>
+  <text x="480" y="508" class="tag-green">FIX: Reduce % 1_000_000_007L at each step OR BigInteger</text>
+
+  <!-- Bottom Guard Strip -->
+  <rect x="46" y="526" width="828" height="92" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="60" y="546" class="pill-step">HOW TO CATCH OR PREVENT OVERFLOW IN PRODUCTION &amp; INTERVIEWS:</text>
+  <text x="60" y="565" class="mono-small">&#8226; Silent Check?   Java throws ZERO errors on +, -, *, &lt;&lt; overflow (circular wraparound mod 2&#179;&#178; / 2&#8310;&#8308;).</text>
+  <text x="60" y="583" class="mono-small">&#8226; Exact Guards:   Math.addExact(a, b) / Math.multiplyExact(a, b) throw ArithmeticException on overflow!</text>
+  <text x="60" y="601" class="mono-small">&#8226; Range Check:    Before multiplying a * b in int: check if (a &gt; Integer.MAX_VALUE / b) &#8594; Reverse Integer (#7).</text>
+</svg>

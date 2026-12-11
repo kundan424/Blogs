@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.2px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.6px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.8px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-red { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-red); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="hero-title">ITERATIVE BINARY EXPONENTIATION — BITWISE O(log b) TIME, O(1) SPACE</text>
+  <text x="460" y="58" text-anchor="middle" class="subtitle">Decompose exponent b into binary bits: multiply ans whenever bit 0 is 1, square base a at every step</text>
+  <line x1="32" y1="72" x2="888" y2="72" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP LEFT: BIT DECOMPOSITION 3^13 ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="90" width="404" height="304" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="74" y="79" width="320" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="234" y="94" text-anchor="middle" class="pill-title">A. WHY BINARY BITS OF b WORK: 3&#185;&#179;</text>
+
+  <rect x="48" y="112" width="372" height="44" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="130" class="mono">13&#8321;&#8320; = 1101&#8322; = 8 + 4 + 0 + 1</text>
+  <text x="60" y="147" class="tag-green">3&#185;&#179; = 3&#8312; &#215; 3&#8308; &#215; 3&#185;   (skip 3&#178; because bit 1 is 0!)</text>
+
+  <!-- 4 Bit Boxes -->
+  <rect x="48" y="166" width="86" height="62" rx="6" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="91" y="184" text-anchor="middle" class="tag-green">Bit 3 = 1</text>
+  <text x="91" y="201" text-anchor="middle" class="mono-small">weight 8</text>
+  <text x="91" y="218" text-anchor="middle" class="tag-green">TAKE 3&#8312;</text>
+
+  <rect x="143" y="166" width="86" height="62" rx="6" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="186" y="184" text-anchor="middle" class="tag-green">Bit 2 = 1</text>
+  <text x="186" y="201" text-anchor="middle" class="mono-small">weight 4</text>
+  <text x="186" y="218" text-anchor="middle" class="tag-green">TAKE 3&#8308;</text>
+
+  <rect x="238" y="166" width="86" height="62" rx="6" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.1" />
+  <text x="281" y="184" text-anchor="middle" class="tag-red">Bit 1 = 0</text>
+  <text x="281" y="201" text-anchor="middle" class="mono-small">weight 2</text>
+  <text x="281" y="218" text-anchor="middle" class="tag-red">SKIP 3&#178;</text>
+
+  <rect x="333" y="166" width="86" height="62" rx="6" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="376" y="184" text-anchor="middle" class="tag-green">Bit 0 = 1</text>
+  <text x="376" y="201" text-anchor="middle" class="mono-small">weight 1</text>
+  <text x="376" y="218" text-anchor="middle" class="tag-green">TAKE 3&#185;</text>
+
+  <!-- Loop intuition -->
+  <rect x="48" y="238" width="372" height="142" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="256" class="pill-step">HOW THE while (b &gt; 0) LOOP READS BITS RIGHT &#8594; LEFT:</text>
+  <text x="60" y="276" class="mono-small">1. Check LSB:  if ((b &amp; 1) == 1)  ans = (ans * a) % M;</text>
+  <text x="60" y="294" class="mono-small">2. Square base: a = (a * a) % M;  // 3&#185; &#8594; 3&#178; &#8594; 3&#8308; &#8594; 3&#8312;</text>
+  <text x="60" y="312" class="mono-small">3. Shift right: b &gt;&gt;= 1;          // drops checked bit</text>
+  <line x1="60" y1="324" x2="406" y2="324" stroke="var(--diag-divider)" stroke-width="1" />
+  <text x="60" y="343" class="tag-green">Space: O(1) (no call stack!)  |  Time: O(log&#8322; b)</text>
+  <text x="60" y="361" class="box-sub">Faster than recursion in CP &amp; production Java loops.</text>
+
+  <!-- ==================== TOP RIGHT: STEP-BY-STEP TRACE TABLE ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="450" y="90" width="438" height="304" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="512" y="79" width="314" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="669" y="94" text-anchor="middle" class="pill-title">B. DRY-RUN TRACE: binExpIter(3, 13)</text>
+
+  <!-- Table Header -->
+  <rect x="464" y="114" width="410" height="28" rx="5" fill="var(--diag-emerald)" />
+  <text x="476" y="132" class="mono-light">Step</text>
+  <text x="520" y="132" class="mono-light">b (bin)</text>
+  <text x="592" y="132" class="mono-light">b &amp; 1</text>
+  <text x="646" y="132" class="mono-light">ans after</text>
+  <text x="748" y="132" class="mono-light">a becomes</text>
+
+  <!-- Row 0 Init -->
+  <rect x="464" y="146" width="410" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" />
+  <text x="476" y="167" class="mono-small">Init</text>
+  <text x="520" y="167" class="mono-small">13 (1101)</text>
+  <text x="596" y="167" class="mono-small">-</text>
+  <text x="646" y="167" class="mono-small">1</text>
+  <text x="748" y="167" class="mono-small">3&#185; (= 3)</text>
+
+  <!-- Row 1 -->
+  <rect x="464" y="184" width="410" height="36" rx="4" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="0.9" />
+  <text x="476" y="206" class="mono-small">1</text>
+  <text x="520" y="206" class="mono-small">1101 (13)</text>
+  <text x="596" y="206" class="tag-green">1</text>
+  <text x="646" y="206" class="tag-green">1 &#215; 3&#185; = 3&#185;</text>
+  <text x="748" y="206" class="mono-small">3&#178; (= 9)</text>
+
+  <!-- Row 2 -->
+  <rect x="464" y="224" width="410" height="36" rx="4" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="0.9" />
+  <text x="476" y="246" class="mono-small">2</text>
+  <text x="520" y="246" class="mono-small"> 110 (6)</text>
+  <text x="596" y="246" class="tag-red">0</text>
+  <text x="646" y="246" class="tag-red">3&#185; (skip!)</text>
+  <text x="748" y="246" class="mono-small">3&#8308; (= 81)</text>
+
+  <!-- Row 3 -->
+  <rect x="464" y="264" width="410" height="36" rx="4" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="0.9" />
+  <text x="476" y="286" class="mono-small">3</text>
+  <text x="520" y="286" class="mono-small">  11 (3)</text>
+  <text x="596" y="286" class="tag-green">1</text>
+  <text x="646" y="286" class="tag-green">3&#185;&#215;3&#8308; = 3&#8309;</text>
+  <text x="748" y="286" class="mono-small">3&#8312; (= 6561)</text>
+
+  <!-- Row 4 -->
+  <rect x="464" y="304" width="410" height="36" rx="4" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="476" y="326" class="mono-small">4</text>
+  <text x="520" y="326" class="mono-small">   1 (1)</text>
+  <text x="596" y="326" class="tag-green">1</text>
+  <text x="646" y="326" class="tag-green">3&#8309;&#215;3&#8312; = 3&#185;&#179;</text>
+  <text x="748" y="326" class="mono-small">3&#185;&#8310; (b&#8594;0 stop)</text>
+
+  <rect x="464" y="346" width="410" height="34" rx="5" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="669" y="367" text-anchor="middle" class="tag-green">Final Output: ans = 3&#185;&#179; = 1,594,323  (only 4 iterations!)</text>
+
+  <!-- ==================== BOTTOM PANEL: JAVA CODE & NEXT LIMITS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="412" width="856" height="220" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="276" y="401" width="368" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="416" text-anchor="middle" class="pill-title">C. PRODUCTION JAVA CODE &amp; LARGE-CONSTRAINT PREVIEW</text>
+
+  <!-- Code Box -->
+  <rect x="48" y="432" width="494" height="184" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="62" y="452" class="mono-small">static final long M = 1_000_000_007L;</text>
+  <text x="62" y="472" class="mono-small">static long binExpIter(long a, long b) {</text>
+  <text x="62" y="490" class="mono-small">    long ans = 1L;</text>
+  <text x="62" y="508" class="mono-small">    a %= M;                  // Critical if a &gt;= M!</text>
+  <text x="62" y="526" class="mono-small">    while (b &gt; 0) {</text>
+  <text x="62" y="544" class="mono-small">        if ((b &amp; 1) == 1) ans = (ans * a) % M;</text>
+  <text x="62" y="562" class="mono-small">        a = (a * a) % M;</text>
+  <text x="62" y="580" class="mono-small">        b &gt;&gt;= 1;</text>
+  <text x="62" y="598" class="mono-small">    }</text>
+  <text x="62" y="611" class="mono-small">    return ans;</text>
+
+  <!-- Right box: 3 Edge Questions -->
+  <rect x="556" y="432" width="316" height="184" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="570" y="454" class="pill-step">WHAT IF INPUTS EXCEED 10&#8313;?</text>
+  <text x="570" y="476" class="tag-green">1. Huge base (a &#8804; 10&#185;&#8312;):</text>
+  <text x="570" y="492" class="box-sub">   a %= M before loop handles it immediately!</text>
+  <text x="570" y="514" class="tag-red">2. Huge modulo (M &#8804; 10&#185;&#8312;):</text>
+  <text x="570" y="530" class="box-sub">   (a * a) overflows long &#8594; Binary Multiply!</text>
+  <text x="570" y="552" class="tag-red">3. Huge exponent (b = c^d):</text>
+  <text x="570" y="568" class="box-sub">   Use Euler Totient / Fermat: b % (M - 1)!</text>
+  <text x="570" y="596" class="tag-green">Java Note: Use long (or 1L * ans * a) so</text>
+  <text x="570" y="610" class="box-sub">products up to 10&#185;&#8312; never wrap 32-bit int.</text>
+</svg>

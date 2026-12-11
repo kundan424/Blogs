@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.6px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-red { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-red); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="hero-title">MODULAR ARITHMETIC IN JAVA — PREVENTING OVERFLOW &amp; WHY M = 10&#8313; + 7</text>
+  <text x="460" y="58" text-anchor="middle" class="subtitle">Apply % M at every step so intermediate values stay inside Java int / long instead of wrapping negative at 21!</text>
+  <line x1="32" y1="72" x2="888" y2="72" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP LEFT: 4 MODULO FORMULAS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="90" width="460" height="268" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="102" y="79" width="320" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="262" y="94" text-anchor="middle" class="pill-title">A. THE 4 MODULAR ARITHMETIC RULES (JAVA)</text>
+
+  <!-- Rule 1: Addition -->
+  <rect x="46" y="110" width="432" height="44" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <rect x="54" y="118" width="66" height="16" rx="4" fill="var(--diag-emerald)" />
+  <text x="87" y="130" text-anchor="middle" class="mono-light">ADD (+)</text>
+  <text x="130" y="130" class="mono">(a + b) % M = ((a % M) + (b % M)) % M</text>
+  <text x="54" y="147" class="box-sub">Example: (a&#8320; + a&#8321; + a&#8322;) % M = ((a&#8320; + a&#8321;) % M + a&#8322; % M) % M</text>
+
+  <!-- Rule 2: Multiplication -->
+  <rect x="46" y="162" width="432" height="44" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <rect x="54" y="170" width="66" height="16" rx="4" fill="var(--diag-emerald)" />
+  <text x="87" y="182" text-anchor="middle" class="mono-light">MUL (*)</text>
+  <text x="130" y="182" class="mono">(a * b) % M = ((a % M) * (b % M)) % M</text>
+  <text x="54" y="199" class="box-sub">Use 64-bit long (1L * ...) before % M so products up to 10&#185;&#8312; never wrap!</text>
+
+  <!-- Rule 3: Subtraction -->
+  <rect x="46" y="214" width="432" height="72" rx="7" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.2" />
+  <rect x="54" y="222" width="66" height="16" rx="4" fill="var(--diag-red)" />
+  <text x="87" y="234" text-anchor="middle" class="mono-light">SUB (-)</text>
+  <text x="130" y="234" class="mono">((a % M) - (b % M) + M) % M</text>
+  <text x="54" y="253" class="box-sub">Why + M? In Java, (-3) % 47 == -3 (negative remainder!). Adding M</text>
+  <text x="54" y="269" class="box-sub">keeps it in [0, M-1], and mathematically (X + M) % M == (X % M + 0) % M.</text>
+
+  <!-- Rule 4: Division -->
+  <rect x="46" y="294" width="432" height="54" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <rect x="54" y="302" width="66" height="16" rx="4" fill="var(--diag-emerald-strong)" />
+  <text x="87" y="314" text-anchor="middle" class="mono-light">DIV (/)</text>
+  <text x="130" y="314" class="mono">(a / b) % M = ((a % M) * (b&#8315;&#185; % M)) % M</text>
+  <text x="54" y="334" class="box-sub">NOT (a%M / b%M)! Requires Modular Inverse b&#8315;&#185; (covered with Binary Exp.).</text>
+
+  <!-- ==================== TOP RIGHT: JAVA OVERFLOW vs MODULO ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="508" y="90" width="380" height="268" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="548" y="79" width="300" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="698" y="94" text-anchor="middle" class="pill-title">B. WHY % M AT EVERY STEP? (N! IN JAVA)</text>
+
+  <text x="524" y="122" class="box-sub">Java 64-bit signed <tspan class="tag-green">long</tspan> max = 9,223,372,036,758,079,999 (~9.22 &#215; 10&#185;&#8312;)</text>
+
+  <!-- 20! vs 21! comparison -->
+  <rect x="524" y="132" width="348" height="42" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="534" y="148" class="mono-small">20! = 2,432,902,008,176,640,000</text>
+  <text x="794" y="148" class="tag-green">FITS long</text>
+  <text x="534" y="165" class="mono-small">21! = 51,090,942,171,709,440,000</text>
+  <text x="786" y="165" class="tag-red">WRAPS NEG!</text>
+
+  <!-- Wrap note -->
+  <rect x="524" y="180" width="348" height="24" rx="5" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1" />
+  <text x="698" y="196" text-anchor="middle" class="mono-small">In Java, 21! silently overflows to -4,249,290,049,419,214,848</text>
+
+  <!-- Associative Trace 5! % 47 -->
+  <rect x="524" y="212" width="348" height="134" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="536" y="230" class="pill-step">STEP-BY-STEP TRACE: 5! % 47  (120 % 47 = 26)</text>
+  <text x="536" y="248" class="mono-small">i=1: fact = (1 * 1) % 47   = 1</text>
+  <text x="536" y="264" class="mono-small">i=2: fact = (1 * 2) % 47   = 2</text>
+  <text x="536" y="280" class="mono-small">i=3: fact = (2 * 3) % 47   = 6</text>
+  <text x="536" y="296" class="mono-small">i=4: fact = (6 * 4) % 47   = 24</text>
+  <text x="536" y="312" class="mono-small">i=5: fact = (24 * 5) % 47  = 120 % 47 = 26</text>
+  <text x="536" y="333" class="box-sub">fact NEVER exceeds 46 &#215; i &#8594; zero overflow even for 10&#8309;!</text>
+
+  <!-- ==================== BOTTOM PANEL: WHY M = 10^9 + 7 ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="378" width="856" height="252" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="275" y="367" width="370" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="382" text-anchor="middle" class="pill-title">C. WHY DO CONTESTS CHOOSE M = 10&#8313; + 7 (1,000,000,007)?</text>
+
+  <!-- Column 1: Reason 1 -->
+  <rect x="48" y="400" width="404" height="162" rx="8" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1.1" />
+  <rect x="60" y="410" width="110" height="18" rx="4" fill="var(--diag-emerald)" />
+  <text x="115" y="423" text-anchor="middle" class="mono-light">REASON #1</text>
+  <text x="180" y="423" class="pill-title">Close to 32-bit int Limit (10&#8313;)</text>
+
+  <text x="60" y="445" class="mono-small">Integer.MAX_VALUE = 2,147,483,647  (~2.14 &#215; 10&#8313;)</text>
+  <text x="60" y="463" class="mono-small">M = 1_000_000_007 = 1.000000007 &#215; 10&#8313;  (fits in int!)</text>
+
+  <rect x="60" y="476" width="380" height="74" rx="6" fill="#ffffff" stroke="#b8ddd3" stroke-width="1" />
+  <text x="72" y="494" class="tag-green">1. Final answer (% M) always fits inside Java int [0 .. 10&#8313;+6].</text>
+  <text x="72" y="512" class="tag-green">2. Sum of two reduced ints: &lt; 2 &#215; 10&#8313; + 14 &lt; 2.14 &#215; 10&#8313; (fits int).</text>
+  <text x="72" y="530" class="box-sub">3. Product of two reduced ints: &lt; 10&#185;&#8312; &#8594; fits safely in 64-bit <tspan class="tag-green">long</tspan>!</text>
+  <text x="72" y="544" class="box-sub">(If M were 10&#185;&#8312;, multiplying M &#215; M = 10&#179;&#8310; would overflow long!)</text>
+
+  <!-- Column 2: Reason 2 -->
+  <rect x="468" y="400" width="404" height="162" rx="8" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1.1" />
+  <rect x="480" y="410" width="110" height="18" rx="4" fill="var(--diag-emerald)" />
+  <text x="535" y="423" text-anchor="middle" class="mono-light">REASON #2</text>
+  <text x="600" y="423" class="pill-title">10&#8313; + 7 is a Prime Number</text>
+
+  <text x="480" y="445" class="mono-small">gcd(b, 10&#8313; + 7) = 1  for every b in [1 .. 10&#8313; + 6]</text>
+  <text x="480" y="463" class="box-sub">Every non-zero remainder has a guaranteed Multiplicative Inverse (b&#8315;&#185;)</text>
+
+  <rect x="480" y="476" width="380" height="74" rx="6" fill="#ffffff" stroke="#b8ddd3" stroke-width="1" />
+  <text x="492" y="494" class="tag-green">1. Enables exact modular division (a / b) % M via Fermat's Theorem.</text>
+  <text x="492" y="512" class="tag-green">2. Large enough to cover huge combinations (nCr % M) cleanly.</text>
+  <text x="492" y="530" class="box-sub">3. Other classic contest primes: 998,244,353 and 10&#8313; + 9 (same</text>
+  <text x="492" y="544" class="box-sub">   sweet spot: &lt; 2&#179;&#185;-1 so products fit 64-bit signed long).</text>
+
+  <!-- Bottom Java Takeaway Strip -->
+  <rect x="48" y="572" width="824" height="44" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="62" y="590" class="pill-step">JAVA GOLDEN RULE:</text>
+  <text x="192" y="590" class="mono-small">final long M = 1_000_000_007L;   // Store accumulators in long, cast/return int only AFTER % M!</text>
+  <text x="62" y="607" class="box-sub">Never write (a * b) % M with plain Java ints if a, b can reach 10&#8309;+ (overflows 2.14 &#215; 10&#8313; BEFORE % M runs). Cast 1L * a * b % M.</text>
+</svg>

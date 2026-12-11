@@ -234,6 +234,72 @@ export const dsaModules: LearningModule[] = [
         readTime: '40m read',
         topics: ['dsa', 'prime-numbers', 'sieve-of-eratosthenes', 'euclidean-algorithm', 'gcd-lcm', 'mathematics', 'java'],
       },
+      {
+        id: 'dsa-4-3',
+        number: '4.3',
+        title: 'Sieve Algorithm Deep Dive: Finding Primes Optimally & Answering Q Queries in O(1)',
+        description:
+          'Why O(sqrt(N)) trial division fails on Q <= 10^7 queries, complete 1..30 elimination trace & uncrossed-prime intuition, full Java Sieve precomputation with true-initialized isPrime[], O(N log N) vs. O(N log(log N)) proof, and setup for prime factorization & divisor variations.',
+        status: 'published',
+        noteSlug: 'sieve-algorithm-optimal-primes-and-queries',
+        readTime: '24m read',
+        topics: ['dsa', 'sieve-of-eratosthenes', 'prime-numbers', 'mathematics', 'competitive-programming', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-4-4',
+        number: '4.4',
+        title: 'Modular Arithmetic in Java: Why Contests Say Print Answer Modulo 10⁹ + 7',
+        description:
+          'Why 21! silently overflows Java long, the 4 modular arithmetic rules (+, *, -, and division via modular inverse), Java negative-remainder + M proof, step-by-step associative trace with M = 47, and why 10^9 + 7 fits int/long while remaining prime.',
+        status: 'published',
+        noteSlug: 'modular-arithmetic-and-modulo-1e9-plus-7-in-java',
+        readTime: '18m read',
+        topics: ['dsa', 'modular-arithmetic', 'modulo', '1e9-plus-7', 'overflow', 'java', 'competitive-programming'],
+      },
+      {
+        id: 'dsa-4-5',
+        number: '4.5',
+        title: 'Binary Bits, Signed Ranges & Integer Overflow in Java',
+        description:
+          'Why k bits give 2^k values, O(1) powers of 2 via 1L << n, why 32-bit signed Java int peaks at 2^31 - 1 instead of 2^32 - 1, Java shift-masking (1 << 32 == 1), and the 5 silent integer overflow traps with exact Math & BigInteger fixes.',
+        status: 'published',
+        noteSlug: 'binary-numbers-signed-ranges-and-overflow-in-java',
+        readTime: '22m read',
+        topics: ['dsa', 'binary', 'bit-manipulation', 'overflow', 'java', 'integers', 'twos-complement'],
+      },
+      {
+        id: 'dsa-4-6',
+        number: '4.6',
+        title: "GCD, LCM & Euclid's Algorithm in Java: Prime Exponents to O(log N) Recursion",
+        description:
+          'Why GCD takes min prime exponents and LCM takes max prime exponents, proving (a * b) / GCD = LCM, deriving Euclid long-division recursion gcd(b, a % b), auto-swap when a < b, O(log(min(a, b))) complexity, and array GCD & minimum fraction applications in Java.',
+        status: 'published',
+        noteSlug: 'gcd-lcm-euclid-algorithm-and-applications-in-java',
+        readTime: '18m read',
+        topics: ['dsa', 'euclidean-algorithm', 'gcd-lcm', 'mathematics', 'recursion', 'java', 'competitive-programming'],
+      },
+      {
+        id: 'dsa-4-7',
+        number: '4.7',
+        title: 'Binary Exponentiation in Java (Recursive): Computing aᵇ % M in O(log b)',
+        description:
+          'Why Java Math.pow() fails exact integer precision, Divide & Conquer exponentiation for even (2^16) and odd (3^13) powers, avoiding the 2-call O(b) recursion blunder, and overflow-safe 64-bit long + % M implementation.',
+        status: 'published',
+        noteSlug: 'binary-exponentiation-recursive-in-java',
+        readTime: '18m read',
+        topics: ['dsa', 'binary-exponentiation', 'divide-and-conquer', 'modular-arithmetic', 'recursion', 'java', 'competitive-programming'],
+      },
+      {
+        id: 'dsa-4-8',
+        number: '4.8',
+        title: 'Binary Exponentiation in Java (Iterative): Bitwise Powers in O(log b) & O(1) Space',
+        description:
+          'Why iterative binary exponentiation beats recursion, decomposing b into binary bits (3^13 via 1101_2), step-by-step dry-run table, Java long & 1L overflow safety, and previewing huge moduli (10^18) & exponent towers.',
+        status: 'published',
+        noteSlug: 'binary-exponentiation-iterative-in-java',
+        readTime: '16m read',
+        topics: ['dsa', 'binary-exponentiation', 'bit-manipulation', 'modular-arithmetic', 'java', 'competitive-programming'],
+      },
     ],
   },
 ];
@@ -247,6 +313,6 @@ export const dsaPath: LearningPath = {
   subjectSlug: 'data-structures-algorithms',
   icon: 'account_tree',
   level: 'Intermediate',
-  estimatedDuration: '4 Modules • 17 Lessons',
+  estimatedDuration: '4 Modules • 23 Lessons',
   modules: dsaModules,
 };

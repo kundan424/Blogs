@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+      --diag-cross-bg: #f1f5f9;
+      --diag-cross-text: #94a3b8;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.8px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #ffffff; font-weight: 700; }
+    .mono-cross { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diag-cross-text); text-decoration: line-through; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-emerald); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Centered Header -->
+  <text x="460" y="38" text-anchor="middle" class="hero-title">SIEVE OF ERATOSTHENES — 1..30 ELIMINATION TRACE &amp; Q-QUERY PRECOMPUTATION</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Cross out multiples of every uncrossed number: remaining uncrossed values are guaranteed prime, answering Q queries in O(1) each.</text>
+  <line x1="32" y1="76" x2="888" y2="76" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP CARD: 1..30 SIEVE GRID ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="102" width="856" height="278" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="200" y="89" width="520" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="105" text-anchor="middle" class="pill-title">A. Walkthrough on Numbers 1 to 30 (Green = Uncrossed Prime, Grey = Crossed)</text>
+
+  <!-- 10 cols x 3 rows grid (x=52..492, cell 41x32, gap 4) -->
+  <!-- Row 1: 1..10 -->
+  <rect x="52" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="72" y="149" text-anchor="middle" class="mono-cross">1</text>
+  <rect x="96" y="130" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="116" y="149" text-anchor="middle" class="mono-light">2</text>
+  <rect x="140" y="130" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="160" y="149" text-anchor="middle" class="mono-light">3</text>
+  <rect x="184" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="204" y="149" text-anchor="middle" class="mono-cross">4</text>
+  <rect x="228" y="130" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="248" y="149" text-anchor="middle" class="mono-light">5</text>
+  <rect x="272" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="292" y="149" text-anchor="middle" class="mono-cross">6</text>
+  <rect x="316" y="130" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="336" y="149" text-anchor="middle" class="mono-light">7</text>
+  <rect x="360" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="380" y="149" text-anchor="middle" class="mono-cross">8</text>
+  <rect x="404" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="424" y="149" text-anchor="middle" class="mono-cross">9</text>
+  <rect x="448" y="130" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="468" y="149" text-anchor="middle" class="mono-cross">10</text>
+
+  <!-- Row 2: 11..20 -->
+  <rect x="52" y="168" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="72" y="187" text-anchor="middle" class="mono-light">11</text>
+  <rect x="96" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="116" y="187" text-anchor="middle" class="mono-cross">12</text>
+  <rect x="140" y="168" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="160" y="187" text-anchor="middle" class="mono-light">13</text>
+  <rect x="184" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="204" y="187" text-anchor="middle" class="mono-cross">14</text>
+  <rect x="228" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="248" y="187" text-anchor="middle" class="mono-cross">15</text>
+  <rect x="272" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="292" y="187" text-anchor="middle" class="mono-cross">16</text>
+  <rect x="316" y="168" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="336" y="187" text-anchor="middle" class="mono-light">17</text>
+  <rect x="360" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="380" y="187" text-anchor="middle" class="mono-cross">18</text>
+  <rect x="404" y="168" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="424" y="187" text-anchor="middle" class="mono-light">19</text>
+  <rect x="448" y="168" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="468" y="187" text-anchor="middle" class="mono-cross">20</text>
+
+  <!-- Row 3: 21..30 -->
+  <rect x="52" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="72" y="225" text-anchor="middle" class="mono-cross">21</text>
+  <rect x="96" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="116" y="225" text-anchor="middle" class="mono-cross">22</text>
+  <rect x="140" y="206" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="160" y="225" text-anchor="middle" class="mono-light">23</text>
+  <rect x="184" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="204" y="225" text-anchor="middle" class="mono-cross">24</text>
+  <rect x="228" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="248" y="225" text-anchor="middle" class="mono-cross">25</text>
+  <rect x="272" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="292" y="225" text-anchor="middle" class="mono-cross">26</text>
+  <rect x="316" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="336" y="225" text-anchor="middle" class="mono-cross">27</text>
+  <rect x="360" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="380" y="225" text-anchor="middle" class="mono-cross">28</text>
+  <rect x="404" y="206" width="40" height="30" rx="5" fill="var(--diag-emerald-strong)" /><text x="424" y="225" text-anchor="middle" class="mono-light">29</text>
+  <rect x="448" y="206" width="40" height="30" rx="5" fill="var(--diag-cross-bg)" stroke="var(--diag-divider)" /><text x="468" y="225" text-anchor="middle" class="mono-cross">30</text>
+
+  <!-- Grid Footer Intuition -->
+  <rect x="52" y="250" width="436" height="114" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="66" y="270" class="pill-step">WHY AN UNCROSSED NUMBER IS GUARANTEED PRIME:</text>
+  <text x="66" y="290" class="box-sub">If a number X were NOT prime, some smaller factor &lt; X would</text>
+  <text x="66" y="308" class="box-sub">already have crossed out X as one of its multiples! Reaching X</text>
+  <text x="66" y="326" class="box-sub">uncrossed proves NO smaller divisor exists → X is prime.</text>
+  <text x="66" y="350" class="tag-green">Primes(1..30): 2, 3, 5, 7, 11, 13, 17, 19, 23, 29</text>
+
+  <!-- Right Panel: Elimination Log -->
+  <rect x="506" y="130" width="366" height="234" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="520" y="150" class="pill-step">STEP-BY-STEP MARKING (true = prime, false = crossed)</text>
+  <text x="520" y="172" class="mono-small">Init: isPrime[0..N-1] = true; isPrime[0]=isPrime[1]=false</text>
+  <text x="520" y="196" class="tag-green">• i = 2 (prime): cross 4, 6, 8, ..., 30 (all evens)</text>
+  <text x="520" y="218" class="tag-green">• i = 3 (prime): cross 9, 15, 21, 27  (6,12,18,24,30 already)</text>
+  <text x="520" y="240" class="mono-small">• i = 4 (crossed) → skip!  |  i = 5 (prime): cross 25</text>
+  <text x="520" y="262" class="mono-small">• i = 7 (prime): 14, 21, 28 already crossed</text>
+  <text x="520" y="284" class="mono-small">• i = 11 (22 crossed), 13 (26 crossed), 17, 19, 23, 29</text>
+  <rect x="520" y="302" width="338" height="48" rx="6" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="532" y="322" class="mono-small">Inner loop: for (int j = 2 * i; j &lt; N; j += i)</text>
+  <text x="532" y="340" class="tag-green">              isPrime[j] = false;</text>
+
+  <!-- ==================== BOTTOM LEFT: Q QUERIES MOTIVATION ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="406" width="418" height="224" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="64" y="393" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="241" y="409" text-anchor="middle" class="pill-title">B. Why Sieve Beats √N on Q Queries (Q ≤ 10⁷, N ≤ 10⁷)</text>
+
+  <rect x="48" y="428" width="386" height="86" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="447" class="pill-step">NAIVE PER-QUERY √N CHECK → TLE!</text>
+  <text x="62" y="467" class="mono-small">Time = O(Q × √N) = 10⁷ × √(10⁷) ≈ 3.16 × 10¹⁰ ops</text>
+  <text x="62" y="487" class="box-sub">Exceeds 1-second limit (~10⁷–10⁸ ops) by ~300x — fails!</text>
+
+  <rect x="48" y="526" width="386" height="88" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="62" y="545" class="pill-step">SIEVE PRECOMPUTATION + O(1) QUERIES → PASSES!</text>
+  <text x="62" y="565" class="tag-green">Precompute once: O(N log(log N))  |  Each query: O(1)!</text>
+  <text x="62" y="586" class="mono-small">Total = O(N log(log N) + Q) — lookup isPrime[num] directly</text>
+
+  <!-- ==================== BOTTOM RIGHT: COMPLEXITY WITH vs WITHOUT IF ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="406" width="418" height="224" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="502" y="393" width="354" height="24" rx="12" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="679" y="409" text-anchor="middle" class="pill-title">C. Complexity: O(N log N) vs. O(N log(log N))</text>
+
+  <rect x="486" y="428" width="386" height="86" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="447" class="pill-step">WITHOUT if (isPrime[i]) — ALL DIVISORS RUN</text>
+  <text x="500" y="467" class="mono-small">N/2 + N/3 + N/4 + N/5 + ... + N/N = N · Σ(1/i)</text>
+  <text x="500" y="489" class="mono-small">Harmonic series Σ(1/i) ≈ log N  ⇒  Total: O(N log N)</text>
+
+  <rect x="486" y="526" width="386" height="88" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <text x="500" y="545" class="pill-step">WITH if (isPrime[i]) — PRIMES ONLY RUN</text>
+  <text x="500" y="565" class="mono-small">N/2 + N/3 + N/5 + N/7 + N/11 + ... (skipped composites!)</text>
+  <text x="500" y="587" class="tag-green">Sum over primes ≈ log(log N)  ⇒  Total: O(N log(log N))</text>
+</svg>

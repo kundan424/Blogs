@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 650" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-emerald-strong: #155e4e;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+    }
+
+    .hero-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.4px; }
+    .subtitle { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; fill: var(--diag-header-sub); }
+    .pill-title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.2px; font-weight: 700; fill: var(--diag-header-title); }
+    .pill-step { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .box-sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.6px; fill: var(--diag-text-sub); }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; fill: var(--diag-text-main); font-weight: 600; }
+    .mono-light { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.8px; fill: #ffffff; font-weight: 700; }
+    .mono-small { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; fill: var(--diag-text-main); font-weight: 500; }
+    .tag-green { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-red { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.3px; font-weight: 700; fill: var(--diag-red); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="920" height="650" fill="var(--diag-canvas)" rx="12" />
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="hero-title">BINARY EXPONENTIATION (RECURSIVE) — O(log b) IN JAVA</text>
+  <text x="460" y="58" text-anchor="middle" class="subtitle">Why Math.pow() fails precision, splitting powers in half with Divide &amp; Conquer, and avoiding the 2-call O(b) blunder</text>
+  <line x1="32" y1="72" x2="888" y2="72" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- ==================== TOP LEFT: CALL TRACE 3^13 ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="90" width="440" height="306" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="92" y="79" width="320" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="252" y="94" text-anchor="middle" class="pill-title">A. SINGLE-CHAIN RECURSION TRACE: 3&#185;&#179;</text>
+
+  <text x="48" y="120" class="box-sub">Store <tspan class="tag-green">res = f(a, b / 2)</tspan> once! (5 calls instead of 13 multiplications)</text>
+
+  <!-- Step boxes -->
+  <rect x="48" y="130" width="408" height="38" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="147" class="mono">f(3, 13)</text>
+  <text x="148" y="147" class="tag-red">b=13 ODD  &#8594;  3 &#215; res &#215; res</text>
+  <text x="60" y="162" class="mono-small">calls f(3, 6) &#8594; returns 3 &#215; 729 &#215; 729 = 1,594,323</text>
+
+  <line x1="252" y1="168" x2="252" y2="180" stroke="var(--diag-emerald)" stroke-width="1.4" marker-end="url(#arrowGreen)" />
+
+  <rect x="48" y="182" width="408" height="38" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="199" class="mono">f(3, 6)</text>
+  <text x="148" y="199" class="tag-green">b=6 EVEN  &#8594;  res &#215; res</text>
+  <text x="60" y="214" class="mono-small">calls f(3, 3) &#8594; returns 27 &#215; 27 = 729</text>
+
+  <line x1="252" y1="220" x2="252" y2="232" stroke="var(--diag-emerald)" stroke-width="1.4" marker-end="url(#arrowGreen)" />
+
+  <rect x="48" y="234" width="408" height="38" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="251" class="mono">f(3, 3)</text>
+  <text x="148" y="251" class="tag-red">b=3 ODD   &#8594;  3 &#215; res &#215; res</text>
+  <text x="60" y="266" class="mono-small">calls f(3, 1) &#8594; returns 3 &#215; 3 &#215; 3 = 27</text>
+
+  <line x1="252" y1="272" x2="252" y2="284" stroke="var(--diag-emerald)" stroke-width="1.4" marker-end="url(#arrowGreen)" />
+
+  <rect x="48" y="286" width="408" height="38" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="60" y="303" class="mono">f(3, 1)</text>
+  <text x="148" y="303" class="tag-red">b=1 ODD   &#8594;  3 &#215; res &#215; res</text>
+  <text x="60" y="318" class="mono-small">calls f(3, 0) &#8594; returns 3 &#215; 1 &#215; 1 = 3</text>
+
+  <line x1="252" y1="324" x2="252" y2="336" stroke="var(--diag-emerald)" stroke-width="1.4" marker-end="url(#arrowGreen)" />
+
+  <rect x="48" y="338" width="408" height="44" rx="6" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="60" y="357" class="tag-green">Base Case: f(3, 0) &#8594; b == 0, return 1L!</text>
+  <text x="60" y="373" class="box-sub">Every recursive frame halves b (b &gt;&gt;= 1) &#8594; exact O(log&#8322; b) depth.</text>
+
+  <!-- ==================== TOP RIGHT: BLUNDER vs SAFE JAVA ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="488" y="90" width="400" height="306" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="532" y="79" width="312" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="688" y="94" text-anchor="middle" class="pill-title">B. COMPLEXITY &amp; JAVA OVERFLOW TRAPS</text>
+
+  <!-- Trap 1: Math.pow -->
+  <rect x="502" y="112" width="372" height="72" rx="7" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.1" />
+  <rect x="512" y="120" width="150" height="16" rx="4" fill="var(--diag-red)" />
+  <text x="587" y="132" text-anchor="middle" class="mono-light">WHY NOT Math.pow()?</text>
+  <text x="512" y="152" class="mono-small">double Math.pow(double a, double b)</text>
+  <text x="512" y="169" class="box-sub">53-bit mantissa loses exact integer digits &gt; 2&#8309;&#179; (~9&#215;10&#185;&#8309;) &amp; has no % M!</text>
+
+  <!-- Trap 2: 2 recursive calls -->
+  <rect x="502" y="192" width="372" height="84" rx="7" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.1" />
+  <rect x="512" y="200" width="182" height="16" rx="4" fill="var(--diag-red)" />
+  <text x="603" y="212" text-anchor="middle" class="mono-light">DON'T CALL RECURSION TWICE!</text>
+  <text x="512" y="232" class="tag-red">BAD:  return f(a, b/2) * f(a, b/2);  // O(b) tree!</text>
+  <text x="512" y="249" class="tag-green">GOOD: long res = f(a, b/2);          // O(log b)!</text>
+  <text x="512" y="266" class="box-sub">Calling twice spawns 2^(log&#8322; b) = b calls, erasing the speedup!</text>
+
+  <!-- Trap 3: Modulo & 1L -->
+  <rect x="502" y="284" width="372" height="98" rx="7" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.1" />
+  <rect x="512" y="292" width="194" height="16" rx="4" fill="var(--diag-emerald)" />
+  <text x="609" y="304" text-anchor="middle" class="mono-light">JAVA 64-BIT LONG &amp; % M</text>
+  <text x="512" y="324" class="mono-small">long sq = (res * res) % M;   // &lt; 10&#185;&#8312; fits long!</text>
+  <text x="512" y="341" class="mono-small">if ((b &amp; 1) == 1) return (a * sq) % M;</text>
+  <text x="512" y="361" class="box-sub">Always % M after <tspan class="tag-green">res * res</tspan> BEFORE multiplying by a! Otherwise</text>
+  <text x="512" y="374" class="box-sub">a &#215; res &#215; res can hit 10&#178;&#8311; and overflow Java long (9.22 &#215; 10&#185;&#8312;)!</text>
+
+  <!-- ==================== BOTTOM PANEL: COMPLETE JAVA METHOD & SUMMARY ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="414" width="856" height="218" rx="10" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.5" />
+  </g>
+  <rect x="276" y="403" width="368" height="22" rx="11" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="460" y="418" text-anchor="middle" class="pill-title">C. PRODUCTION JAVA IMPLEMENTATION (MODULAR RECURSIVE)</text>
+
+  <!-- Code Box -->
+  <rect x="48" y="434" width="520" height="180" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="62" y="454" class="mono-small">static final long M = 1_000_000_007L;</text>
+  <text x="62" y="474" class="mono-small">static long binExpRecur(long a, long b) {</text>
+  <text x="62" y="492" class="mono-small">    if (b == 0) return 1L;</text>
+  <text x="62" y="510" class="mono-small">    a %= M;  // Safe if base a &gt;= M</text>
+  <text x="62" y="528" class="mono-small">    long res = binExpRecur(a, b / 2);</text>
+  <text x="62" y="546" class="mono-small">    long sq = (res * res) % M;</text>
+  <text x="62" y="564" class="mono-small">    if ((b &amp; 1) == 1) return (a * sq) % M;</text>
+  <text x="62" y="582" class="mono-small">    return sq;</text>
+  <text x="62" y="600" class="mono-small">}</text>
+
+  <!-- Complexity comparison right box -->
+  <rect x="584" y="434" width="288" height="180" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="598" y="456" class="pill-step">NAIVE vs. BINARY EXP (b = 10&#185;&#8312;)</text>
+  <text x="598" y="478" class="tag-red">Naive O(b): ~10&#185;&#8312; ops (TLE!)</text>
+  <text x="598" y="498" class="tag-green">Binary O(log&#8322; b): ~60 calls!</text>
+  <line x1="598" y1="510" x2="856" y2="510" stroke="var(--diag-divider)" stroke-width="1" />
+  <text x="598" y="530" class="box-sub">&#8226; Time Complexity: <tspan class="tag-green">O(log b)</tspan></text>
+  <text x="598" y="548" class="box-sub">&#8226; Stack Space: <tspan class="tag-green">O(log b)</tspan></text>
+  <text x="598" y="566" class="box-sub">&#8226; Powers Fermat Modular Inverse:</text>
+  <text x="598" y="584" class="mono-small">  b&#8315;&#185; &#8801; binExpRecur(b, M - 2)</text>
+  <text x="598" y="602" class="box-sub">  (Next: O(1)-space Iterative method!)</text>
+</svg>

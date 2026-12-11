@@ -284,3 +284,4 @@ Multiplying `a * b` first can overflow a 32-bit `int` (or 64-bit `long`) even wh
 - [ ] Run `sqrtBinarySearch(40, 3)` and `sqrtNewton(40)` side by side and compare iteration counts.
 - [ ] Implement `factorsSorted(36)` and confirm `[1, 2, 3, 4, 6, 9, 12, 18, 36]` prints with `6` appearing once.
 - [ ] Solve the Die Hard `3L & 5L → 4L` puzzle mathematically using `gcd(3, 5) = 1` and trace `gcd(105, 224)`.
+- [ ] **Up Next:** Continue to [Lesson 4.3: Sieve Algorithm Deep Dive — Finding Primes Optimally & Answering Q Queries in O(1)](/notes/sieve-algorithm-optimal-primes-and-queries).

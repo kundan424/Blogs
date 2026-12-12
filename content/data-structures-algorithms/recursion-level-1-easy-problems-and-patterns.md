@@ -102,7 +102,9 @@ public class Nto1 {
 }
 ```
 
-![Work Before vs. After Recursive Call and the n-- Trap](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.2_stack-unwinding-vs-building.jpg)
+![Pre-Call Work vs. Post-Call Stack Unwinding](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.2_stack-building-vs-unwinding.svg)
+
+![The fun(n--) Infinite Recursion Trap vs. fun(--n)](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.2_n-minus-minus-trap.svg)
 
 ### Complete Dry Run: `funRev(5)`
 
@@ -429,7 +431,7 @@ public class CountZeros {
 }
 ```
 
-![Helper Function Pattern: Passing State Down and Propagating Base Result Up](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.2_helper-value-propagation.jpg)
+![Helper Function Pattern: Passing State Down and Propagating Base Result Up](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.2_helper-value-propagation.svg)
 
 ### Complete Dry Run: `count(30204)`
 

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec-title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .body-text { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .mono-sm { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #334155; }
+    .badge { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+  </style>
+
+  <rect width="920" height="500" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="36" class="title">RECURSIVE RANGE NARROWING (left, right) &amp; MUTABLE int[] index CURSOR</text>
+  <text x="32" y="56" class="subtitle">How (left, right) bounds shrink without copying arrays, and why int[] index = {0} fixes Java's pass-by-value bug.</text>
+  <line x1="32" y1="68" x2="888" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Left Panel: Range Narrowing Trace -->
+  <rect x="32" y="84" width="526" height="392" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="48" y="108" class="sec-title">1. IN-ORDER RANGE NARROWING TRACE: helper(L, R)</text>
+  <line x1="48" y1="118" x2="542" y2="118" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- Root Box -->
+  <rect x="190" y="130" width="210" height="44" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.5" />
+  <text x="295" y="149" text-anchor="middle" class="mono">node 1  |  range (0, 8)</text>
+  <text x="295" y="165" text-anchor="middle" class="mono-sm">idx = map.get(1) = 5</text>
+
+  <!-- Arrows from Root -->
+  <line x1="245" y1="174" x2="170" y2="206" stroke="#1b6b59" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+  <line x1="345" y1="174" x2="435" y2="206" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrowAmber)" />
+
+  <!-- Node 2 & Node 3 -->
+  <rect x="65" y="210" width="205" height="44" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.4" />
+  <text x="167" y="229" text-anchor="middle" class="mono">node 2  |  range (0, 4)</text>
+  <text x="167" y="245" text-anchor="middle" class="mono-sm">idx = map.get(2) = 3</text>
+
+  <rect x="345" y="210" width="195" height="44" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.4" />
+  <text x="442" y="229" text-anchor="middle" class="mono">node 3  |  range (6, 8)</text>
+  <text x="442" y="245" text-anchor="middle" class="mono-sm">idx = map.get(3) = 7</text>
+
+  <!-- Arrows from Node 2 -->
+  <line x1="125" y1="254" x2="102" y2="286" stroke="#1b6b59" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <line x1="210" y1="254" x2="248" y2="286" stroke="#1b6b59" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+
+  <!-- Node 4 & Node 5 -->
+  <rect x="48" y="290" width="142" height="44" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.3" />
+  <text x="119" y="309" text-anchor="middle" class="mono">node 4 (0, 2)</text>
+  <text x="119" y="325" text-anchor="middle" class="mono-sm">idx = 1</text>
+
+  <rect x="200" y="290" width="130" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="265" y="309" text-anchor="middle" class="mono">node 5 (4, 4)</text>
+  <text x="265" y="325" text-anchor="middle" class="badge" fill="#167e6c">L == R → leaf!</text>
+
+  <!-- Node 6 & Node 7 -->
+  <line x1="405" y1="254" x2="392" y2="286" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <line x1="480" y1="254" x2="492" y2="286" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+
+  <rect x="345" y="290" width="94" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="392" y="309" text-anchor="middle" class="mono">6 (6, 6)</text>
+  <text x="392" y="325" text-anchor="middle" class="badge" fill="#167e6c">L == R</text>
+
+  <rect x="446" y="290" width="94" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="493" y="309" text-anchor="middle" class="mono">7 (8, 8)</text>
+  <text x="493" y="325" text-anchor="middle" class="badge" fill="#167e6c">L == R</text>
+
+  <!-- Node 8 & Node 9 -->
+  <line x1="90" y1="334" x2="90" y2="366" stroke="#1b6b59" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <line x1="150" y1="334" x2="195" y2="366" stroke="#1b6b59" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+
+  <rect x="48" y="370" width="118" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="107" y="389" text-anchor="middle" class="mono">node 8 (0, 0)</text>
+  <text x="107" y="405" text-anchor="middle" class="badge" fill="#167e6c">L == R → leaf!</text>
+
+  <rect x="176" y="370" width="118" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="235" y="389" text-anchor="middle" class="mono">node 9 (2, 2)</text>
+  <text x="235" y="405" text-anchor="middle" class="badge" fill="#167e6c">L == R → leaf!</text>
+
+  <!-- Base condition summary -->
+  <rect x="48" y="426" width="492" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="448" class="mono-sm">if (left &gt; right) return null;  // Empty child (e.g. skewed node)</text>
+
+  <!-- Right Panel: Java int[] index vs primitive int -->
+  <rect x="574" y="84" width="314" height="392" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="590" y="108" class="sec-title">2. WHY int[] index = {0} IN JAVA?</text>
+  <line x1="590" y1="118" x2="872" y2="118" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- Bug Card -->
+  <rect x="590" y="132" width="282" height="148" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="604" y="152" class="badge" fill="#dc2626">BUG 1: Primitive int index</text>
+  <text x="604" y="172" class="body-text">Java passes primitives by VALUE.</text>
+  <text x="604" y="190" class="body-text">When left subtree increments index,</text>
+  <text x="604" y="206" class="body-text">the parent frame still holds old index!</text>
+  <text x="604" y="228" class="badge" fill="#dc2626">BUG 2: static int index</text>
+  <text x="604" y="246" class="body-text">Shared across LeetCode test cases →</text>
+  <text x="604" y="262" class="mono-sm" fill="#b91c1c">ArrayIndexOutOfBoundsException</text>
+
+  <!-- Fix Card -->
+  <rect x="590" y="294" width="282" height="168" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" />
+  <text x="604" y="314" class="badge" fill="#167e6c">FIX: int[] index = {0} (Heap Box)</text>
+  <text x="604" y="336" class="mono-sm">int current = preOrder[index[0]];</text>
+  <text x="604" y="354" class="mono-sm">index[0]++;</text>
+  <text x="604" y="376" class="body-text">• Every stack frame shares the same</text>
+  <text x="614" y="392" class="body-text">1-element array on the Heap.</text>
+  <text x="604" y="412" class="body-text">• Created fresh inside buildTree(),</text>
+  <text x="614" y="428" class="body-text">so multiple test cases stay isolated.</text>
+  <text x="604" y="448" class="mono-sm" fill="#14453a">Result: Clean O(N) single pass!</text>
+</svg>

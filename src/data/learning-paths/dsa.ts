@@ -200,6 +200,61 @@ export const dsaModules: LearningModule[] = [
         readTime: '34m read',
         topics: ['dsa', 'avl-tree', 'self-balancing-bst', 'binary-search-tree', 'binary-trees', 'recursion', 'java'],
       },
+      {
+        id: 'dsa-3-3',
+        number: '3.3',
+        title: 'Segment Trees Deep Dive: Range Queries & O(log N) Updates in Java',
+        description:
+          'Why naive O(N) range scans fail dynamic update workloads, building a Full Binary Segment Tree in O(N), the 3 query overlap cases with full dry runs of query(2, 6) and update(3, 14), complete SegmentTree.java implementation, and adapting for Range Max/Min/Product.',
+        status: 'published',
+        noteSlug: 'segment-trees-range-queries-and-updates',
+        readTime: '28m read',
+        topics: ['dsa', 'segment-tree', 'binary-trees', 'range-queries', 'recursion', 'data-structures', 'java'],
+      },
+      {
+        id: 'dsa-3-4',
+        number: '3.4',
+        title: 'Binary Tree Interview Patterns: Master BFS & DFS to Solve FAANG Questions',
+        description:
+          'Stop memorizing isolated tree solutions: master repeatable BFS (Queue, Deque Zigzag, O(1) Next Right Pointers, Symmetric), DFS (Diameter, Invert, O(1) Flatten, BST Bounds, LCA, Kth Smallest, Build Tree, Serialize/Deserialize, Path Sums I–III, Max Path Sum), and Explicit Stack DFS across 25 interview problems in Java.',
+        status: 'published',
+        noteSlug: 'binary-trees-bfs-dfs-interview-patterns',
+        readTime: '60m read',
+        topics: ['dsa', 'binary-trees', 'binary-search-tree', 'tree-traversal', 'bfs', 'dfs', 'interview-questions', 'java'],
+      },
+      {
+        id: 'dsa-3-5',
+        number: '3.5',
+        title: 'Construct Binary Tree from Preorder & Inorder Traversal (O(N) HashMap Optimization)',
+        description:
+          'Level up from O(N²) array slicing to an O(N) single-pass tree reconstruction: combine Pre-Order root selection, In-Order partitioning via a HashMap<Integer, Integer>, (left, right) range pointers, and Java\'s int[] index = {0} cursor pattern for LeetCode #105.',
+        status: 'published',
+        noteSlug: 'construct-binary-tree-preorder-inorder-hashmap',
+        readTime: '18m read',
+        topics: ['dsa', 'binary-trees', 'hashmap', 'tree-traversal', 'recursion', 'interview-questions', 'java'],
+      },
+      {
+        id: 'dsa-3-6',
+        number: '3.6',
+        title: 'Vertical Order Traversal of a Binary Tree (Google Interview Question — O(N) BFS + HashMap)',
+        description:
+          'Why this "Hard"-labeled Google interview question is actually straightforward: assign (col - 1, col + 1) coordinates via BFS Queue<Map.Entry>, group nodes in a HashMap, and collect columns with min/max bounds in O(N) time.',
+        status: 'published',
+        noteSlug: 'vertical-order-traversal-binary-tree',
+        readTime: '16m read',
+        topics: ['dsa', 'binary-trees', 'bfs', 'hashmap', 'interview-questions', 'java'],
+      },
+      {
+        id: 'dsa-3-7',
+        number: '3.7',
+        title: 'Word Ladder (Google Phone Screen — Shortest Transformation via Level-Order BFS)',
+        description:
+          'Why LeetCode #127 ("Hard") is actually a clean Level-Order BFS template: model 1-letter word mutations as an implicit tree, probe a..z per character slot, prevent cycles with a HashSet, and return the shortest sequence length.',
+        status: 'published',
+        noteSlug: 'word-ladder-bfs-shortest-transformation',
+        readTime: '16m read',
+        topics: ['dsa', 'bfs', 'hashmap', 'strings', 'interview-questions', 'java'],
+      },
     ],
   },
   // -----------------------------------------------------------------------
@@ -302,6 +357,29 @@ export const dsaModules: LearningModule[] = [
       },
     ],
   },
+  // -----------------------------------------------------------------------
+  // Module 05 — Sorting
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-05',
+    number: '05',
+    title: 'Sorting',
+    description:
+      'Master O(N) & O(N log N) sorting patterns for coding interviews: Cyclic Sort for [1..N] / [0..N] range problems and FAANG array-index invariants.',
+    lessons: [
+      {
+        id: 'dsa-5-1',
+        number: '5.1',
+        title: 'Cyclic Sort Deep Dive: Sort in O(N) & Solve 6 Amazon, Google & Microsoft Questions (Including LeetCode Hard)',
+        description:
+          'Master the Cyclic Sort pattern: whenever numbers fall in range [1..N] or [0..N], sort in-place in O(N) time and O(1) space—then solve Missing Number, Find All Missing, Find Duplicate, All Duplicates, Set Mismatch, and First Missing Positive (LC #41 Hard) with the same 6-line core.',
+        status: 'published',
+        noteSlug: 'cyclic-sort-and-faang-interview-patterns',
+        readTime: '32m read',
+        topics: ['dsa', 'sorting', 'cyclic-sort', 'arrays', 'interview-questions', 'java'],
+      },
+    ],
+  },
 ];
 
 export const dsaPath: LearningPath = {
@@ -313,6 +391,6 @@ export const dsaPath: LearningPath = {
   subjectSlug: 'data-structures-algorithms',
   icon: 'account_tree',
   level: 'Intermediate',
-  estimatedDuration: '4 Modules • 23 Lessons',
+  estimatedDuration: '5 Modules • 29 Lessons',
   modules: dsaModules,
 };

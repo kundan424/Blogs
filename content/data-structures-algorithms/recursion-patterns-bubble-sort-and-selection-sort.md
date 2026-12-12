@@ -128,7 +128,9 @@ In `triangle2(4, 0)`:
 
 Notice a subtle detail visible when you run `triangle2` in a debugger: because `(1,1)` pops **before** `(1,0)`, the newline runs right *before* each row's stars—so a leading blank line prints first, followed by `*`, `* *`, `* * *`, and `* * * *`!
 
-![Pattern Grid (r, c) Mapping to Bubble Sort Recursion](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.4_pattern-grid-and-bubble-sort.jpg)
+![Pattern Grid (r, c) Recursion: Inverted vs. Upright Triangle](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.4_pattern-grid-recursion.svg)
+
+![Bubble Sort with Recursion Using the (r, c) Grid](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.4_bubble-sort-recursion.svg)
 
 ---
 
@@ -247,7 +249,7 @@ public class SelectionSort {
 }
 ```
 
-![Selection Sort with Recursion: Tracking max Index Across Arguments](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.4_selection-sort-max-tracking.jpg)
+![Selection Sort with Recursion: Tracking max Index Across Arguments](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.4_selection-sort-max-tracking.svg)
 
 ### Complete Dry Run: `selection({4, 3, 2, 8, 1}, 5, 0, 0)`
 

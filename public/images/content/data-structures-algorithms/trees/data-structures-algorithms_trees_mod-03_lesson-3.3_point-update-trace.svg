@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #d1fae5;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #64748b;
+      --diag-emerald: #1b6b59;
+      --diag-divider: #cbd5e1;
+    }
+    .title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: var(--diag-header-sub); }
+    .range { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-text-main); }
+    .val-new { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-emerald); }
+    .val-old { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 500; fill: var(--diag-text-sub); }
+    .note { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #334155; }
+  </style>
+
+  <rect width="900" height="480" fill="var(--diag-canvas)" rx="12" />
+
+  <text x="450" y="34" text-anchor="middle" class="title">DRY RUN: update(index = 3, value = 14) IN O(log N)</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Index 3 lies on exactly ONE node per level (green). Out-of-range siblings (gray) return unchanged.</text>
+  <line x1="28" y1="68" x2="872" y2="68" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- Edges Level 0 -> 1 -->
+  <line x1="415" y1="138" x2="231.5" y2="170" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <line x1="485" y1="138" x2="667.5" y2="170" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arrowGray)" />
+
+  <!-- Edges Level 1 -> 2 -->
+  <line x1="205" y1="220" x2="122.5" y2="252" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arrowGray)" />
+  <line x1="258" y1="220" x2="340.5" y2="252" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <!-- Edges Level 2 -> 3 -->
+  <line x1="320" y1="302" x2="286" y2="336" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arrowGray)" />
+  <line x1="361" y1="302" x2="395" y2="336" stroke="var(--diag-emerald)" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <!-- Level 0: [0,7] updated -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="88" width="180" height="50" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="2" />
+    <text x="450" y="107" text-anchor="middle" class="range">[0, 7]  (contains 3)</text>
+    <text x="450" y="127" text-anchor="middle" class="val-new">27 &#8594; 32 + 3 = 35</text>
+  </g>
+
+  <!-- Level 1 -->
+  <g filter="url(#shadow)">
+    <rect x="146.5" y="172" width="170" height="48" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.8" />
+    <text x="231.5" y="191" text-anchor="middle" class="range">[0, 3] (contains 3)</text>
+    <text x="231.5" y="210" text-anchor="middle" class="val-new">24 &#8594; 11 + 21 = 32</text>
+
+    <rect x="582.5" y="172" width="170" height="48" rx="8" fill="#ffffff" stroke="var(--diag-divider)" stroke-width="1.3" />
+    <text x="667.5" y="191" text-anchor="middle" class="range">[4, 7] (outside)</text>
+    <text x="667.5" y="210" text-anchor="middle" class="val-old">unchanged: ret 3</text>
+  </g>
+
+  <!-- Level 2 -->
+  <g filter="url(#shadow)">
+    <rect x="52.5" y="254" width="140" height="48" rx="8" fill="#ffffff" stroke="var(--diag-divider)" stroke-width="1.3" />
+    <text x="122.5" y="273" text-anchor="middle" class="range">[0, 1] (outside)</text>
+    <text x="122.5" y="292" text-anchor="middle" class="val-old">unchanged: ret 11</text>
+
+    <rect x="260.5" y="254" width="160" height="48" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.8" />
+    <text x="340.5" y="273" text-anchor="middle" class="range">[2, 3] (contains 3)</text>
+    <text x="340.5" y="292" text-anchor="middle" class="val-new">13 &#8594; 7 + 14 = 21</text>
+  </g>
+
+  <!-- Level 3: Leaf [2,2] and Leaf [3,3] -->
+  <g filter="url(#shadow)">
+    <rect x="210" y="338" width="116" height="46" rx="7" fill="#ffffff" stroke="var(--diag-divider)" stroke-width="1.3" />
+    <text x="268" y="356" text-anchor="middle" class="range">[2, 2] (out)</text>
+    <text x="268" y="375" text-anchor="middle" class="val-old">unchanged: 7</text>
+
+    <rect x="342" y="338" width="132" height="46" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="2" />
+    <text x="408" y="356" text-anchor="middle" class="range">[3, 3] LEAF HIT!</text>
+    <text x="408" y="375" text-anchor="middle" class="val-new">6 &#8594; 14</text>
+  </g>
+
+  <!-- Right side note -->
+  <rect x="506" y="254" width="356" height="130" rx="8" fill="#ffffff" stroke="#b8ddd3" stroke-width="1.2" />
+  <text x="522" y="278" class="range">3-Step Bottom-Up Recursion Flow:</text>
+  <text x="522" y="302" class="note">1. Outside [start, end]? Return node.data immediately.</text>
+  <text x="522" y="324" class="note">2. Leaf (start == index &amp;&amp; end == index)? Set data = 14.</text>
+  <text x="522" y="346" class="note">3. Unwind upward: parent.data = leftAns + rightAns</text>
+  <text x="522" y="368" class="val-new">Only 4 nodes updated along 1 root-to-leaf trail!</text>
+
+  <!-- Bottom Strip -->
+  <rect x="28" y="406" width="844" height="52" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="450" y="427" text-anchor="middle" class="val-new">Updated Path:  [3, 3] (14)  &#8594;  [2, 3] (21)  &#8594;  [0, 3] (32)  &#8594;  [0, 7] (35)</text>
+  <text x="450" y="446" text-anchor="middle" class="note">Because index 3 appears in at most ONE node per tree level, update() touches O(log N) nodes cleanly.</text>
+</svg>

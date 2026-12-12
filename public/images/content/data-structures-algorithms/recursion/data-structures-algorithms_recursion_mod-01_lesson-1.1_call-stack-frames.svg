@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="380" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">CALL STACK LIFECYCLE (LIFO): PUSH ON CALL, POP ON RETURN</text>
+  <text x="32" y="56" class="subtitle">Every recursive call pauses the caller and pushes a new frame onto the Stack until the base case returns.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Stack Container -->
+  <rect x="60" y="92" width="290" height="254" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="205" y="114" text-anchor="middle" class="sec">JVM CALL STACK (TOP ↑)</text>
+  <rect x="85" y="130" width="240" height="38" rx="6" fill="#167e6c" />
+  <text x="205" y="154" text-anchor="middle" class="mono-w">print(3)  → Base Case!</text>
+  <rect x="85" y="178" width="240" height="38" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="205" y="202" text-anchor="middle" class="mono">print(2)  [paused at line 4]</text>
+  <rect x="85" y="226" width="240" height="38" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="205" y="250" text-anchor="middle" class="mono">print(1)  [paused at line 4]</text>
+  <rect x="85" y="274" width="240" height="38" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="205" y="298" text-anchor="middle" class="mono">main()    [entry point]</text>
+
+  <!-- Push / Pop Rules -->
+  <rect x="390" y="92" width="458" height="118" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="410" y="118" class="sec">1. WHILE GOING DOWN (PUSHING FRAMES)</text>
+  <text x="410" y="142" class="note">• main() calls print(1) → prints 1, then calls print(2).</text>
+  <text x="410" y="164" class="note">• print(2) prints 2, then calls print(3).</text>
+  <text x="410" y="186" class="note">• print(3) hits base case (n == 3), prints 3, and returns.</text>
+
+  <rect x="390" y="228" width="458" height="118" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="410" y="254" class="sec" fill="#b45309">2. WHILE RETURNING UP (POPPING FRAMES)</text>
+  <text x="410" y="278" class="note">• print(3) pops → control resumes in print(2) right after call.</text>
+  <text x="410" y="300" class="note">• print(2) finishes → pops to print(1) → pops to main().</text>
+  <text x="410" y="322" class="note">• When main() finishes, the Call Stack is empty and program exits.</text>
+</svg>

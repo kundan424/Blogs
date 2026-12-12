@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #dff0eb;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+      --diag-amber: #92400e;
+      --diag-amber-bg: #fffbeb;
+      --diag-amber-border: #fcd34d;
+    }
+    .title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: var(--diag-header-sub); }
+    .pill { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 700; fill: #ffffff; }
+    .mono { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diag-text-main); }
+    .note { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-text-sub); }
+    .tag-g { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-r { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-red); }
+    .tag-a { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-amber); }
+  </style>
+
+  <rect width="900" height="420" fill="var(--diag-canvas)" rx="12" />
+
+  <text x="450" y="34" text-anchor="middle" class="title">THE 3 RANGE QUERY CASES — QUERY [qsi, qei] vs. NODE [start, end]</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Every node visited during query(qsi, qei) falls into exactly one of these 3 mutually exclusive cases</text>
+  <line x1="28" y1="68" x2="872" y2="68" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- Case 1: Completely Inside -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="84" width="844" height="96" rx="9" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  </g>
+  <rect x="44" y="96" width="186" height="22" rx="5" fill="var(--diag-emerald)" />
+  <text x="137" y="111" text-anchor="middle" class="pill">CASE 1: COMPLETELY INSIDE</text>
+  <text x="246" y="111" class="mono">node.start &gt;= qsi  &amp;&amp;  node.end &lt;= qei</text>
+  <text x="640" y="111" class="tag-g">&#8594; RETURN node.data</text>
+
+  <!-- Interval bars -->
+  <rect x="44" y="132" width="380" height="32" rx="6" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <rect x="86" y="137" width="240" height="22" rx="4" fill="#d1fae5" stroke="var(--diag-emerald)" stroke-width="1" stroke-dasharray="4 2" />
+  <text x="100" y="152" class="tag-g">Query [2, 6]</text>
+  <rect x="210" y="139" width="90" height="18" rx="4" fill="var(--diag-emerald)" />
+  <text x="255" y="152" text-anchor="middle" class="pill">[4, 5]</text>
+  <text x="442" y="152" class="note">Every element in node [4, 5] belongs to query [2, 6] &#8212; stop recursing and return -10 immediately.</text>
+
+  <!-- Case 2: Completely Outside -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="194" width="844" height="96" rx="9" fill="var(--diag-card-bg)" stroke="var(--diag-red-border)" stroke-width="1.4" />
+  </g>
+  <rect x="44" y="206" width="186" height="22" rx="5" fill="var(--diag-red)" />
+  <text x="137" y="221" text-anchor="middle" class="pill">CASE 2: COMPLETELY OUTSIDE</text>
+  <text x="246" y="221" class="mono">node.start &gt; qei  ||  node.end &lt; qsi</text>
+  <text x="640" y="221" class="tag-r">&#8594; RETURN 0 (identity)</text>
+
+  <rect x="44" y="242" width="380" height="32" rx="6" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1" />
+  <rect x="54" y="249" width="66" height="18" rx="4" fill="var(--diag-red)" />
+  <text x="87" y="262" text-anchor="middle" class="pill">[0, 1]</text>
+  <rect x="148" y="247" width="190" height="22" rx="4" fill="#d1fae5" stroke="var(--diag-emerald)" stroke-width="1" stroke-dasharray="4 2" />
+  <text x="243" y="262" text-anchor="middle" class="tag-g">Query [2, 6]</text>
+  <rect x="352" y="249" width="60" height="18" rx="4" fill="var(--diag-red)" />
+  <text x="382" y="262" text-anchor="middle" class="pill">[7, 7]</text>
+  <text x="442" y="262" class="note">Zero overlap &#8212; prune branch immediately. Return 0 for sum (or Integer.MIN_VALUE for max queries).</text>
+
+  <!-- Case 3: Overlapping -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="304" width="844" height="98" rx="9" fill="var(--diag-card-bg)" stroke="var(--diag-amber-border)" stroke-width="1.5" />
+  </g>
+  <rect x="44" y="316" width="186" height="22" rx="5" fill="var(--diag-amber)" />
+  <text x="137" y="331" text-anchor="middle" class="pill">CASE 3: OVERLAPPING</text>
+  <text x="246" y="331" class="mono">else  (partially overlaps or strictly encloses query)</text>
+  <text x="640" y="331" class="tag-a">&#8594; LEFT + RIGHT</text>
+
+  <rect x="44" y="352" width="380" height="34" rx="6" fill="var(--diag-amber-bg)" stroke="var(--diag-amber-border)" stroke-width="1" />
+  <rect x="56" y="360" width="176" height="18" rx="4" fill="var(--diag-amber)" />
+  <text x="116" y="373" text-anchor="middle" class="pill">Node [0, 3]</text>
+  <rect x="172" y="357" width="210" height="24" rx="4" fill="none" stroke="var(--diag-emerald)" stroke-width="1.6" stroke-dasharray="4 2" />
+  <text x="292" y="373" text-anchor="middle" class="tag-g">Query [2, 6]</text>
+  <text x="442" y="367" class="note">Cannot take [0, 3] whole (contains indices 0, 1). Split and recurse:</text>
+  <text x="442" y="384" class="tag-a">return query(node.left, qsi, qei) + query(node.right, qsi, qei);</text>
+</svg>

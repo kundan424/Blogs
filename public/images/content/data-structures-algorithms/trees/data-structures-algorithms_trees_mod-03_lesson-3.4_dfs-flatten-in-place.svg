@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0369a1" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #d1fae5;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-emerald: #1b6b59;
+      --diag-blue: #0369a1;
+      --diag-divider: #cbd5e1;
+    }
+    .title { font-family: 'Roboto Condensed', 'Inter', sans-serif; font-size: 16.5px; font-weight: 800; fill: var(--diag-header-title); }
+    .sub { font-family: 'Roboto Condensed', 'Inter', sans-serif; font-size: 12.8px; fill: var(--diag-header-sub); }
+    .node-t { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; fill: var(--diag-text-main); }
+    .mono { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--diag-text-main); }
+    .tag-g { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 700; fill: var(--diag-emerald); }
+    .tag-b { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 700; fill: var(--diag-blue); }
+    .note { font-family: 'Roboto Condensed', 'Inter', sans-serif; font-size: 12px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="390" fill="var(--diag-canvas)" rx="12" />
+  <text x="440" y="32" text-anchor="middle" class="title">FLATTEN BINARY TREE TO LINKED LIST IN O(1) SPACE (LC #114)</text>
+  <text x="440" y="52" text-anchor="middle" class="sub">Find the rightmost node in current.left, attach current.right to it, then move current.left onto current.right</text>
+  <line x1="28" y1="65" x2="852" y2="65" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- LEFT PANEL: Before & Pointer Wiring -->
+  <rect x="28" y="82" width="380" height="284" rx="9" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="218" y="106" text-anchor="middle" class="tag-g">AT current = 1 (REWIRING STEP)</text>
+
+  <!-- Edges -->
+  <line x1="198" y1="146" x2="128" y2="196" stroke="#94a3b8" stroke-width="1.4" />
+  <line x1="198" y1="146" x2="288" y2="196" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 2" />
+  <line x1="128" y1="218" x2="82" y2="274" stroke="#94a3b8" stroke-width="1.4" />
+  <line x1="128" y1="218" x2="174" y2="274" stroke="#94a3b8" stroke-width="1.4" />
+  <line x1="288" y1="218" x2="334" y2="274" stroke="#94a3b8" stroke-width="1.4" />
+
+  <!-- New wire arrows! -->
+  <path d="M 192 284 Q 245 270 272 214" fill="none" stroke="var(--diag-blue)" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <text x="252" y="280" class="tag-b">1. temp.right = 5</text>
+
+  <!-- Nodes -->
+  <circle cx="198" cy="136" r="18" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.7" />
+  <text x="198" y="141" text-anchor="middle" class="node-t">1</text>
+  <text x="166" y="136" text-anchor="end" class="tag-g">current</text>
+
+  <circle cx="128" cy="208" r="17" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="128" y="213" text-anchor="middle" class="node-t">2</text>
+
+  <circle cx="288" cy="208" r="17" fill="#ffffff" stroke="var(--diag-emerald)" stroke-width="1.4" />
+  <text x="288" y="213" text-anchor="middle" class="node-t">5</text>
+
+  <circle cx="82" cy="284" r="16" fill="#ffffff" stroke="var(--diag-emerald)" stroke-width="1.3" />
+  <text x="82" y="289" text-anchor="middle" class="node-t">3</text>
+
+  <circle cx="174" cy="284" r="16" fill="var(--diag-mint-deep)" stroke="var(--diag-blue)" stroke-width="1.7" />
+  <text x="174" y="289" text-anchor="middle" class="node-t">4</text>
+  <text x="174" y="318" text-anchor="middle" class="tag-b">temp (rightmost)</text>
+
+  <circle cx="334" cy="284" r="16" fill="#ffffff" stroke="var(--diag-emerald)" stroke-width="1.3" />
+  <text x="334" y="289" text-anchor="middle" class="node-t">6</text>
+
+  <text x="218" y="348" text-anchor="middle" class="note">2. Then set 1.right = 2, 1.left = null, and advance current = 1.right (2)</text>
+
+  <!-- RIGHT PANEL: Chain Progression & Code -->
+  <rect x="424" y="82" width="428" height="284" rx="9" fill="var(--diag-card-bg)" stroke="var(--diag-emerald)" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="638" y="106" text-anchor="middle" class="tag-g">STEP-BY-STEP CHAIN &amp; IN-PLACE CODE</text>
+
+  <rect x="442" y="120" width="392" height="106" rx="7" fill="var(--diag-mint-bg)" stroke="#b8ddd3" stroke-width="1" />
+  <text x="454" y="140" class="mono">if (current.left != null) {</text>
+  <text x="454" y="157" class="mono">  TreeNode temp = current.left;</text>
+  <text x="454" y="174" class="mono">  while (temp.right != null) temp = temp.right;</text>
+  <text x="454" y="191" class="tag-b">  temp.right = current.right;</text>
+  <text x="454" y="208" class="tag-g">  current.right = current.left; current.left = null;</text>
+  <text x="454" y="222" class="mono">}</text>
+
+  <rect x="442" y="236" width="392" height="114" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1" />
+  <text x="454" y="256" class="tag-g">RESULT CHAIN (ALL .left == null):</text>
+  <text x="454" y="276" class="mono">After cur=1:  1 &#8594; 2 (left:3, right:4&#8594;5&#8594;6)</text>
+  <text x="454" y="295" class="mono">After cur=2:  1 &#8594; 2 &#8594; 3 &#8594; 4 &#8594; 5 &#8594; 6</text>
+  <text x="454" y="316" class="note">Cur=3,4,5,6 have left==null &#8594; advance directly.</text>
+  <text x="454" y="336" class="tag-g">Pre-Order Match: 1, 2, 3, 4, 5, 6   (O(N) time, O(1) space)</text>
+</svg>

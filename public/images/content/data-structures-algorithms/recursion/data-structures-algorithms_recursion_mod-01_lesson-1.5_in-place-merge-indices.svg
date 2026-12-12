@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .hdr { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">IN-PLACE INDEX-RANGE MERGE: [s .. m) AND [m .. e)</text>
+  <text x="32" y="56" class="subtitle">Instead of copying subarrays on every split, pass (s, e) bounds and write merged elements back to arr[s + l].</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="42" y="88" width="796" height="82" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="62" y="114" class="hdr">1. HALF-OPEN RANGES (NO Arrays.copyOfRange)</text>
+  <text x="62" y="138" class="mono">Left Half: [s .. m)   with pointer i = s     |     Right Half: [m .. e)   with pointer j = m</text>
+  <text x="62" y="158" class="note">Base condition: if (e - s == 1) return;  (window of size 1 is already sorted)</text>
+
+  <rect x="42" y="186" width="796" height="136" rx="7" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="62" y="212" class="hdr">2. MERGE INTO mix[e - s] &amp; COPY BACK AT OFFSET s</text>
+  <text x="62" y="238" class="mono">while (i &lt; m &amp;&amp; j &lt; e)  mix[k++] = (arr[i] &lt; arr[j]) ? arr[i++] : arr[j++];</text>
+  <text x="62" y="264" class="mono">for (int l = 0; l &lt; mix.length; l++)  arr[s + l] = mix[l];</text>
+  <text x="62" y="298" class="note">Why arr[s + l]?  The merged segment starts at s in the original array, not at index 0!</text>
+</svg>

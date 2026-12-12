@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec-title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .body-text { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .mono-sm { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #334155; }
+    .mono-white { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .badge { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; }
+  </style>
+
+  <rect width="920" height="520" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="36" class="title">O(1) HASHMAP PARTITIONING: PRE-ORDER + IN-ORDER (LC #105)</text>
+  <text x="32" y="56" class="subtitle">Pre-Order picks the next root in O(1); HashMap&lt;Value, InorderIndex&gt; splits In-Order into Left &amp; Right subtrees without linear search.</text>
+  <line x1="32" y1="68" x2="888" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Top Left: Pre-Order Array -->
+  <rect x="32" y="84" width="520" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="48" y="106" class="sec-title">1. PRE-ORDER (Node → Left → Right) — Cursor index[0] = 0</text>
+  <!-- Array boxes -->
+  <g transform="translate(48, 118)">
+    <rect x="0" y="0" width="46" height="34" rx="5" fill="#1b6b59" stroke="#14453a" stroke-width="1.5" />
+    <text x="23" y="22" text-anchor="middle" class="mono-white">1</text>
+    <rect x="52" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="75" y="22" text-anchor="middle" class="mono">2</text>
+    <rect x="104" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="127" y="22" text-anchor="middle" class="mono">4</text>
+    <rect x="156" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="179" y="22" text-anchor="middle" class="mono">8</text>
+    <rect x="208" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="231" y="22" text-anchor="middle" class="mono">9</text>
+    <rect x="260" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="283" y="22" text-anchor="middle" class="mono">5</text>
+    <rect x="312" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="335" y="22" text-anchor="middle" class="mono">3</text>
+    <rect x="364" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="387" y="22" text-anchor="middle" class="mono">6</text>
+    <rect x="416" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="439" y="22" text-anchor="middle" class="mono">7</text>
+  </g>
+
+  <!-- Middle Left: In-Order Array -->
+  <rect x="32" y="188" width="520" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="48" y="210" class="sec-title">2. IN-ORDER (Left → Node → Right) — Split at map.get(1) = 5</text>
+  <g transform="translate(48, 224)">
+    <!-- Left subtree indices 0..4 -->
+    <rect x="0" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="23" y="22" text-anchor="middle" class="mono">8</text>
+    <text x="23" y="48" text-anchor="middle" class="mono-sm">0</text>
+    <rect x="52" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="75" y="22" text-anchor="middle" class="mono">4</text>
+    <text x="75" y="48" text-anchor="middle" class="mono-sm">1</text>
+    <rect x="104" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="127" y="22" text-anchor="middle" class="mono">9</text>
+    <text x="127" y="48" text-anchor="middle" class="mono-sm">2</text>
+    <rect x="156" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="179" y="22" text-anchor="middle" class="mono">2</text>
+    <text x="179" y="48" text-anchor="middle" class="mono-sm">3</text>
+    <rect x="208" y="0" width="46" height="34" rx="5" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+    <text x="231" y="22" text-anchor="middle" class="mono">5</text>
+    <text x="231" y="48" text-anchor="middle" class="mono-sm">4</text>
+
+    <!-- Root 1 at index 5 -->
+    <rect x="260" y="0" width="46" height="34" rx="5" fill="#1b6b59" stroke="#14453a" stroke-width="1.5" />
+    <text x="283" y="22" text-anchor="middle" class="mono-white">1</text>
+    <text x="283" y="48" text-anchor="middle" class="badge" fill="#14453a">5</text>
+
+    <!-- Right subtree indices 6..8 -->
+    <rect x="312" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="335" y="22" text-anchor="middle" class="mono">6</text>
+    <text x="335" y="48" text-anchor="middle" class="mono-sm">6</text>
+    <rect x="364" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="387" y="22" text-anchor="middle" class="mono">3</text>
+    <text x="387" y="48" text-anchor="middle" class="mono-sm">7</text>
+    <rect x="416" y="0" width="46" height="34" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+    <text x="439" y="22" text-anchor="middle" class="mono">7</text>
+    <text x="439" y="48" text-anchor="middle" class="mono-sm">8</text>
+
+    <!-- Range brackets -->
+    <line x1="0" y1="62" x2="254" y2="62" stroke="#1b6b59" stroke-width="2" />
+    <text x="127" y="77" text-anchor="middle" class="badge" fill="#1b6b59">LEFT: [left .. idx-1] = [0..4]</text>
+    <line x1="312" y1="62" x2="462" y2="62" stroke="#b45309" stroke-width="2" />
+    <text x="387" y="77" text-anchor="middle" class="badge" fill="#b45309">RIGHT: [idx+1 .. right] = [6..8]</text>
+  </g>
+
+  <!-- Bottom Left: HashMap Lookup -->
+  <rect x="32" y="326" width="520" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="48" y="348" class="sec-title">3. O(1) IN-ORDER INDEX HASHMAP (Built Once in O(N))</text>
+  <rect x="48" y="360" width="488" height="46" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="62" y="380" class="mono" fill="#1e3a8a">map = { 8→0, 4→1, 9→2, 2→3, 5→4, 1→5, 6→6, 3→7, 7→8 }</text>
+  <text x="62" y="398" class="mono-sm" fill="#3e5199">int inorderIndex = map.get(current);   // Instant O(1) vs O(N) linear scan</text>
+
+  <rect x="48" y="418" width="238" height="62" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="60" y="438" class="badge" fill="#dc2626">NAIVE (copyOfRange + scan)</text>
+  <text x="60" y="456" class="body-text">Time: O(N²)  |  Space: O(N²)</text>
+  <text x="60" y="472" class="mono-sm">Copies subarrays at every node</text>
+
+  <rect x="298" y="418" width="238" height="62" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="310" y="438" class="badge" fill="#167e6c">OPTIMIZED (HashMap + [L, R])</text>
+  <text x="310" y="456" class="body-text">Time: O(N)   |  Space: O(N)</text>
+  <text x="310" y="472" class="mono-sm">Zero array copies; O(1) splits</text>
+
+  <!-- Right Panel: Resulting Binary Tree -->
+  <rect x="572" y="84" width="316" height="412" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="730" y="108" text-anchor="middle" class="sec-title">RECONSTRUCTED BINARY TREE</text>
+  <line x1="590" y1="120" x2="870" y2="120" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- Tree Edges -->
+  <line x1="730" y1="162" x2="655" y2="225" stroke="#1b6b59" stroke-width="2" />
+  <line x1="730" y1="162" x2="805" y2="225" stroke="#b45309" stroke-width="2" />
+  <line x1="655" y1="225" x2="615" y2="300" stroke="#1b6b59" stroke-width="1.8" />
+  <line x1="655" y1="225" x2="695" y2="300" stroke="#1b6b59" stroke-width="1.8" />
+  <line x1="805" y1="225" x2="770" y2="300" stroke="#b45309" stroke-width="1.8" />
+  <line x1="805" y1="225" x2="845" y2="300" stroke="#b45309" stroke-width="1.8" />
+  <line x1="615" y1="300" x2="592" y2="375" stroke="#1b6b59" stroke-width="1.8" />
+  <line x1="615" y1="300" x2="642" y2="375" stroke="#1b6b59" stroke-width="1.8" />
+
+  <!-- Root 1 -->
+  <circle cx="730" cy="162" r="20" fill="#1b6b59" stroke="#14453a" stroke-width="2" />
+  <text x="730" y="167" text-anchor="middle" class="mono-white">1</text>
+
+  <!-- Level 2: 2 and 3 -->
+  <circle cx="655" cy="225" r="18" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.8" />
+  <text x="655" y="230" text-anchor="middle" class="mono">2</text>
+  <circle cx="805" cy="225" r="18" fill="#fffbeb" stroke="#b45309" stroke-width="1.8" />
+  <text x="805" y="230" text-anchor="middle" class="mono">3</text>
+
+  <!-- Level 3: 4, 5, 6, 7 -->
+  <circle cx="615" cy="300" r="17" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.8" />
+  <text x="615" y="305" text-anchor="middle" class="mono">4</text>
+  <circle cx="695" cy="300" r="17" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.8" />
+  <text x="695" y="305" text-anchor="middle" class="mono">5</text>
+  <circle cx="770" cy="300" r="17" fill="#fffbeb" stroke="#b45309" stroke-width="1.8" />
+  <text x="770" y="305" text-anchor="middle" class="mono">6</text>
+  <circle cx="845" cy="300" r="17" fill="#fffbeb" stroke="#b45309" stroke-width="1.8" />
+  <text x="845" y="305" text-anchor="middle" class="mono">7</text>
+
+  <!-- Level 4: 8, 9 -->
+  <circle cx="592" cy="375" r="16" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.8" />
+  <text x="592" y="380" text-anchor="middle" class="mono">8</text>
+  <circle cx="642" cy="375" r="16" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.8" />
+  <text x="642" y="380" text-anchor="middle" class="mono">9</text>
+
+  <!-- Tree Legend -->
+  <rect x="590" y="416" width="280" height="64" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="604" y="436" class="body-text">• Every node is created in Pre-Order sequence:</text>
+  <text x="612" y="454" class="mono-sm">1 → 2 → 4 → 8 → 9 → 5 → 3 → 6 → 7</text>
+  <text x="604" y="471" class="body-text">• Not a BST — valid for any Binary Tree.</text>
+</svg>

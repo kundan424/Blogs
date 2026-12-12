@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .hdr-red { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #dc2626; }
+    .hdr-green { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #167e6c; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="330" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">THE fun(n--) INFINITE RECURSION TRAP VS. fun(--n)</text>
+  <text x="32" y="56" class="subtitle">Post-decrement passes the current value of n BEFORE subtracting 1, trapping recursion at the same n forever.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="32" y="88" width="396" height="214" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="52" y="114" class="hdr-red">TRAP: fun(n--)</text>
+  <text x="52" y="144" class="mono">fun(5) → passes 5, then n becomes 4</text>
+  <text x="52" y="168" class="mono">fun(5) → passes 5, then n becomes 4</text>
+  <text x="52" y="192" class="mono">fun(5) → passes 5, ...</text>
+  <text x="52" y="230" class="note">• n never shrinks across frames!</text>
+  <text x="52" y="256" class="hdr-red">Result: StackOverflowError</text>
+
+  <rect x="452" y="88" width="396" height="214" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="472" y="114" class="hdr-green">SAFE: fun(--n) or fun(n - 1)</text>
+  <text x="472" y="144" class="mono">fun(5) → decrements to 4, passes 4</text>
+  <text x="472" y="168" class="mono">fun(4) → decrements to 3, passes 3</text>
+  <text x="472" y="192" class="mono">... → fun(0) hits base case!</text>
+  <text x="472" y="230" class="note">• Decrements BEFORE passing argument</text>
+  <text x="472" y="256" class="hdr-green">Result: 5  4  3  2  1</text>
+</svg>

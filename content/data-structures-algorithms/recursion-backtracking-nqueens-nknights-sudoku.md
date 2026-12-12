@@ -60,7 +60,9 @@ Because a queen attacks horizontally across her entire row, **no row can ever ho
 
 ### Step 2: Why `isSafe` Only Checks Rows *Above* (`0 .. row - 1`)
 
-![N-Queens and N-Knights Upward Safety Checks](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_nqueens-and-nknights-checks.svg)
+![N-Queens Upward Safety Checks](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_nqueens-safety-checks.svg)
+
+![N-Knights Upward L-Jump Checks](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_nknights-checks.svg)
 
 Since we fill queens strictly top-to-bottom (`row = 0, 1, 2, ...`), **no queens exist in rows below `row` yet**! At candidate cell `(row, col)`, we only inspect **3 upward directions**:
 1. **Vertical Up:** `for (int i = 0; i < row; i++)` → check `board[i][col]`.
@@ -242,7 +244,9 @@ Notice we saw two ways to pass positions earlier:
 
 ### Deriving the `3 × 3` Sub-Box Start Formula
 
-![Sudoku 3x3 Sub-Box Formula and Backtrack Flow](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_sudoku-subbox-and-backtrack-flow.svg)
+![Sudoku 3x3 Sub-Box Start Formula](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_sudoku-subbox-formula.svg)
+
+![Sudoku Solver Recursive Backtrack Flow](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.11_sudoku-backtrack-flow.svg)
 
 Given any cell `(row, col)` in an `N × N` grid (where `sqrt = (int) Math.sqrt(board.length) = 3`), how do we jump to the top-left corner `(rowStart, colStart)` of its enclosing `3 × 3` box?
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="340" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">PASSING ArrayList IN ARGUMENT: SHARED HEAP OBJECT</text>
+  <text x="32" y="56" class="subtitle">Every stack frame receives a reference to the exact same Heap ArrayList — mutations persist everywhere.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Stack Frames -->
+  <rect x="42" y="92" width="320" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="60" y="119" class="mono">findAll(arr, target=4, idx=0, list)</text>
+  <rect x="42" y="150" width="320" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="60" y="177" class="mono">findAll(arr, target=4, idx=3, list)</text>
+  <rect x="42" y="208" width="320" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="60" y="235" class="mono">findAll(arr, target=4, idx=4, list)</text>
+
+  <!-- Arrows to Heap -->
+  <line x1="362" y1="114" x2="500" y2="165" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <line x1="362" y1="172" x2="500" y2="172" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <line x1="362" y1="230" x2="500" y2="180" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+
+  <!-- Single Heap Object -->
+  <rect x="510" y="110" width="330" height="132" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="675" y="138" text-anchor="middle" class="sec">ONE SHARED HEAP ArrayList</text>
+  <rect x="545" y="154" width="260" height="38" rx="6" fill="#ffffff" stroke="#167e6c" stroke-width="1.2" />
+  <text x="675" y="178" text-anchor="middle" class="mono">[ 3, 4 ]  (idx 3 + idx 4)</text>
+  <text x="675" y="218" text-anchor="middle" class="note">Base case returns this single list directly.</text>
+
+  <rect x="42" y="274" width="798" height="44" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="441" y="301" text-anchor="middle" class="mono">Optimal: O(1) extra list allocations — preferred in interviews when allowed.</text>
+</svg>

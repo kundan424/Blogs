@@ -51,7 +51,7 @@ How can we build all arrangements of `"abc"` one character at a time?
   And the exact same 3 slots around `"ab"` produce **`"cab"`**, **`"acb"`**, **`"abc"`**!
 - **Base condition:** Whenever `up.isEmpty()`, all characters have been placed—`p` is one complete permutation (`3! = 6` total)!
 
-![Permutations Recursion Tree with Variable Function Calls on "abc"](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.8_permutations-variable-calls-tree.jpg)
+![Permutations Recursion Tree with Variable Function Calls on "abc"](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.8_permutations-variable-calls.svg)
 
 ---
 
@@ -151,7 +151,7 @@ public class Permutations {
 }
 ```
 
-![Collecting Permutations Lists and Counts via Local Loop Aggregation](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.8_permutations-list-and-count-merge.jpg)
+![Collecting Permutations Lists and Counts via Local Loop Aggregation](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.8_permutations-list-count-merge.svg)
 
 ---
 

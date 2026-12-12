@@ -121,7 +121,7 @@ public class QuickSort {
 }
 ```
 
-![Quick Sort Partitioning Two-Pointer Violation Swaps on [5, 4, 3, 2, 1]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.6_quicksort-partition-dry-run.jpg)
+![Quick Sort Partitioning Two-Pointer Violation Swaps on [5, 4, 3, 2, 1]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.6_quicksort-partition-dryrun.svg)
 
 ---
 
@@ -176,7 +176,7 @@ T(N) = T(k) + T(N - k - 1) + O(N)
 
 ## 05. Quick Sort vs. Merge Sort & Hybrid Production Sorts
 
-![Quick Sort Complexity, Merge Sort Comparison & Hybrid Production Sorts](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.6_quicksort-vs-mergesort-hybrid.jpg)
+![Quick Sort vs. Merge Sort & Hybrid Production Sorts](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.6_quicksort-vs-mergesort.svg)
 
 | Dimension | Quick Sort | Merge Sort |
 | :--- | :--- | :--- |

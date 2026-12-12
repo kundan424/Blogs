@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #167e6c; }
+  </style>
+  <rect width="880" height="370" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">QUICK SORT PARTITIONING: TWO-POINTER VIOLATION SWAPS ON [5, 4, 3, 2, 1]</text>
+  <text x="32" y="56" class="subtitle">Pick middle pivot = 3; advance s while arr[s] &lt; pivot, retreat e while arr[e] &gt; pivot, then swap violations.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="42" y="88" width="796" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="64" y="120" class="mono">1. Initial:  [ 5(s), 4, 3(p), 2, 1(e) ]  →  5 &gt;= 3 and 1 &lt;= 3  →  swap(0, 4)</text>
+
+  <rect x="42" y="154" width="796" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="64" y="186" class="mono">2. Next:     [ 1, 4(s), 3(p), 2(e), 5 ]  →  4 &gt;= 3 and 2 &lt;= 3  →  swap(1, 3)</text>
+
+  <rect x="42" y="220" width="796" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="64" y="252" class="mono">3. Crossed:  [ 1, 2, 3(s,e), 4, 5 ]      →  s=3, e=1 (loop ends: s &gt; e!)</text>
+
+  <rect x="42" y="286" width="796" height="58" rx="7" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" />
+  <text x="64" y="320" class="note">Pivot 3 is now at its final sorted position! Recurse on Left [low .. e] and Right [s .. high].</text>
+</svg>

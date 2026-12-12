@@ -168,6 +168,16 @@ A very common question is: *"In long division, `a` was the larger dividend and `
 
 It costs **at most 1 extra step** to swap itself automatically!
 
+### Common Bug: Mixing Up the Base Case (`a == 0` vs. `b == 0`) with Divisor & Dividend
+
+A frequent mistake is writing `if (a == 0) return Math.abs(b);` while still computing `gcd(a % b, a)`. That fails for two reasons:
+1. **Crash when `b == 0`:** `gcd(12, 0)` skips `a == 0` and immediately throws `ArithmeticException: / by zero` on `12 % 0`.
+2. **Wrong modulo direction:** Since `a` shrinks toward `0`, `a` is the **divisor** and `b` is the **dividend** — `a % b` divides the wrong way (e.g., `gcd(1, 1000)` loops `1 % 1000 = 1` until `StackOverflowError`).
+
+**The Rule:** Whichever variable you guard in `if (... == 0)` **must be the divisor** (right-hand side of `%`):
+- **Base case on `b` (standard):** `if (b == 0) return Math.abs(a); return gcd(b, a % b);`
+- **Base case on `a`:** `if (a == 0) return Math.abs(b); return gcd(b % a, a);`
+
 ---
 
 ## 5. Time & Space Complexity

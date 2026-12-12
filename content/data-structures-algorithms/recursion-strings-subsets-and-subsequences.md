@@ -158,7 +158,7 @@ At every character `ch = up.charAt(0)`, you always have **2 choices**:
 When `up` becomes empty (`up.isEmpty()`), `p` holds one complete subsequence!
 :::
 
-![Subsequence Recursion Tree on "abc" and Bottom-Up ArrayList Merge](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.7_subsequence-tree-and-merge.jpg)
+![Subsequence Recursion Tree on "abc"](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.7_subsequence-take-ignore-tree.svg)
 
 ### Complete Recursion Tree Dry Run for `subseq("", "abc")`
 
@@ -321,7 +321,9 @@ public class SubSet {
 }
 ```
 
-![Iterative Subsets on [1, 2, 3] and Duplicate Handling on [1, 2, 2]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.7_iterative-subsets-and-duplicates.jpg)
+![Iterative Subsets Doubling on [1, 2, 3]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.7_iterative-subsets-doubling.svg)
+
+![Duplicate Subset Handling on [1, 2, 2]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.7_duplicate-subsets-start-end.svg)
 
 ### Dry Run: `subsetDuplicate({1, 2, 2})`
 

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <style>
+    :root {
+      --diag-canvas: #f8fbfa;
+      --diag-card-bg: #ffffff;
+      --diag-mint-bg: #ebf5f2;
+      --diag-mint-deep: #d1fae5;
+      --diag-header-title: #14453a;
+      --diag-header-sub: #475569;
+      --diag-text-main: #0f172a;
+      --diag-text-sub: #334155;
+      --diag-emerald: #1b6b59;
+      --diag-divider: #cbd5e1;
+      --diag-red: #b91c1c;
+      --diag-red-bg: #fef2f2;
+      --diag-red-border: #fca5a5;
+      --diag-amber: #b45309;
+      --diag-amber-bg: #fffbeb;
+      --diag-amber-border: #f59e0b;
+    }
+    .title { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17px; font-weight: 800; fill: var(--diag-header-title); letter-spacing: 0.3px; }
+    .sub { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: var(--diag-header-sub); }
+    .range { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: var(--diag-text-main); }
+    .ret-g { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--diag-emerald); }
+    .ret-a { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 700; fill: var(--diag-amber); }
+    .ret-r { font-family: 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.8px; font-weight: 700; fill: var(--diag-red); }
+    .note { font-family: 'Roboto Condensed', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: var(--diag-text-sub); }
+  </style>
+
+  <rect width="900" height="480" fill="var(--diag-canvas)" rx="12" />
+
+  <text x="450" y="34" text-anchor="middle" class="title">DRY RUN: query(2, 6) ON arr = [3, 8, 7, 6, -2, -8, 4, 9]</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Green = Completely Inside (return data)  |  Amber = Overlap (recurse Left + Right)  |  Red = Outside (return 0)</text>
+  <line x1="28" y1="68" x2="872" y2="68" stroke="var(--diag-divider)" stroke-width="1" />
+
+  <!-- Edges Level 0 -> 1 -->
+  <line x1="415" y1="138" x2="231.5" y2="170" stroke="var(--diag-amber)" stroke-width="1.6" marker-end="url(#arrowAmber)" />
+  <line x1="485" y1="138" x2="667.5" y2="170" stroke="var(--diag-amber)" stroke-width="1.6" marker-end="url(#arrowAmber)" />
+
+  <!-- Edges Level 1 -> 2 -->
+  <line x1="205" y1="220" x2="122.5" y2="252" stroke="var(--diag-amber)" stroke-width="1.4" marker-end="url(#arrowAmber)" />
+  <line x1="258" y1="220" x2="340.5" y2="252" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+  <line x1="641" y1="220" x2="558.5" y2="252" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+  <line x1="694" y1="220" x2="776.5" y2="252" stroke="var(--diag-amber)" stroke-width="1.4" marker-end="url(#arrowAmber)" />
+
+  <!-- Edges Level 2 -> 3 (Only [6,7] splits!) -->
+  <line x1="756" y1="302" x2="722" y2="336" stroke="var(--diag-emerald)" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+  <line x1="797" y1="302" x2="831" y2="336" stroke="var(--diag-amber)" stroke-width="1.4" marker-end="url(#arrowAmber)" />
+
+  <!-- Level 0: [0,7] Overlap -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="88" width="180" height="50" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber-border)" stroke-width="1.8" />
+    <text x="450" y="107" text-anchor="middle" class="range">[0, 7]  (Overlap)</text>
+    <text x="450" y="127" text-anchor="middle" class="ret-a">ret 13 + (-6) = 7</text>
+  </g>
+
+  <!-- Level 1: [0,3] & [4,7] Overlap -->
+  <g filter="url(#shadow)">
+    <rect x="151.5" y="172" width="160" height="48" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber-border)" stroke-width="1.6" />
+    <text x="231.5" y="191" text-anchor="middle" class="range">[0, 3] (Overlap)</text>
+    <text x="231.5" y="210" text-anchor="middle" class="ret-a">ret 0 + 13 = 13</text>
+
+    <rect x="587.5" y="172" width="160" height="48" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber-border)" stroke-width="1.6" />
+    <text x="667.5" y="191" text-anchor="middle" class="range">[4, 7] (Overlap)</text>
+    <text x="667.5" y="210" text-anchor="middle" class="ret-a">ret -10 + 4 = -6</text>
+  </g>
+
+  <!-- Level 2 -->
+  <g filter="url(#shadow)">
+    <!-- [0,1] Outside -->
+    <rect x="58.5" y="254" width="128" height="48" rx="8" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.5" />
+    <text x="122.5" y="273" text-anchor="middle" class="range">[0, 1] (Out)</text>
+    <text x="122.5" y="292" text-anchor="middle" class="ret-r">ret 0</text>
+
+    <!-- [2,3] Inside! -->
+    <rect x="276.5" y="254" width="128" height="48" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.8" />
+    <text x="340.5" y="273" text-anchor="middle" class="range">[2, 3] (Inside!)</text>
+    <text x="340.5" y="292" text-anchor="middle" class="ret-g">ret 13</text>
+
+    <!-- [4,5] Inside! -->
+    <rect x="494.5" y="254" width="128" height="48" rx="8" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.8" />
+    <text x="558.5" y="273" text-anchor="middle" class="range">[4, 5] (Inside!)</text>
+    <text x="558.5" y="292" text-anchor="middle" class="ret-g">ret -10</text>
+
+    <!-- [6,7] Overlap -->
+    <rect x="708.5" y="254" width="136" height="48" rx="8" fill="var(--diag-amber-bg)" stroke="var(--diag-amber-border)" stroke-width="1.6" />
+    <text x="776.5" y="273" text-anchor="middle" class="range">[6, 7] (Overlap)</text>
+    <text x="776.5" y="292" text-anchor="middle" class="ret-a">ret 4 + 0 = 4</text>
+  </g>
+
+  <!-- Level 3: [6,6] Inside & [7,7] Outside -->
+  <g filter="url(#shadow)">
+    <rect x="668" y="338" width="108" height="46" rx="7" fill="var(--diag-mint-deep)" stroke="var(--diag-emerald)" stroke-width="1.8" />
+    <text x="722" y="356" text-anchor="middle" class="range">[6, 6] (In)</text>
+    <text x="722" y="375" text-anchor="middle" class="ret-g">ret 4</text>
+
+    <rect x="787" y="338" width="94" height="46" rx="7" fill="var(--diag-red-bg)" stroke="var(--diag-red-border)" stroke-width="1.5" />
+    <text x="834" y="356" text-anchor="middle" class="range">[7, 7] (Out)</text>
+    <text x="834" y="375" text-anchor="middle" class="ret-r">ret 0</text>
+  </g>
+
+  <!-- Unvisited pruned note on left -->
+  <rect x="52" y="338" width="590" height="46" rx="7" fill="#ffffff" stroke="var(--diag-divider)" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="347" y="366" text-anchor="middle" class="note">Leaves [0..5] are NEVER visited! [0, 1] stopped early; [2, 3] &amp; [4, 5] returned cached subtree sums directly.</text>
+
+  <!-- Bottom Result Bar -->
+  <rect x="28" y="406" width="844" height="52" rx="8" fill="var(--diag-mint-bg)" stroke="var(--diag-emerald)" stroke-width="1.2" />
+  <text x="450" y="427" text-anchor="middle" class="ret-g">Interval [2, 6] Decomposed Into 3 Cached Nodes:  [2, 3] + [4, 5] + [6, 6]  =  13 + (-10) + 4  =  7</text>
+  <text x="450" y="446" text-anchor="middle" class="note">Verify raw array indices 2..6:  7 + 6 + (-2) + (-8) + 4 = 7.  Total time: O(log N).</text>
+</svg>

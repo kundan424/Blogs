@@ -129,7 +129,7 @@ public class MergeSort {
 
 ### Complete Dry Run on `[5, 4, 3, 2, 1]`
 
-![Merge Sort Recursion Tree on [5, 4, 3, 2, 1] and O(N log N) Proof](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.5_merge-sort-tree-and-complexity.jpg)
+![Merge Sort Recursion Tree on [5, 4, 3, 2, 1]](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.5_merge-sort-tree.svg)
 
 Remember from [Lesson 1.1](/notes/recursion-introduction-call-stack-and-recurrence-relations): the **entire `left` call completes** before `right` begins! Trace the exact execution order on `{5, 4, 3, 2, 1}`:
 
@@ -258,7 +258,7 @@ public class MergeSortInPlace {
 }
 ```
 
-![In-Place Index-Range Merge Sort Mechanics](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.5_in-place-merge-indices.jpg)
+![In-Place Index-Range Merge Sort Mechanics](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.5_in-place-merge-indices.svg)
 
 ### Complete Dry Run of `mergeSortInPlace({5, 4, 3, 2, 1}, 0, 5)`
 

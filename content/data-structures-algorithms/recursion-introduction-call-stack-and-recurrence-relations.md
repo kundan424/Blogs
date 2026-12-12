@@ -252,7 +252,9 @@ public class NumbersExampleRecursion {
 }
 ```
 
-![Recursion Call Stack Lifecycle and Base Condition](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_call-stack-lifecycle.jpg)
+![Call Stack Lifecycle (LIFO)](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_call-stack-frames.svg)
+
+![Base Condition Preventing StackOverflowError](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_base-condition-overflow.svg)
 
 Trace how this behaves:
 - `print(1)` prints `1` and stays in Stack waiting for `print(2)`.
@@ -342,7 +344,7 @@ public class Fibonacci {
 
 ### Visualizing the Recursion Tree & Complete Dry Run for `fibo(4)`
 
-![Fibonacci(4) Recursion Tree and Overlapping Subproblems](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_fibonacci-recursion-tree.jpg)
+![Fibonacci(4) Recursion Tree and Overlapping Subproblems](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_fibonacci-tree.svg)
 
 Crucial rule: In `return fibo(n - 1) + fibo(n - 2);`, Java evaluates the **left operand `fibo(n - 1)` completely** before calling `fibo(n - 2)`. Let us trace every single push, return, and pop for `fibo(4)`:
 
@@ -426,7 +428,7 @@ public class BinarySearchRecursion {
 
 ### Complete Dry Run: `arr = [1, 2, 3, 4, 55, 66, 78]`, `target = 78`
 
-![Binary Search Recursion Flow and Variable Slots](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_binary-search-recursion-flow.jpg)
+![Binary Search Recursion Flow and Variable Slots](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.1_binary-search-flow.svg)
 
 Let us trace every frame from `main()` down to index `6` and back up:
 

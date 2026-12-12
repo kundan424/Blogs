@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #14453a; }
+  </style>
+  <rect width="880" height="390" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">PERMUTATIONS TREE: VARIABLE (p.length() + 1) CALLS ON "abc"</text>
+  <text x="32" y="56" class="subtitle">Unlike Subsets (always 2 calls), each level inserts ch into every slot i = 0..p.length() (1 → 2 → 3 = 3! = 6 leaves).</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="380" y="86" width="120" height="32" rx="6" fill="#1b6b59" filter="url(#shadow)" />
+  <text x="440" y="107" text-anchor="middle" class="mono-w">("", "abc")</text>
+
+  <line x1="440" y1="118" x2="440" y2="148" stroke="#1b6b59" stroke-width="1.8" />
+  <rect x="365" y="148" width="150" height="32" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.4" />
+  <text x="440" y="169" text-anchor="middle" class="mono">("a", "bc") · 2 calls</text>
+
+  <line x1="410" y1="180" x2="235" y2="216" stroke="#1b6b59" stroke-width="1.8" />
+  <line x1="470" y1="180" x2="645" y2="216" stroke="#1b6b59" stroke-width="1.8" />
+
+  <rect x="160" y="216" width="150" height="32" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.4" />
+  <text x="235" y="237" text-anchor="middle" class="mono">("ba", "c") · 3 calls</text>
+  <rect x="570" y="216" width="150" height="32" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.4" />
+  <text x="645" y="237" text-anchor="middle" class="mono">("ab", "c") · 3 calls</text>
+
+  <rect x="42" y="278" width="796" height="88" rx="7" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" />
+  <text x="440" y="306" text-anchor="middle" class="mono">6 Leaves:  "cba",  "bca",  "bac"   |   "cab",  "acb",  "abc"</text>
+  <text x="440" y="334" text-anchor="middle" class="note">for (int i = 0; i &lt;= p.length(); i++)  f = p.substring(0, i); s = p.substring(i); call (f + ch + s, up.substring(1))</text>
+</svg>

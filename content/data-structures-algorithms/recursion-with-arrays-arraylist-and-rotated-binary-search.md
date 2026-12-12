@@ -256,7 +256,9 @@ public class FindAllNoArg {
 }
 ```
 
-![ArrayList Passed in Argument vs. Created in Function Body and Merged on Unwind](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.3_arraylist-argument-vs-body.jpg)
+![ArrayList Passed in Argument: Shared Heap Object](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.3_arraylist-in-argument.svg)
+
+![ArrayList Created in Body and Merged via addAll on Unwind](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.3_arraylist-in-body-merge.svg)
 
 ### Complete Step-by-Step Dry Run: `findAllIndex2({2, 3, 1, 4, 4, 5}, 4, 0)`
 
@@ -334,7 +336,7 @@ public class RBS {
 }
 ```
 
-![Rotated Binary Search Recursive Decision Tree and Dry Run](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.3_rotated-binary-search.jpg)
+![Rotated Binary Search Recursive Decision Cases](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.3_rotated-binary-search.svg)
 
 ### Complete Dry Runs
 
@@ -366,11 +368,15 @@ public class RBS {
 | **Local `ArrayList` + `ansFromBelowCalls`** | When the signature forbids passing `list` in arguments | Create `list` locally, call recursion, merge `list.addAll(ansFromBelowCalls)` while unwinding |
 | **Rotated Binary Search (`RBS`)** | Sorted array rotated at a pivot | Check `arr[s] <= arr[m]` to find which half is sorted, test if `target` sits inside that range, and halve `[s .. e]` |
 
-:::solution{title="Question 1: Why does `if (index == arr.length - 1) return true;` in `Sorted.java` throw `ArrayIndexOutOfBoundsException` if the input array is empty `{}`?"}
+1. **Why does `if (index == arr.length - 1) return true;` in `Sorted.java` throw `ArrayIndexOutOfBoundsException` if the input array is empty `{}`?**
+
+:::solution{title="Click to reveal answer"}
 If `arr.length == 0`, then `arr.length - 1 == -1`. Starting at `index = 0` skips `index == -1` and evaluates `arr[0] < arr[1]`, crashing immediately! In production or interview code, guard empty arrays upfront with `if (arr.length <= 1) return true;` (or `if (index >= arr.length - 1) return true;`).
 :::
 
-:::solution{title="Question 2: In `FindAllNoArg.java`, what order do indices appear in the returned list if `arr[index] == target` adds `index` AFTER `list.addAll(ansFromBelowCalls)` instead of BEFORE it?"}
+2. **In `FindAllNoArg.java`, what order do indices appear in the returned list if `arr[index] == target` adds `index` AFTER `list.addAll(ansFromBelowCalls)` instead of BEFORE it?**
+
+:::solution{title="Click to reveal answer"}
 They appear in **reverse order (`[4, 3]`)**! Because `list.addAll(ansFromBelowCalls)` copies `[4]` first and `list.add(3)` appends `3` afterward, reversing the two lines flips the order to descending (`[4, 3]`) while unwinding.
 :::
 

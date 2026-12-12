@@ -352,4 +352,4 @@ After `p.left = c;`, `c` is now a **child** of `p`! Computing `p.height = Math.m
 - [ ] Trace `rightRotate(P)` and `leftRotate(C)` on paper with subtrees `T1, T2, T3`, verifying `T1 < C < T2 < P < T3` before and after.
 - [ ] Trace all 4 insertion examples (`3` -> `LL`, `7` -> `LR`, `45` -> `RR`, `15` -> `RL`) by hand and verify which node is `P`, `C`, and `G` in each case.
 - [ ] Run `Main.java` with `1,000` ascending insertions and inspect `tree.height()` and `tree.balanced()`.
-- [ ] **Up Next:** **Segment Trees**, **Fenwick (Binary Indexed) Trees**, **Red-Black Trees**, and **FAANG Tree Interview Questions (BFS & DFS)**!
+- [ ] **Up Next:** Continue to [Lesson 3.3: Segment Trees Deep Dive: Range Queries & O(log N) Updates in Java](/notes/segment-trees-range-queries-and-updates), plus **Fenwick (Binary Indexed) Trees**, **Red-Black Trees**, and **FAANG Tree Interview Questions (BFS & DFS)**!

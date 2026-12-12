@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .hdr { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">TRUE BACKTRACKING: MARK ON ENTRY, RESTORE ON UNWIND</text>
+  <text x="32" y="56" class="subtitle">Unlocking all 4 directions (D, R, U, L) requires marking visited cells AND restoring shared Heap arrays on return.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="32" y="88" width="256" height="232" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="50" y="114" class="hdr" fill="#dc2626">1. NO VISITED CHECK</text>
+  <text x="50" y="146" class="mono">(0,0) → D → (1,0) → U → (0,0)</text>
+  <text x="50" y="178" class="note">Loops infinitely between cells!</text>
+  <text x="50" y="206" class="hdr" fill="#dc2626">StackOverflowError</text>
+
+  <rect x="312" y="88" width="256" height="232" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="330" y="114" class="hdr" fill="#b45309">2. MARK FALSE, NO RESTORE</text>
+  <text x="330" y="146" class="mono">After DDRR ends, maze[][]</text>
+  <text x="330" y="166" class="mono">stays false on shared Heap!</text>
+  <text x="330" y="198" class="note">Sibling branches see blocked cells</text>
+  <text x="330" y="220" class="note">and miss valid paths.</text>
+
+  <rect x="592" y="88" width="256" height="232" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="610" y="114" class="hdr" fill="#167e6c">3. MARK &amp; RESTORE (FIX)</text>
+  <text x="610" y="144" class="mono">// Going Down:</text>
+  <text x="610" y="164" class="mono">maze[r][c] = false;</text>
+  <text x="610" y="192" class="mono">// Recurse D, R, U, L</text>
+  <text x="610" y="222" class="mono">// Going Up (Backtrack):</text>
+  <text x="610" y="242" class="mono">maze[r][c] = true;</text>
+  <text x="610" y="274" class="note">Sibling paths see a clean grid!</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .hdr { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">ROTATED BINARY SEARCH: CHECK WHICH HALF IS SORTED FIRST</text>
+  <text x="32" y="56" class="subtitle">At least one half of [s .. m] or [m .. e] is always sorted; test whether target falls inside that sorted range.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="32" y="88" width="396" height="234" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="52" y="114" class="hdr">CASE 1: LEFT HALF SORTED (arr[s] &lt;= arr[m])</text>
+  <text x="52" y="142" class="mono">if (target &gt;= arr[s] &amp;&amp; target &lt;= arr[m])</text>
+  <text x="66" y="164" class="note">→ Search LEFT: search(arr, target, s, m - 1)</text>
+  <text x="52" y="198" class="mono">else</text>
+  <text x="66" y="220" class="note">→ Search RIGHT: search(arr, target, m + 1, e)</text>
+  <text x="52" y="264" class="note">Example: [5, 6, 7, 8, 9, 1, 2, 3], target = 2</text>
+  <text x="52" y="286" class="note">Left [5..8] sorted; 2 not in [5..8] → go RIGHT!</text>
+
+  <rect x="452" y="88" width="396" height="234" rx="8" fill="#eef2ff" stroke="#3e5199" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="472" y="114" class="hdr" fill="#1e3a8a">CASE 2: RIGHT HALF SORTED (else)</text>
+  <text x="472" y="142" class="mono">if (target &gt;= arr[m] &amp;&amp; target &lt;= arr[e])</text>
+  <text x="486" y="164" class="note">→ Search RIGHT: search(arr, target, m + 1, e)</text>
+  <text x="472" y="198" class="mono">else</text>
+  <text x="486" y="220" class="note">→ Search LEFT: search(arr, target, s, m - 1)</text>
+  <text x="472" y="264" class="note">Example: [5, 6, 1, 2, 3, 4], target = 6</text>
+  <text x="472" y="286" class="note">Right [2..4] sorted; 6 not in [2..4] → go LEFT!</text>
+</svg>

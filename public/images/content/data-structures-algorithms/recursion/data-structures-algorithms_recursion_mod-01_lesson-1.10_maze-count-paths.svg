@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .mono-sm { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #167e6c; font-weight: 700; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">MAZE PATH COUNTING: count(3, 3) = 6 WAYS (DOWN &amp; RIGHT)</text>
+  <text x="32" y="56" class="subtitle">Base case: r == 1 || c == 1 returns 1 (only a straight line remains to target (1, 1)).</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- 3x3 Grid -->
+  <g transform="translate(60, 92)">
+    <rect x="0" y="0" width="120" height="56" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.4" />
+    <text x="60" y="24" text-anchor="middle" class="mono">(3, 3)</text>
+    <text x="60" y="42" text-anchor="middle" class="mono-sm">3 + 3 = 6</text>
+
+    <rect x="132" y="0" width="120" height="56" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="192" y="24" text-anchor="middle" class="mono">(3, 2)</text>
+    <text x="192" y="42" text-anchor="middle" class="mono-sm">ways = 3</text>
+
+    <rect x="264" y="0" width="120" height="56" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+    <text x="324" y="24" text-anchor="middle" class="mono">(3, 1)</text>
+    <text x="324" y="42" text-anchor="middle" class="mono-sm">c == 1 → 1</text>
+
+    <rect x="0" y="68" width="120" height="56" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+    <text x="60" y="92" text-anchor="middle" class="mono">(2, 3)</text>
+    <text x="60" y="110" text-anchor="middle" class="mono-sm">ways = 3</text>
+
+    <rect x="132" y="68" width="120" height="56" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" />
+    <text x="192" y="92" text-anchor="middle" class="mono">(2, 2)</text>
+    <text x="192" y="110" text-anchor="middle" class="mono-sm">2 (hit twice)</text>
+
+    <rect x="264" y="68" width="120" height="56" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+    <text x="324" y="92" text-anchor="middle" class="mono">(2, 1)</text>
+    <text x="324" y="110" text-anchor="middle" class="mono-sm">c == 1 → 1</text>
+
+    <rect x="0" y="136" width="120" height="56" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+    <text x="60" y="160" text-anchor="middle" class="mono">(1, 3)</text>
+    <text x="60" y="178" text-anchor="middle" class="mono-sm">r == 1 → 1</text>
+
+    <rect x="132" y="136" width="120" height="56" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+    <text x="192" y="160" text-anchor="middle" class="mono">(1, 2)</text>
+    <text x="192" y="178" text-anchor="middle" class="mono-sm">r == 1 → 1</text>
+
+    <rect x="264" y="136" width="120" height="56" rx="6" fill="#1b6b59" />
+    <text x="324" y="160" text-anchor="middle" class="mono" fill="#ffffff">(1, 1)</text>
+    <text x="324" y="178" text-anchor="middle" class="mono-sm" fill="#d1fae5">GOAL</text>
+  </g>
+
+  <rect x="475" y="92" width="365" height="192" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="495" y="122" class="mono">count(r, c) = count(r-1, c) + count(r, c-1)</text>
+  <text x="495" y="154" class="note">• 2-Dir (D, R) → 6 paths: DDRR, DRDR, DRRD, RDDR, RDRD, RRDD</text>
+  <text x="495" y="182" class="note">• 3-Dir (+ Diagonal) → 13 paths when r &gt; 1 &amp;&amp; c &gt; 1</text>
+  <text x="495" y="210" class="note">• Coordinates shrink monotonically → never loops!</text>
+  <text x="495" y="246" class="mono-sm">Pure recursion works without backtracking.</text>
+</svg>

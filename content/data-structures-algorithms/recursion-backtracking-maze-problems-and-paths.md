@@ -134,7 +134,9 @@ For a `3 × 3` grid, unlocking diagonal moves increases the total routes from `6
 
 Now suppose certain cells contain a river/obstacle (`false` in a `boolean[][] maze` where `true` means open), and we use standard `0`-indexed coordinates starting at `(0, 0)` to reach `(maze.length - 1, maze[0].length - 1)`:
 
-![Maze Counting Paths and River Obstacles](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.10_maze-count-paths-and-obstacles.jpg)
+![Maze Path Counting: count(3, 3)](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.10_maze-count-paths.svg)
+
+![Maze with River Obstacles: pathRestrictions](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.10_maze-river-obstacles.svg)
 
 Whenever a call lands on a blocked cell (`!maze[r][c]`), simply **stop that recursive branch and `return`**:
 
@@ -182,7 +184,7 @@ Here the goal `(2, 2)` is open (`true`), so checking `(r == maze.length - 1 && c
 
 Now consider the **real interview leap**: you can move **Down (`D`)**, **Right (`R`)**, **Up (`U`, when `r > 0`)**, and **Left (`L`, when `c > 0`)**. Look at what breaks in two naive attempts before we arrive at Backtracking:
 
-![Backtracking State Mark and Restore Mechanics](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.10_backtracking-state-mark-and-restore.jpg)
+![Backtracking State Mark and Restore Mechanics](/images/content/data-structures-algorithms/recursion/data-structures-algorithms_recursion_mod-01_lesson-1.10_backtracking-mark-restore.svg)
 
 1. **Attempt 1 — No visited tracking:** From `(0, 0)`, go Down to `(1, 0)`, then Up back to `(0, 0)`, then Down to `(1, 0)` forever → **`StackOverflowError`**. You must never step onto a cell already inside your current path.
 2. **Attempt 2 — Set `maze[r][c] = false` on entry, never restore it:** Loops stop! **But a subtle Heap bug ruins sibling branches:** remember from [Lesson 1.3](/notes/recursion-with-arrays-arraylist-and-rotated-binary-search) that `boolean[][] maze` is an object reference pointing to a **single array on the Heap**. Once Path 1 (`DDRR`) marks `(1, 0)`, `(2, 0)`, and `(2, 1)` as `false`, those cells remain `false` after Path 1 returns! Every later branch trying to pass through `(2, 1)` sees it permanently blocked and misses valid routes.

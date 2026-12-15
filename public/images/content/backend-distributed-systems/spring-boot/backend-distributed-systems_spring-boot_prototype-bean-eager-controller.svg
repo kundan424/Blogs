@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="410" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">PROTOTYPE Student BEAN + SINGLETON StudentController</text>
+  <text x="32" y="56" class="subtitle">Eagerly created Singleton Controller requests Student 3 times at startup → 3 distinct prototype instances.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Step 1: Scan & Eager Controller -->
+  <rect x="40" y="92" width="310" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="195" y="116" text-anchor="middle" class="sec">1. STARTUP COMPONENT SCAN</text>
+  <rect x="62" y="130" width="266" height="40" rx="6" fill="#3e5199" />
+  <text x="195" y="155" text-anchor="middle" class="mono-w">StudentController (Singleton)</text>
+  <text x="64" y="194" class="note">• @RestController → default singleton.</text>
+  <text x="64" y="216" class="note">• Constructor runs ONCE at startup.</text>
+  <text x="64" y="238" class="note">• Inspects 3 @Autowired Student fields</text>
+  <text x="64" y="256" class="note">  → requests Student bean 3 times!</text>
+  <text x="64" y="280" class="note" fill="#b45309">• Scan on Student (@Scope("prototype"))</text>
+  <text x="64" y="294" class="note" fill="#b45309">  alone creates NO extra 4th bean.</text>
+
+  <!-- Arrows -->
+  <path d="M 350 150 L 420 128" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 350 176 L 420 198" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 350 202 L 420 268" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+
+  <!-- Step 2: 3 Separate Student Instances -->
+  <rect x="425" y="92" width="415" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="632" y="114" text-anchor="middle" class="sec">2. THREE DISTINCT PROTOTYPE BEANS CREATED</text>
+
+  <rect x="445" y="128" width="180" height="40" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="535" y="153" text-anchor="middle" class="mono">student1  [@1134...]</text>
+  <rect x="642" y="128" width="180" height="40" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="732" y="153" text-anchor="middle" class="mono">GET /student1 → 1134</text>
+
+  <rect x="445" y="182" width="180" height="40" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="535" y="207" text-anchor="middle" class="mono">student2  [@196...]</text>
+  <rect x="642" y="182" width="180" height="40" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="732" y="207" text-anchor="middle" class="mono">GET /student2 → 196</text>
+
+  <rect x="445" y="236" width="180" height="40" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="535" y="261" text-anchor="middle" class="mono">student3  [@979...]</text>
+  <rect x="642" y="236" width="180" height="40" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="732" y="261" text-anchor="middle" class="mono">GET /student3 → 979</text>
+
+  <!-- Bottom Note -->
+  <rect x="40" y="320" width="800" height="66" rx="8" fill="#eef2ff" stroke="#3e5199" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="60" y="344" class="sec" fill="#3e5199">WHY REPEATED API CALLS RETURN THE SAME 3 HASH CODES HERE</text>
+  <text x="60" y="366" class="note">Because StudentController is still a singleton wired once at startup, hitting /student1 multiple times reuses student1@1134.</text>
+</svg>

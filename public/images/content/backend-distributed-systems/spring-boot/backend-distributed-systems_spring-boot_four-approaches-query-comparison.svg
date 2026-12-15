@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="420" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">SAME QUERY ACROSS ALL 4 APPROACHES (Employee BY name &amp; dept)</text>
+  <text x="32" y="56" class="subtitle">SQL table: employee(id, name, dept)   |   Java Entity: Employee(id, name, department)</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Top Left: 1. JDBC -->
+  <rect x="40" y="86" width="388" height="148" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="54" y="98" width="360" height="26" rx="6" fill="#b45309" />
+  <text x="234" y="116" text-anchor="middle" class="mono-w">1. JDBC (JdbcTemplate)</text>
+  <text x="58" y="144" class="mono">SELECT * FROM employee</text>
+  <text x="58" y="161" class="mono">WHERE name = ? AND dept = ?</text>
+  <text x="58" y="185" class="note">• Uses SQL table &amp; column names (dept), ? params</text>
+  <text x="58" y="203" class="note" fill="#b45309">• Ignores @Column → needs manual RowMapper!</text>
+  <text x="58" y="221" class="note">• No declarative transaction support built in</text>
+
+  <!-- Top Right: 2. Hibernate -->
+  <rect x="452" y="86" width="388" height="148" rx="8" fill="#ffffff" stroke="#3e5199" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="466" y="98" width="360" height="26" rx="6" fill="#3e5199" />
+  <text x="646" y="116" text-anchor="middle" class="mono-w">2. Hibernate (SessionFactory)</text>
+  <text x="470" y="144" class="mono">FROM Employee</text>
+  <text x="470" y="161" class="mono">WHERE name = :name AND department = :dept</text>
+  <text x="470" y="185" class="note">• Uses Java Entity &amp; field names (department)</text>
+  <text x="470" y="203" class="note">• Auto-maps to Employee.class (.uniqueResult())</text>
+  <text x="470" y="221" class="note" fill="#b45309">• Requires openSession() + Hibernate-specific API</text>
+
+  <!-- Bottom Left: 3. JPA -->
+  <rect x="40" y="250" width="388" height="148" rx="8" fill="#ffffff" stroke="#1b6b59" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="54" y="262" width="360" height="26" rx="6" fill="#1b6b59" />
+  <text x="234" y="280" text-anchor="middle" class="mono-w">3. JPA (EntityManager)</text>
+  <text x="58" y="308" class="mono">entityManager.createQuery(</text>
+  <text x="58" y="325" class="mono">  "...WHERE name=:name...", Employee.class)</text>
+  <text x="58" y="349" class="note">• Calls .setParameter(...) + .getSingleResult()</text>
+  <text x="58" y="367" class="note">• Vendor-neutral interface (Hibernate / EclipseLink)</text>
+  <text x="58" y="385" class="note">• No manual openSession() needed</text>
+
+  <!-- Bottom Right: 4. Spring Data JPA -->
+  <rect x="452" y="250" width="388" height="148" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="466" y="262" width="360" height="26" rx="6" fill="#167e6c" />
+  <text x="646" y="280" text-anchor="middle" class="mono-w">4. Spring Data JPA (JpaRepository)</text>
+  <text x="470" y="308" class="mono">interface Repo extends JpaRepository&lt;Employee,Long&gt;</text>
+  <text x="470" y="327" class="mono">Employee findByNameAndDepartment(name, dept);</text>
+  <text x="470" y="352" class="note" fill="#14453a" font-weight="700">✓ Derived query built from method name alone!</text>
+  <text x="470" y="370" class="note">• Built-in save(), findById(), delete() methods</text>
+  <text x="470" y="388" class="note">• Zero session, createQuery, or RowMapper code</text>
+</svg>

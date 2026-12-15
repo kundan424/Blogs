@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="410" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">SINGLE APPLICATION JAR + DYNAMIC -Dspring.profiles.active + @Profile BEANS</text>
+  <text x="32" y="56" class="subtitle">Never hardcode the active profile inside the JAR — inject it via VM/CLI flags to select both config values and environment beans.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Single JAR Box -->
+  <rect x="40" y="92" width="275" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="177" y="116" text-anchor="middle" class="sec">IMMUTABLE BUILD JAR</text>
+  <rect x="60" y="130" width="235" height="36" rx="6" fill="#3e5199" />
+  <text x="177" y="153" text-anchor="middle" class="mono-w">app.jar (same in all envs)</text>
+  <rect x="60" y="178" width="235" height="50" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="177" y="198" text-anchor="middle" class="mono">application-{dev,test,prod}</text>
+  <text x="177" y="216" text-anchor="middle" class="mono">+ application.properties</text>
+  <rect x="60" y="238" width="235" height="54" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1" />
+  <text x="177" y="259" text-anchor="middle" class="mono">@Profile({"dev", "test"})</text>
+  <text x="177" y="279" text-anchor="middle" class="mono">@Component class Employee</text>
+
+  <!-- Arrows -->
+  <path d="M 315 148 L 368 122" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 315 200 L 368 200" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 315 252 L 368 278" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+  <!-- Dev Env -->
+  <rect x="375" y="92" width="465" height="62" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="394" y="114" class="sec">DEV DEPLOYMENT</text>
+  <text x="394" y="136" class="mono">-Dspring.profiles.active=dev</text>
+  <text x="664" y="114" class="mono">Port: 8081</text>
+  <text x="664" y="136" class="note" fill="#14453a" font-weight="700">Employee Bean: CREATED ✓</text>
+
+  <!-- Test Env -->
+  <rect x="375" y="170" width="465" height="62" rx="8" fill="#ecfdf5" stroke="#1b6b59" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="394" y="192" class="sec">TEST DEPLOYMENT</text>
+  <text x="394" y="214" class="mono">-Dspring.profiles.active=test</text>
+  <text x="664" y="192" class="mono">Port: 8082</text>
+  <text x="664" y="214" class="note" fill="#14453a" font-weight="700">Employee Bean: CREATED ✓</text>
+
+  <!-- Prod Env -->
+  <rect x="375" y="248" width="465" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="394" y="270" class="sec" fill="#b45309">PROD DEPLOYMENT</text>
+  <text x="394" y="292" class="mono">-Dspring.profiles.active=prod</text>
+  <text x="664" y="270" class="mono">Port: 8083</text>
+  <text x="664" y="292" class="note" fill="#b45309" font-weight="700">Employee Bean: SKIPPED ✗</text>
+
+  <!-- Footer Note -->
+  <rect x="40" y="328" width="800" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="60" y="352" class="sec">HOW @Profile CONTROLS BEAN CREATION</text>
+  <text x="60" y="373" class="note">Annotating Employee with @Profile("dev") creates the bean only in dev; @Profile({"dev", "test"}) creates it in dev &amp; test, skipping prod.</text>
+</svg>

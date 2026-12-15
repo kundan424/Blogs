@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="420" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">MULTI-DOCUMENT application.yml: 4 FILES COLLAPSED INTO ONE (---)</text>
+  <text x="32" y="56" class="subtitle">Reason #2: Separate environment documents inside one YAML file using "---" and spring.config.activate.on-profile.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Left: 4 Files -> Arrow -->
+  <rect x="36" y="94" width="215" height="234" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="143" y="118" text-anchor="middle" class="sec">BEFORE (.properties)</text>
+  <rect x="52" y="132" width="183" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="143" y="153" text-anchor="middle" class="mono">application.properties</text>
+  <rect x="52" y="174" width="183" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="143" y="195" text-anchor="middle" class="mono">application-dev.properties</text>
+  <rect x="52" y="216" width="183" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="143" y="237" text-anchor="middle" class="mono">application-test.properties</text>
+  <rect x="52" y="258" width="183" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="143" y="279" text-anchor="middle" class="mono">application-prod.properties</text>
+  <text x="143" y="314" text-anchor="middle" class="note">4 separate files to manage</text>
+
+  <path d="M 251 210 L 288 210" fill="none" stroke="#1b6b59" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <!-- Middle: Single application.yml with 4 docs -->
+  <rect x="294" y="94" width="286" height="234" rx="8" fill="#ffffff" stroke="#167e6c" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="308" y="106" width="258" height="28" rx="6" fill="#167e6c" />
+  <text x="437" y="125" text-anchor="middle" class="mono-w">AFTER: Single application.yml</text>
+
+  <rect x="308" y="142" width="258" height="36" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+  <text x="437" y="164" text-anchor="middle" class="mono">Default doc: server.port: 8070</text>
+
+  <text x="437" y="191" text-anchor="middle" class="mono" fill="#1b6b59">--- (new document)</text>
+  <rect x="308" y="198" width="258" height="34" rx="5" fill="#ecfdf5" stroke="#167e6c" stroke-width="1" />
+  <text x="437" y="219" text-anchor="middle" class="mono">on-profile: dev   | port: 8081</text>
+
+  <text x="437" y="245" text-anchor="middle" class="mono" fill="#1b6b59">--- (new document)</text>
+  <rect x="308" y="252" width="258" height="34" rx="5" fill="#ecfdf5" stroke="#167e6c" stroke-width="1" />
+  <text x="437" y="273" text-anchor="middle" class="mono">on-profile: test  | port: 8082</text>
+
+  <text x="437" y="299" text-anchor="middle" class="mono" fill="#1b6b59">--- (new document)</text>
+  <rect x="308" y="306" width="258" height="16" rx="3" fill="#ebf5f2" />
+  <text x="437" y="318" text-anchor="middle" class="mono">on-profile: prod  | port: 8083</text>
+
+  <!-- Right: CLI Activation Results -->
+  <path d="M 580 210 L 610 210" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <rect x="615" y="94" width="230" height="234" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="730" y="118" text-anchor="middle" class="sec">-Dspring.profiles.active</text>
+
+  <rect x="629" y="132" width="202" height="52" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+  <text x="730" y="152" text-anchor="middle" class="mono">=prod → Port 8083</text>
+  <text x="730" y="172" text-anchor="middle" class="note">Employee bean: skipped ✗</text>
+
+  <rect x="629" y="194" width="202" height="52" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1" />
+  <text x="730" y="214" text-anchor="middle" class="mono">=test → Port 8082</text>
+  <text x="730" y="234" text-anchor="middle" class="note">Employee bean: created ✓</text>
+
+  <rect x="629" y="256" width="202" height="56" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1" />
+  <text x="730" y="276" text-anchor="middle" class="mono">=dev  → Port 8081</text>
+  <text x="730" y="294" text-anchor="middle" class="note">(Comment port → falls back 8070)</text>
+
+  <!-- Bottom Note -->
+  <rect x="36" y="344" width="809" height="56" rx="8" fill="#eef2ff" stroke="#3e5199" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="56" y="367" class="sec" fill="#3e5199">FALLBACK WORKS IDENTICALLY IN MULTI-DOCUMENT YAML</text>
+  <text x="56" y="388" class="note">If an active profile document (e.g. dev) omits server.port, Spring Boot automatically falls back to Document 1 (default port 8070).</text>
+</svg>

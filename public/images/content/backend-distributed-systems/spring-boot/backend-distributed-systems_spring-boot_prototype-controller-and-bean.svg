@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="430" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">BOTH StudentController &amp; Student AS @Scope("prototype")</text>
+  <text x="32" y="56" class="subtitle">Lazy startup creates ZERO beans; every API request spins up a brand-new controller and 3 fresh Student beans.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Column 1: Startup -->
+  <rect x="36" y="92" width="230" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="151" y="116" text-anchor="middle" class="sec">1. APP STARTUP (LAZY)</text>
+  <rect x="56" y="132" width="190" height="40" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="151" y="157" text-anchor="middle" class="mono">0 Beans Created!</text>
+  <text x="54" y="196" class="note">• Controller is prototype +</text>
+  <text x="54" y="214" class="note">  unrequested → skipped.</text>
+  <text x="54" y="238" class="note">• Spring never enters its</text>
+  <text x="54" y="256" class="note">  @Autowired fields yet.</text>
+  <text x="54" y="280" class="note">• Student is also prototype</text>
+  <text x="54" y="298" class="note">  → Console stays empty.</text>
+
+  <!-- Column 2: API Hit 1 -->
+  <rect x="292" y="92" width="265" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="424" y="116" text-anchor="middle" class="sec">2. HIT GET /student1</text>
+  <rect x="312" y="132" width="225" height="36" rx="6" fill="#167e6c" />
+  <text x="424" y="155" text-anchor="middle" class="mono-w">Controller Instance #1</text>
+  <path d="M 424 168 L 424 190" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <rect x="312" y="194" width="225" height="72" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="424" y="216" text-anchor="middle" class="mono">Creates 3 Student beans:</text>
+  <text x="424" y="236" text-anchor="middle" class="mono">s1(@418..), s2, s3</text>
+  <text x="424" y="254" text-anchor="middle" class="note">Returns 418... cleanly!</text>
+  <rect x="312" y="278" width="225" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="424" y="299" text-anchor="middle" class="note">4 constructors logged in console</text>
+
+  <!-- Column 3: API Hit 2 -->
+  <rect x="583" y="92" width="261" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="713" y="116" text-anchor="middle" class="sec">3. HIT GET /student2</text>
+  <rect x="603" y="132" width="221" height="36" rx="6" fill="#b45309" />
+  <text x="713" y="155" text-anchor="middle" class="mono-w">Controller Instance #2</text>
+  <path d="M 713 168 L 713 190" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <rect x="603" y="194" width="221" height="72" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" />
+  <text x="713" y="216" text-anchor="middle" class="mono">Creates 3 MORE beans:</text>
+  <text x="713" y="236" text-anchor="middle" class="mono">s1, s2(@348..), s3</text>
+  <text x="713" y="254" text-anchor="middle" class="note">Returns new 348... (fresh!)</text>
+  <rect x="603" y="278" width="221" height="34" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1" />
+  <text x="713" y="299" text-anchor="middle" class="note">4 MORE constructors logged!</text>
+
+  <!-- Memory Warning -->
+  <rect x="36" y="346" width="808" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="56" y="370" class="sec" fill="#b45309">MEMORY TRADEOFF &amp; WHY SINGLETON IS DEFAULT</text>
+  <text x="56" y="392" class="note">Every API hit allocates new controller + dependency objects. Use prototype sparingly; Spring defaults to singleton to reuse one memory instance.</text>
+</svg>

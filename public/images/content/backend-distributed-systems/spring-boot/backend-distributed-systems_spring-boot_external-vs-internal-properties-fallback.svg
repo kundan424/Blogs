@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="390" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">EXTERNAL CONFIG OVERRIDE &amp; INTERNAL JAR FALLBACK</text>
+  <text x="32" y="56" class="subtitle">Key: spring.application.name — External files take priority; missing keys fall back to application.properties inside the JAR.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Internal JAR File Box -->
+  <rect x="40" y="92" width="285" height="202" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="182" y="116" text-anchor="middle" class="sec">DEFAULT INSIDE APPLICATION JAR</text>
+  <rect x="62" y="130" width="241" height="36" rx="6" fill="#3e5199" />
+  <text x="182" y="153" text-anchor="middle" class="mono-w">application.properties</text>
+  <rect x="62" y="178" width="241" height="44" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="182" y="198" text-anchor="middle" class="mono">spring.application.name =</text>
+  <text x="182" y="214" text-anchor="middle" class="mono">"interview practice app"</text>
+  <text x="182" y="250" text-anchor="middle" class="note">• Shipped inside every build JAR</text>
+  <text x="182" y="270" text-anchor="middle" class="note">• Acts as safe default fallback</text>
+
+  <!-- Dev Row -->
+  <rect x="375" y="92" width="235" height="56" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="492" y="114" text-anchor="middle" class="sec">DEV EXTERNAL FILE</text>
+  <text x="492" y="136" text-anchor="middle" class="mono">name = "dev app" (present)</text>
+  <path d="M 610 120 L 662 120" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <rect x="668" y="92" width="172" height="56" rx="8" fill="#167e6c" filter="url(#shadow)" />
+  <text x="754" y="114" text-anchor="middle" class="mono-w">Resolved:</text>
+  <text x="754" y="135" text-anchor="middle" class="mono-w">"dev app" ✓</text>
+
+  <!-- Test Row -->
+  <rect x="375" y="165" width="235" height="56" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="492" y="187" text-anchor="middle" class="sec">TEST EXTERNAL FILE</text>
+  <text x="492" y="209" text-anchor="middle" class="mono">name = "test app" (present)</text>
+  <path d="M 610 193 L 662 193" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <rect x="668" y="165" width="172" height="56" rx="8" fill="#167e6c" filter="url(#shadow)" />
+  <text x="754" y="187" text-anchor="middle" class="mono-w">Resolved:</text>
+  <text x="754" y="208" text-anchor="middle" class="mono-w">"test app" ✓</text>
+
+  <!-- Prod Row (Fallback) -->
+  <rect x="375" y="238" width="235" height="56" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="492" y="260" text-anchor="middle" class="sec" fill="#b45309">PROD EXTERNAL FILE</text>
+  <text x="492" y="282" text-anchor="middle" class="mono">(key omitted / missing)</text>
+  <path d="M 325 220 C 352 248, 355 266, 375 266" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" />
+  <path d="M 610 266 L 662 266" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <rect x="668" y="238" width="172" height="56" rx="8" fill="#b45309" filter="url(#shadow)" />
+  <text x="754" y="260" text-anchor="middle" class="mono-w">Fallback to JAR:</text>
+  <text x="754" y="281" text-anchor="middle" class="mono-w">"interview practice app"</text>
+
+  <!-- Drawback Footer -->
+  <rect x="40" y="312" width="800" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="60" y="335" class="sec">WHY TEAMS PREFER INTERNAL SPRING PROFILES OVER EXTERNAL FILES</text>
+  <text x="60" y="356" class="note">External files can be accidentally edited or corrupted on a host; keeping application-{env}.properties inside resources passes dev &amp; QA testing first.</text>
+</svg>

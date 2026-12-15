@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="390" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">MULTIPLE SPRING PROFILES: PRIORITY ORDER &amp; FALLBACK CHAIN</text>
+  <text x="32" y="56" class="subtitle">spring.profiles.active=prod,test,dev assigns priority left → right (prod lowest, dev highest; rightmost wins conflicts).</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Lookup Sequence: 4 boxes left to right -->
+  <!-- 1st Checked: dev -->
+  <rect x="36" y="96" width="184" height="162" rx="8" fill="#ffffff" stroke="#167e6c" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="48" y="108" width="160" height="28" rx="6" fill="#167e6c" />
+  <text x="128" y="127" text-anchor="middle" class="mono-w">1st: dev (HIGHEST)</text>
+  <text x="128" y="156" text-anchor="middle" class="mono">application-dev</text>
+  <text x="128" y="178" text-anchor="middle" class="mono">server.port=8081</text>
+  <text x="128" y="210" text-anchor="middle" class="note">Checked first on</text>
+  <text x="128" y="228" text-anchor="middle" class="note">key conflict → 8081</text>
+
+  <path d="M 220 177 L 246 177" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <text x="233" y="165" text-anchor="middle" class="note" font-size="10">missing</text>
+
+  <!-- 2nd Checked: test -->
+  <rect x="252" y="96" width="184" height="162" rx="8" fill="#ffffff" stroke="#1b6b59" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="264" y="108" width="160" height="28" rx="6" fill="#1b6b59" />
+  <text x="344" y="127" text-anchor="middle" class="mono-w">2nd: test (MEDIUM)</text>
+  <text x="344" y="156" text-anchor="middle" class="mono">application-test</text>
+  <text x="344" y="178" text-anchor="middle" class="mono">server.port=8082</text>
+  <text x="344" y="210" text-anchor="middle" class="note">Used if key omitted</text>
+  <text x="344" y="228" text-anchor="middle" class="note">in dev → 8082</text>
+
+  <path d="M 436 177 L 462 177" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <text x="449" y="165" text-anchor="middle" class="note" font-size="10">missing</text>
+
+  <!-- 3rd Checked: prod -->
+  <rect x="468" y="96" width="184" height="162" rx="8" fill="#ffffff" stroke="#3e5199" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="480" y="108" width="160" height="28" rx="6" fill="#3e5199" />
+  <text x="560" y="127" text-anchor="middle" class="mono-w">3rd: prod (LOWEST)</text>
+  <text x="560" y="156" text-anchor="middle" class="mono">application-prod</text>
+  <text x="560" y="178" text-anchor="middle" class="mono">server.port=8083</text>
+  <text x="560" y="210" text-anchor="middle" class="note">Used if omitted in</text>
+  <text x="560" y="228" text-anchor="middle" class="note">dev &amp; test → 8083</text>
+
+  <path d="M 652 177 L 678 177" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <text x="665" y="165" text-anchor="middle" class="note" font-size="10">missing</text>
+
+  <!-- 4th Checked: default fallback -->
+  <rect x="684" y="96" width="160" height="162" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4" filter="url(#shadow)" />
+  <rect x="694" y="108" width="140" height="28" rx="6" fill="#b45309" />
+  <text x="764" y="127" text-anchor="middle" class="mono-w">4th: FALLBACK</text>
+  <text x="764" y="156" text-anchor="middle" class="mono">application</text>
+  <text x="764" y="178" text-anchor="middle" class="mono">server.port=8070</text>
+  <text x="764" y="210" text-anchor="middle" class="note">Final default if all</text>
+  <text x="764" y="228" text-anchor="middle" class="note">active omit → 8070</text>
+
+  <!-- Active vs Inactive Rule Bar -->
+  <rect x="36" y="280" width="808" height="84" rx="8" fill="#eef2ff" stroke="#3e5199" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="56" y="305" class="sec" fill="#3e5199">ACTIVE vs. INACTIVE PROFILES RULE</text>
+  <text x="56" y="328" class="note">• Only profiles listed in spring.profiles.active are read! If only "dev" is active and dev lacks server.port,</text>
+  <text x="56" y="348" class="note">  Spring Boot skips test and prod completely and falls straight back to application.properties (8070).</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3e5199" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="420" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">3 WAYS TO ACCESS CUSTOM ENVIRONMENT PROPERTIES IN SPRING BOOT</text>
+  <text x="32" y="56" class="subtitle">Comparing @Value, @ConfigurationProperties (recommended), and Environment for feature.2fa.enabled &amp; provider.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Top Config Source Box -->
+  <rect x="210" y="84" width="460" height="58" rx="8" fill="#ffffff" stroke="#1b6b59" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="440" y="106" text-anchor="middle" class="sec">CUSTOM KEYS IN application.yml (dev / test / prod)</text>
+  <text x="440" y="127" text-anchor="middle" class="mono">feature.2fa.enabled = false/true   |   feature.2fa.provider = SMS/Email</text>
+
+  <!-- Arrows down to 3 cards -->
+  <path d="M 300 142 L 165 174" fill="none" stroke="#3e5199" stroke-width="1.8" marker-end="url(#arrowIndigo)" />
+  <path d="M 440 142 L 440 174" fill="none" stroke="#1b6b59" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <path d="M 580 142 L 715 174" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+  <!-- Card 1: @Value -->
+  <rect x="36" y="180" width="256" height="172" rx="8" fill="#ffffff" stroke="#3e5199" stroke-width="1.3" filter="url(#shadow)" />
+  <rect x="48" y="192" width="232" height="28" rx="6" fill="#3e5199" />
+  <text x="164" y="211" text-anchor="middle" class="mono-w">1. @Value("${...}")</text>
+  <text x="54" y="242" class="mono">@Value("${feature.2fa.enabled}")</text>
+  <text x="54" y="260" class="mono">private boolean is2FA;</text>
+  <text x="54" y="288" class="note">• Injects one field at a time.</text>
+  <text x="54" y="308" class="note" fill="#b45309">• Repeats key strings across</text>
+  <text x="54" y="325" class="note" fill="#b45309">  every controller/service.</text>
+
+  <!-- Card 2: @ConfigurationProperties -->
+  <rect x="312" y="180" width="256" height="172" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.6" filter="url(#shadow)" />
+  <rect x="324" y="192" width="232" height="28" rx="6" fill="#167e6c" />
+  <text x="440" y="211" text-anchor="middle" class="mono-w">2. @ConfigurationProperties ✓</text>
+  <text x="330" y="242" class="mono">@ConfigurationProperties(</text>
+  <text x="330" y="259" class="mono">  prefix = "feature.2fa")</text>
+  <text x="330" y="286" class="note" fill="#14453a" font-weight="700">✓ Binds enabled &amp; provider ONCE.</text>
+  <text x="330" y="306" class="note">• Single POJO bean autowired</text>
+  <text x="330" y="324" class="note">  cleanly; easiest to maintain.</text>
+
+  <!-- Card 3: Environment -->
+  <rect x="588" y="180" width="256" height="172" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <rect x="600" y="192" width="232" height="28" rx="6" fill="#b45309" />
+  <text x="716" y="211" text-anchor="middle" class="mono-w">3. Environment Bean</text>
+  <text x="606" y="242" class="mono">env.getProperty(</text>
+  <text x="606" y="259" class="mono">  "feature.2fa.enabled", Bool)</text>
+  <text x="606" y="288" class="note">• Extends PropertyResolver.</text>
+  <text x="606" y="308" class="note" fill="#b45309">• Also scatters raw key strings</text>
+  <text x="606" y="325" class="note" fill="#b45309">  across multiple callers.</text>
+
+  <!-- Bottom Best Practice Strip -->
+  <rect x="36" y="366" width="808" height="38" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1" />
+  <text x="440" y="390" text-anchor="middle" class="note" font-weight="700">Best Practice: Use @ConfigurationProperties so key renames and debugging happen in one consolidated class.</text>
+</svg>

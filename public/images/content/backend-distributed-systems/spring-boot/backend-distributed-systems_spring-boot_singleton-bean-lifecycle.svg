@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .mono-w { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="880" height="390" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">SINGLETON BEAN SCOPE (DEFAULT): EAGER INIT &amp; CONTAINER-WIDE REUSE</text>
+  <text x="32" y="56" class="subtitle">Created once at application startup in the IoC container and reused across every @Autowired injection.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- IoC Container Box -->
+  <rect x="40" y="92" width="270" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="175" y="116" text-anchor="middle" class="sec">SPRING IoC CONTAINER (STARTUP)</text>
+  <rect x="64" y="132" width="222" height="40" rx="6" fill="#167e6c" />
+  <text x="175" y="157" text-anchor="middle" class="mono-w">Student Bean  [@14634...]</text>
+  <rect x="64" y="186" width="222" height="80" rx="6" fill="#ebf5f2" stroke="#1b6b59" stroke-width="1.2" />
+  <text x="175" y="210" text-anchor="middle" class="note">• Scope: singleton (default)</text>
+  <text x="175" y="230" text-anchor="middle" class="note">• Mode: Eager Initialization</text>
+  <text x="175" y="250" text-anchor="middle" class="note">• Only 1 instance in memory</text>
+
+  <!-- Arrows from IoC Student bean to Controller fields -->
+  <path d="M 310 152 L 408 118" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 310 152 L 408 176" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 310 152 L 408 234" fill="none" stroke="#1b6b59" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <text x="358" y="115" text-anchor="middle" class="note" font-weight="700">reused</text>
+
+  <!-- StudentController Box -->
+  <rect x="415" y="92" width="425" height="196" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="627" y="114" text-anchor="middle" class="sec">StudentController (@RestController) → GET APIs</text>
+
+  <rect x="435" y="128" width="176" height="36" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="523" y="151" text-anchor="middle" class="mono">@Autowired student1</text>
+  <rect x="626" y="128" width="194" height="36" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="723" y="151" text-anchor="middle" class="mono">/student1 → 14634...</text>
+
+  <rect x="435" y="176" width="176" height="36" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="523" y="199" text-anchor="middle" class="mono">@Autowired student2</text>
+  <rect x="626" y="176" width="194" height="36" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="723" y="199" text-anchor="middle" class="mono">/student2 → 14634...</text>
+
+  <rect x="435" y="224" width="176" height="36" rx="6" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" />
+  <text x="523" y="247" text-anchor="middle" class="mono">@Autowired student3</text>
+  <rect x="626" y="224" width="194" height="36" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.2" />
+  <text x="723" y="247" text-anchor="middle" class="mono">/student3 → 14634...</text>
+
+  <!-- Restart Note Bar -->
+  <rect x="40" y="308" width="800" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" filter="url(#shadow)" />
+  <text x="60" y="332" class="sec" fill="#b45309">ON APPLICATION RESTART</text>
+  <text x="60" y="354" class="note">Stopping the app destroys Student@14634; restarting creates a new single instance (e.g. Student@193...), then all 3 APIs share 193...</text>
+</svg>

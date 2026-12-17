@@ -335,6 +335,17 @@ export const springBootPath: LearningPath = {
           readTime: '07m read',
           topics: ['spring-boot', 'spring-boot-3', 'spring-core', 'transactional', 'acid', 'jpa', 'database', 'interview-guide'],
         },
+        {
+          id: 'sb-2-24',
+          number: '2.24',
+          title: 'Lazy vs. Eager Loading in Spring Boot: Intuition, Proxies, Pitfalls & Use Cases',
+          noteSlug: 'spring-boot-lazy-vs-eager-loading',
+          description:
+            'Intuition and mechanics behind JPA FetchType.LAZY vs. EAGER—Hibernate proxies, generated SQL, default fetch types, solving LazyInitializationException and N+1 with JOIN FETCH/@EntityGraph, plus Bean @Lazy comparison.',
+          status: 'published',
+          readTime: '07m read',
+          topics: ['spring-boot', 'spring-boot-3', 'hibernate', 'jpa', 'spring-data-jpa', 'performance', 'database', 'interview-guide'],
+        },
       ],
     },
   ],

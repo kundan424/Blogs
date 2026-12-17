@@ -378,6 +378,73 @@ export const dsaModules: LearningModule[] = [
         readTime: '32m read',
         topics: ['dsa', 'sorting', 'cyclic-sort', 'arrays', 'interview-questions', 'java'],
       },
+      {
+        id: 'dsa-5-2',
+        number: '5.2',
+        title: 'Bubble Sort Deep Dive: Intuition, Pass-by-Pass Dry Run, Early-Exit O(N) & Stability',
+        description:
+          'Understand Bubble Sort (Sinking / Exchange Sort) from first principles: adjacent swaps, why the largest element sinks to the end every pass, shrinking inner bounds (N - i), O(N) best case via boolean swapped, O(N²) arithmetic proof, O(1) in-place space, and sorting stability.',
+        status: 'published',
+        noteSlug: 'bubble-sort-algorithm-dry-run-and-stability',
+        readTime: '18m read',
+        topics: ['dsa', 'sorting', 'bubble-sort', 'arrays', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-5-3',
+        number: '5.3',
+        title: 'Selection Sort Deep Dive: Intuition, Max-Index Swapping, Complexity & Unstability',
+        description:
+          'Master Selection Sort from first principles: selecting the maximum (or minimum) element and placing it at its correct index in N - 1 swaps, full dry run on [4, 5, 1, 2, 3], modular getMaxIndex() Java code, O(N²) Best & Worst case proof, why it is unstable, and when it outperforms Bubble Sort.',
+        status: 'published',
+        noteSlug: 'selection-sort-algorithm-dry-run-and-complexity',
+        readTime: '16m read',
+        topics: ['dsa', 'sorting', 'selection-sort', 'arrays', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-5-4',
+        number: '5.4',
+        title: 'Insertion Sort Deep Dive: Partial Prefix Sorting, Early Break, O(N) Best Case & Hybrid Sorts',
+        description:
+          'Master Insertion Sort from first principles: growing a sorted left-hand prefix [0 .. i + 1], why i stops at N - 2, why else break; works safely, complete [5, 3, 4, 1, 2] dry run, O(N) Best Case vs O(N²) Worst Case, and why TimSort and hybrid production sorts rely on it.',
+        status: 'published',
+        noteSlug: 'insertion-sort-algorithm-dry-run-and-hybrid-sorts',
+        readTime: '16m read',
+        topics: ['dsa', 'sorting', 'insertion-sort', 'arrays', 'time-complexity', 'java'],
+      },
+    ],
+  },
+  // -----------------------------------------------------------------------
+  // Module 06 — Data Structures
+  // -----------------------------------------------------------------------
+  {
+    id: 'dsa-mod-06',
+    number: '06',
+    title: 'Data Structures',
+    description:
+      'Master core Java data structures and memory internals: Strings, String Pool, immutability, StringBuilder, operator overloading, and interview essentials.',
+    lessons: [
+      {
+        id: 'dsa-6-1',
+        number: '6.1',
+        title: 'Strings & StringBuilder Deep Dive: String Pool, Immutability, == vs .equals(), Operators & Palindrome',
+        description:
+          'Master Java Strings from first principles: Stack vs. Heap & String Pool internals, why immutability exists for security, == vs. .equals(), println/valueOf/toString internals, printf formatting, + operator overloading, why String loops degrade to O(N²), StringBuilder in O(N), essential String methods, and Palindrome Check.',
+        status: 'published',
+        noteSlug: 'strings-and-stringbuilder-in-java',
+        readTime: '30m read',
+        topics: ['dsa', 'strings', 'stringbuilder', 'data-structures', 'memory', 'java'],
+      },
+      {
+        id: 'dsa-6-2',
+        number: '6.2',
+        title: 'Solve Any Pattern Problem with One 3-Step Framework (Intuition, Formulas & Java Code)',
+        description:
+          'Why pattern questions build loop & matrix intuition: master the universal 3-step approach (rows, column count formula, cell value + newline) across 9 patterns — Squares, Triangles, Inverted, Number Pyramids, Spaces/Diamonds, and Concentric 4-Wall Distance Grids.',
+        status: 'published',
+        noteSlug: 'solve-any-pattern-problem-3-step-framework',
+        readTime: '22m read',
+        topics: ['dsa', 'patterns', 'loops', 'arrays', 'java'],
+      },
     ],
   },
 ];
@@ -391,6 +458,6 @@ export const dsaPath: LearningPath = {
   subjectSlug: 'data-structures-algorithms',
   icon: 'account_tree',
   level: 'Intermediate',
-  estimatedDuration: '5 Modules • 29 Lessons',
+  estimatedDuration: '6 Modules • 34 Lessons',
   modules: dsaModules,
 };

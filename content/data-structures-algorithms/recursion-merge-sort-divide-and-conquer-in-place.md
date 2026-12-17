@@ -174,28 +174,54 @@ Using the Akra–Bazzi theorem (`a₁ = 2`, `b₁ = 1/2`, so `p = 1` because `2 
 
 ---
 
-## 04. Approach 2: In-Place Index-Range Merge Sort (`mergeSortInPlace`)
+## 04. Approach 2: Building In-Place Merge Sort Step by Step (`mergeSortInPlace`)
 
-In Approach 1, `Arrays.copyOfRange` allocated new array slices at every split. Can we avoid copying subarrays on every split and sort the **original array directly**?
+Rather than jumping straight to the finished code, let's **derive** `mergeSortInPlace` one decision at a time from the bottleneck in Approach 1:
 
-Yes! Just like Binary Search in [Lesson 1.1](/notes/recursion-introduction-call-stack-and-recurrence-relations) and [Lesson 1.3](/notes/recursion-with-arrays-arraylist-and-rotated-binary-search), pass **`s` (start)** and **`e` (end)** bounds over the single Heap array `arr`!
+### Step 1: Spot What Forced Copying in Approach 1
+In Approach 1, `Arrays.copyOfRange` created brand-new array objects on the Heap at every split, returning a *new* sorted array while `arr` inside `main()` stayed untouched (`[5, 4, 3, 2, 1]`). To sort **`arr` itself**, every recursive frame must operate on the **same single `arr` reference**.
 
-### Careful Half-Open Bounds: `[s, e)`
+### Step 2: Replace Subarray Copies with Window Pointers (`s` and `e`)
+Instead of slicing `arr` into smaller arrays, keep `arr` whole and pass two integer bounds **`s` (start)** and **`e` (end)** telling each call: *"only sort this sub-window inside `arr`."*
+- Signature: `mergeSortInPlace(int[] arr, int s, int e)`
 
-Notice how clean the math becomes when we use **half-open bounds** (`s` inclusive, `e` exclusive—starting with `mergeSortInPlace(arr, 0, arr.length)`):
-- **Subarray length:** `e - s`
-- **Base condition:** `if (e - s == 1) return;` (a slice of length `1` is already sorted)
-- **Midpoint:** `int mid = (s + e) / 2;`
-- **Left half `[s, mid)`:** `mergeSortInPlace(arr, s, mid);`
-- **Right half `[mid, e)`:** `mergeSortInPlace(arr, mid, e);`
-- **Merge in place:** `mergeInPlace(arr, s, mid, e)` merges `[s .. mid - 1]` (`i < m`) and `[mid .. e - 1]` (`j < e`) into `mix` of size `e - s`, and then copies `mix` back into the original array starting at offset `s`:
-  ```java
-  for (int l = 0; l < mix.length; l++) {
-      arr[s + l] = mix[l];
-  }
-  ```
+### Step 3: Decide Between Closed `[s, e]` (`0, arr.length - 1`) vs. Half-Open `[s, e)` (`0, arr.length`)
+Before writing the split, we must commit to one boundary convention:
+- **Closed `[s, e]` (`0, arr.length - 1`) — YES, this is 100% valid too!**
+  Every index inside `[s, e]` is included. Length is `e - s + 1`, base case is `s >= e`, right half **must** start at `mid + 1` (`(mid + 1, e)` — otherwise `[0, 1]` with `mid = 0` keeps calling `[0, 1]` forever!), and merge loops must use `<=` (`i <= m && j <= e`).
+- **Half-Open `[s, e)` (`0, arr.length`) — Why We Choose It Here:**
+  `s` is inclusive and `e` is exclusive (matching Java's `Arrays.copyOfRange(arr, s, e)`). Length is cleanly **`e - s`**, the split is symmetric (**`(s, mid)`** and **`(mid, e)`** with no `+ 1` / `- 1`), and loops use strict `<` (`i < m` and `j < e`).
 
-Why `arr[s + l]` instead of `arr[l]`? Because `mix` is `0`-indexed (`0 .. mix.length - 1`), whereas the slice being merged sits in `arr` starting at index **`s`**!
+| Formula | Half-Open `[s, e)` (`0, arr.length`) | Closed `[s, e]` (`0, arr.length - 1`) |
+| :--- | :--- | :--- |
+| **Base Case** | `if (e - s <= 1) return;` | `if (s >= e) return;` |
+| **Recursive Split** | `(s, mid)` and `(mid, e)` | `(s, mid)` and **`(mid + 1, e)`** *(else infinite loop on `[0, 1]`!)* |
+| **Temp Array Size** | `new int[e - s]` | **`new int[e - s + 1]`** |
+| **Left / Right Loops** | `i < m` and `j < e` | **`i <= m`** and **`j <= e`** |
+| **Write-Back Offset** | `arr[s + l] = mix[l]` | `arr[s + l] = mix[l]` *(same!)* |
+
+### Step 4: Derive the Base Case (`e - s <= 1`)
+Under `[s, e)`, a window of length `1` (such as `[2, 3)`) has `e - s == 1`. Since a 1-element slice is already sorted — and `mid = (2 + 3) / 2 = 2` would endlessly recurse on `[2, 2)` and `[2, 3)` — we stop immediately whenever **`if (e - s <= 1) return;`**.
+
+### Step 5: Merge Two Adjacent Sorted Windows Using `mix[e - s]`
+After both recursive calls finish:
+- Left sorted slice sits in `arr` at **`[s .. m - 1]`** (pointer `i = s`, runs while `i < m`).
+- Right sorted slice sits right next to it at **`[m .. e - 1]`** (pointer `j = m`, runs while `j < e`).
+
+Why do we still allocate a local `int[] mix = new int[e - s]` during the merge step? Because if we wrote elements directly into `arr[s]` while comparing `arr[i]` and `arr[j]`, we would overwrite uncompared values inside the left half! `mix` temporarily holds the `e - s` merged elements cleanly in `0 .. mix.length - 1`.
+
+### Step 6: Copy `mix` Back at Offset `s` (`arr[s + l] = mix[l]`)
+
+Consider **Step 3** of sorting `arr = {5, 4, 3, 2, 1}` when we merge **`mergeInPlace(arr, s=2, m=3, e=5)`**:
+- Right now in memory, `arr` is `[4, 5, 3, 1, 2]`.
+- We are **only** merging indices `2..4`: Left `[3]` (`[2, 3)`) and Right `[1, 2]` (`[3, 5)`).
+- `mix` has size `e - s = 5 - 2 = 3`, filled from index `0`: **`mix = [1, 2, 3]`** (`l = 0, 1, 2`).
+- If you wrote **`arr[l] = mix[l]`**, you would overwrite `arr[0..2]` (`[4, 5, 3]`) and corrupt the array to `[1, 2, 3, 1, 2]`!
+- Writing **`arr[s + l] = mix[l]`** shifts every index by **`s = 2`**:
+  - `l = 0` → `arr[2 + 0] = arr[2] = 1`
+  - `l = 1` → `arr[2 + 1] = arr[3] = 2`
+  - `l = 2` → `arr[2 + 2] = arr[4] = 3`
+- Result: `[4, 5, 1, 2, 3]` — the exact subarray `[2..4]` is sorted while `[4, 5]` stays untouched!
 
 ```java title="MergeSortInPlace.java"
 import java.util.Arrays;
@@ -273,13 +299,17 @@ public class MergeSortInPlace {
 
 ## 05. Check Your Understanding & What Comes Next
 
-:::solution{title="Question 1: Why does `mergeSortInPlace` have `if (e - s == 1) return;` instead of `if (s >= e) return;`?"}
+1. **Why does `mergeSortInPlace` have `if (e - s == 1) return;` instead of `if (s >= e) return;`?**
+
+:::solution{title="Click to reveal answer"}
 Because `e` is **exclusive** (`[s, e)` starts at `[0, arr.length)`):
 - When the slice holds 1 element (e.g., `[2, 3)`), `e - s == 3 - 2 == 1`!
 - Using `mid = (s + e) / 2` on `[2, 3)` gives `mid = 2`, which would split into `[2, 2)` (empty!) and `[2, 3)` (infinite recursion!) if we did not stop at `e - s == 1`. Stopping at `e - s <= 1` (or `e - s == 1`) safely handles 1-element slices and avoids empty splits.
 :::
 
-:::solution{title="Question 2: What happens if you pass an empty array `{}` (`arr.length == 0`) to either `mergeSort` or `mergeSortInPlace`?"}
+2. **What happens if you pass an empty array `{}` (`arr.length == 0`) to either `mergeSort` or `mergeSortInPlace`?**
+
+:::solution{title="Click to reveal answer"}
 If `arr.length == 0`:
 - `if (arr.length == 1)` is `false` (`0 != 1`), `mid = 0`, and `Arrays.copyOfRange(arr, 0, 0)` keeps recursing on `{}` forever until `StackOverflowError`!
 - In `mergeSortInPlace`, `e - s == 0 != 1`, causing infinite recursion on `(0, 0)`!

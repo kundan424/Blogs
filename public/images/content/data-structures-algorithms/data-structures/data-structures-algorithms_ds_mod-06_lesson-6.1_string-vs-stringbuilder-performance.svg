@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .hdr { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">PERFORMANCE: String += ch (O(N²)) VS. StringBuilder (O(N))</text>
+  <text x="32" y="56" class="subtitle">Appending in a loop to an immutable String copies old characters every iteration; StringBuilder mutates 1 buffer.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="32" y="88" width="396" height="234" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="52" y="114" class="hdr" fill="#dc2626">IMMUTABLE String (series += ch)</text>
+  <text x="52" y="144" class="mono">"" + 'a' → "a"    (size 1, abandoned)</text>
+  <text x="52" y="166" class="mono">"a" + 'b' → "ab"  (size 2, abandoned)</text>
+  <text x="52" y="188" class="mono">"ab"+ 'c' → "abc" (size 3, abandoned)</text>
+  <text x="52" y="210" class="mono">... → "abc...z"   (size N)</text>
+  <text x="52" y="246" class="note">Copied chars = 1 + 2 + ... + N = N(N+1)/2</text>
+  <text x="52" y="282" class="hdr" fill="#dc2626">Time: O(N²)   |   Wasted Garbage: O(N²)</text>
+
+  <rect x="452" y="88" width="396" height="234" rx="8" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" filter="url(#shadow)" />
+  <text x="472" y="114" class="hdr" fill="#167e6c">MUTABLE StringBuilder (builder.append)</text>
+  <text x="472" y="144" class="mono">StringBuilder sb = new StringBuilder();</text>
+  <text x="472" y="168" class="mono">sb.append('a') → sb.append('b') → ...</text>
+  <text x="472" y="204" class="note">• Modifies ONE internal char/byte buffer</text>
+  <text x="472" y="226" class="note">• Zero abandoned intermediate String objects</text>
+  <text x="472" y="248" class="note">• Supports deleteCharAt, insert, reverse</text>
+  <text x="472" y="282" class="hdr" fill="#14453a">Time: O(N)    |   Space: O(N)</text>
+</svg>

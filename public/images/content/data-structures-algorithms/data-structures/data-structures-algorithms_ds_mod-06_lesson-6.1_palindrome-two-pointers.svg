@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #14453a; font-weight: 700; }
+    .warn { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #dc2626; font-weight: 700; }
+  </style>
+  <rect width="880" height="340" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">PALINDROME TWO-POINTER CHECK ON "abcdcba" (O(N) TIME, O(1) SPACE)</text>
+  <text x="32" y="56" class="subtitle">Compare start = str.charAt(i) with end = str.charAt(len - 1 - i) for i = 0 .. len / 2.</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="42" y="88" width="796" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="64" y="119" class="mono">i = 0:  str[0] = 'a'   ==   str[6] = 'a'   ✓   (move inward)</text>
+
+  <rect x="42" y="148" width="796" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="64" y="179" class="mono">i = 1:  str[1] = 'b'   ==   str[5] = 'b'   ✓   (i = 2: 'c' == 'c' ✓, i = 3: 'd' == 'd' ✓)</text>
+
+  <rect x="42" y="212" width="796" height="100" rx="7" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" />
+  <text x="64" y="242" class="note">Any mismatch (start != end) returns false immediately; completing the loop returns true.</text>
+  <text x="64" y="274" class="warn">Edge Guard:  if (str == null || str.length() == 0) return true;  // Check null BEFORE .length()!</text>
+</svg>

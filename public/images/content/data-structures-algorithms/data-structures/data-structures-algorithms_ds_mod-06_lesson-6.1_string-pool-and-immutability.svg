@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2922" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1b6b59" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #14453a; letter-spacing: 0.3px; }
+    .subtitle { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+    .sec { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #14453a; }
+    .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: "Roboto Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #334155; }
+  </style>
+  <rect width="880" height="350" rx="10" fill="#f8fbfa" stroke="#d1e3dd" stroke-width="1.5" />
+  <text x="32" y="36" class="title">STRING POOL IN HEAP &amp; IMMUTABILITY ON REASSIGNMENT</text>
+  <text x="32" y="56" class="subtitle">Identical literals share one object in the String Pool; reassigning a creates a new String rather than mutating "Kunal".</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Stack -->
+  <rect x="42" y="88" width="230" height="232" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="157" y="114" text-anchor="middle" class="sec">STACK MEMORY</text>
+  <rect x="72" y="138" width="170" height="44" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.3" />
+  <text x="157" y="165" text-anchor="middle" class="mono">a  (reassigned)</text>
+  <rect x="72" y="216" width="170" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.3" />
+  <text x="157" y="243" text-anchor="middle" class="mono">b  ("Kunal")</text>
+
+  <!-- Heap & Pool -->
+  <rect x="332" y="88" width="506" height="232" rx="8" fill="#eef2ff" stroke="#3e5199" stroke-width="1.2" filter="url(#shadow)" />
+  <text x="585" y="114" text-anchor="middle" class="sec" fill="#1e3a8a">HEAP MEMORY (CONTAINS STRING POOL)</text>
+  <rect x="362" y="132" width="446" height="170" rx="8" fill="#ffffff" stroke="#1b6b59" stroke-width="1.5" stroke-dasharray="5,3" />
+  <text x="585" y="156" text-anchor="middle" class="sec">STRING POOL (Unique Literal Cache)</text>
+
+  <rect x="400" y="176" width="170" height="44" rx="6" fill="#ecfdf5" stroke="#167e6c" stroke-width="1.4" />
+  <text x="485" y="203" text-anchor="middle" class="mono">"Kunal"</text>
+
+  <rect x="600" y="176" width="170" height="44" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.4" />
+  <text x="685" y="203" text-anchor="middle" class="mono">"Kushwaha"</text>
+
+  <text x="585" y="256" text-anchor="middle" class="note">• Initially a &amp; b both pointed to the SAME "Kunal" object.</text>
+  <text x="585" y="278" text-anchor="middle" class="note">• Executing a = "Kushwaha" creates a NEW object — b stays "Kunal"!</text>
+
+  <!-- Pointers -->
+  <line x1="242" y1="238" x2="394" y2="200" stroke="#1b6b59" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <line x1="242" y1="156" x2="594" y2="196" stroke="#b45309" stroke-width="2" marker-end="url(#arrowAmber)" />
+</svg>

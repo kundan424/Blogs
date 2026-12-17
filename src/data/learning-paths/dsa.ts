@@ -411,6 +411,28 @@ export const dsaModules: LearningModule[] = [
         readTime: '16m read',
         topics: ['dsa', 'sorting', 'insertion-sort', 'arrays', 'time-complexity', 'java'],
       },
+      {
+        id: 'dsa-5-5',
+        number: '5.5',
+        title: 'Count Sort Deep Dive: Non-Comparison Sorting in O(N + M) Using Frequency Arrays & HashMaps',
+        description:
+          'Break past O(N log N) comparison sorting for small integer ranges: build Count Sort step-by-step using a frequency array countArray[max + 1] and a HashMap + [min..max] variant, walk through complete dry runs, analyze O(N + M) complexity, and weigh advantages vs. disadvantages (Radix Sort setup).',
+        status: 'published',
+        noteSlug: 'count-sort-non-comparison-sorting-array-hashmap',
+        readTime: '20m read',
+        topics: ['dsa', 'sorting', 'count-sort', 'hashmap', 'arrays', 'time-complexity', 'java'],
+      },
+      {
+        id: 'dsa-5-6',
+        number: '5.6',
+        title: 'Radix Sort Deep Dive: Digit-by-Digit Counting, Prefix Sums, Stability & O(d · (N + B)) Analysis',
+        description:
+          'Fix Count Sort\'s large-integer memory bottleneck: build Radix Sort step-by-step from LSD to MSD, extract any digit via (arr[i] / exp) % 10, derive cumulative prefix sums & reverse placement for stability, dry-run [29, 83, 471, 36, 91, 8], and analyze O(d · (N + B)) tradeoffs.',
+        status: 'published',
+        noteSlug: 'radix-sort-digit-by-digit-stable-count-sort',
+        readTime: '22m read',
+        topics: ['dsa', 'sorting', 'radix-sort', 'count-sort', 'arrays', 'time-complexity', 'java'],
+      },
     ],
   },
   // -----------------------------------------------------------------------
@@ -458,6 +480,6 @@ export const dsaPath: LearningPath = {
   subjectSlug: 'data-structures-algorithms',
   icon: 'account_tree',
   level: 'Intermediate',
-  estimatedDuration: '6 Modules • 34 Lessons',
+  estimatedDuration: '6 Modules • 36 Lessons',
   modules: dsaModules,
 };
